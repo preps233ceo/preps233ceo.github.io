@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISCC Traceability System – live demo · Preps233</title>
+<meta name="description" content="Try the ISCC Traceability System in your browser: incoming, processing and outgoing records, mass balance, GHG calculator and sustainability declarations, with sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--g:#15803d;--g2:#166534;--ink:#0f172a;--mut:#64748b}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#f6f8fb}
+  #bar{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 16px;background:var(--g2);color:#fff;font-size:13.5px;line-height:1.35}
+  #bar b{font-weight:800;letter-spacing:-.01em}
+  #bar .tag{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+  #bar .note{opacity:.9}
+  #bar .sp{flex:1}
+  #bar a,#bar button{font:inherit;font-weight:700;font-size:13px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  #bar a.solid{background:#fff;color:var(--g2);border-color:#fff}
+  #bar a:hover,#bar button:hover{border-color:#fff}
+  #stage{flex:1;position:relative;min-height:0}
+  #app{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#f6f8fb}
+  #boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:#f6f8fb}
+  #boot .spin{width:38px;height:38px;border-radius:50%;border:4px solid #d1fae5;border-top-color:var(--g);animation:sp 0.9s linear infinite}
+  #boot h1{font-size:20px;margin:6px 0 0;letter-spacing:-.01em}
+  #boot p{margin:0;color:var(--mut);max-width:460px;line-height:1.5}
+  #boot.err .spin{display:none}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:700px){#bar .note{display:none}}
+</style>
+</head>
+<body>
+<div id="bar">
+  <b>ISCC Traceability System</b><span class="tag">Live demo</span>
+  <span class="note">Sample data for a palm oil mill. It runs in your browser and nothing is sent or kept – reload to start again.</span>
+  <span class="sp"></span>
+  <button id="reset" type="button" title="Start again with fresh sample data">Reset demo</button>
+  <a class="solid" href="/safety-management/">Get the app</a>
+</div>
+<div id="stage">
+  <div id="boot"><div class="spin"></div><h1>Preparing the demo…</h1><p id="bootm">Loading the system and sample traceability records. This takes a few seconds.</p></div>
+  <iframe id="app" title="ISCC Traceability System demo" hidden></iframe>
+</div>
+<script>
+(function () {
+  var worker = null, seq = 0, waiting = {};
+  function start() {
+    if (worker) worker.terminate();
+    waiting = {};
+    worker = new Worker('engine.js?v=1');
+    worker.onmessage = function (e) { var m = e.data, w = waiting[m.id]; if (w) { delete waiting[m.id]; w(m); } };
+    worker.onerror = function (e) { fail('The demo could not start: ' + (e.message || 'unknown error')); };
+  }
+  function ask(kind, fn, args) {
+    return new Promise(function (res) { var id = ++seq; waiting[id] = res; worker.postMessage({ id: id, kind: kind, fn: fn, args: args }); });
+  }
+  /* what the app's google.script.run talks to */
+  window.__desktop = { call: function (fn, args) { return ask('call', fn, args); }, invoke: function () { return Promise.resolve({ ok: false }); }, onStatus: function () {} };
+
+  var boot = document.getElementById('boot'), app = document.getElementById('app');
+  function fail(msg) { boot.className = 'err'; boot.hidden = false; boot.querySelector('h1').textContent = 'Something went wrong'; document.getElementById('bootm').textContent = msg; }
+  function load() {
+    boot.className = ''; boot.hidden = false; app.hidden = true; app.removeAttribute('srcdoc');
+    start();
+    ask('boot').then(function (r) {
+      if (!r.ok) throw new Error(r.message);
+      try { localStorage.setItem('sms_tok', r.value.token); } catch (e) {}   // signed in as the demo owner
+      return ask('page');
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.message);
+      app.onload = function () { boot.hidden = true; app.hidden = false; };
+      app.srcdoc = r.value;
+    }).catch(function (e) { fail(String(e && e.message || e)); });
+  }
+  document.getElementById('reset').onclick = load;
+  load();
+})();
+</script>
+</body>
+</html>
