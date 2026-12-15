@@ -211,7 +211,7 @@ dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-dir
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>#demo{position:fixed;right:16px;bottom:16px;z-index:40}#demo>button{min-height:48px;border-radius:999px;border:2px solid #fff;background:#211716;color:#fff;font:700 1rem Archivo,sans-serif;padding:10px 20px;cursor:pointer}#mail{position:fixed;right:16px;bottom:76px;width:min(420px,calc(100% - 32px));max-height:70vh;overflow:auto;background:#fff;border:2px solid #211716;border-radius:10px;padding:20px;z-index:41}#mail article{border-top:1px solid #e6d3d2;padding:14px 0}</style>
-<script>window.PREVIEW={}</script><style>@media(max-width:720px){#demo{right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}#demo>button{min-height:44px;padding:8px 16px;font-size:.92rem}[data-view=book] #demo{top:7px;bottom:auto;right:84px}#mail{right:10px;left:10px;width:auto;bottom:66px;max-height:72dvh}[data-view=book] #mail{top:62px;bottom:auto}}</style><div id="demo"><button type="button" aria-expanded="false">Inbox</button></div><div id="mail" hidden></div>
+<script>window.PREVIEW={};window.SITE_NOTE="Design preview. Requests made here are not sent."</script><style>@media(max-width:720px){#demo{right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}#demo>button{min-height:44px;padding:8px 16px;font-size:.92rem}[data-view=book] #demo{top:7px;bottom:auto;right:84px}#mail{right:10px;left:10px;width:auto;bottom:66px;max-height:72dvh}[data-view=book] #mail{top:62px;bottom:auto}}</style><div id="demo"><button type="button" aria-expanded="false">Inbox</button></div><div id="mail" hidden></div>
 <script>
 (function(){
 /* Stand-ins for Google's services so the real Code.gs runs in a browser or Node. Preview only. */
@@ -297,7 +297,12 @@ var NEEDED = { fitness: ['wellness', 'liability', 'guidelines'], basketball: ['w
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  var t = HtmlService.createTemplateFromFile('Index');
+  var t;
+  try { t = HtmlService.createTemplateFromFile('Index'); } catch (err) {
+    // The pages are hosted on another domain, so this address only answers their requests.
+    var site = settings_().site_url;
+    return HtmlService.createHtmlOutput(site ? '<p>The booking site is at <a target="_top" href="' + esc_(site) + '">' + esc_(site) + '</a></p>' : '<p>The booking system is running.</p>');
+  }
   // "<" is escaped so a crafted link cannot break out of the script tag.
   t.boot = JSON.stringify({ view: String(p.view || 'home'), t: String(p.t || '') }).replace(/</g, '\\u003c');
   return t.evaluate()
@@ -837,7 +842,7 @@ function mail_(to, subject, lines, button, url, replyTo, attachment) {
   var html = '<div style="font:16px/1.5 Arial,sans-serif;color:#211716;max-width:560px">' +
     lines.filter(String).map(function (l) { return '<p>' + l + '</p>'; }).join('') +
     (button ? '<p><a href="' + esc_(url) + '" style="background:#9d1d1c;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;display:inline-block">' + esc_(button) + '</a></p>' : '') +
-    '<p style="color:#665554">Harris Physical Fitness, north Fort Worth</p></div>';
+    '<p style="color:#665554">' + esc_(settings_().email_footer || 'Harris Physical Fitness, north Fort Worth') + '</p></div>';
   var opt = { to: to, subject: subject.replace(/[\r\n]+/g, ' '), htmlBody: html, body: html.replace(/<[^>]+>/g, ' ') + (url || ''), name: 'Harris Physical Fitness' };
   if (replyTo) opt.replyTo = replyTo;
   if (attachment) opt.attachments = [attachment];
@@ -1049,6 +1054,7 @@ function seed_() {
       set('add_to_calendar', 'yes', 'yes or no. Puts approved sessions in Google Calendar.'),
       set('calendar_id', '', 'Leave empty for your main calendar, or paste a calendar ID.'),
       set('site_url', '', 'Leave empty, or paste the web app address ending in /exec if email links open the wrong page.'),
+      set('email_footer', 'Harris Physical Fitness, north Fort Worth', 'Last line of every email.'),
       set('agreement_liability', 'SHORT VERSION. 1. You release Dara J. Harris, DaShawn W. Harris and related parties from liability for injury or damage connected with your training, including where caused by their negligence.\n2. You understand that exercise and equipment carry risks, including injury or death, and you accept those risks.\n3. You confirm that you are physically fit to take part, have told us about any condition, and have been advised to get a physician\'s approval and a yearly checkup. If you train without that approval, you take responsibility for doing so.', 'Paste the full release here. Keep three parts, one per line, starting 1. 2. 3.'),
       set('agreement_guidelines', '1. Cancel by phone call or text at least 12 hours before your session. Email does not count. Later cancellations may be charged.\n2. Missing a session without telling us is charged.\n3. Payment is due before your monthly sessions start, unless we agreed otherwise.\n4. Complete each week\'s sessions in that week. We reschedule for illness and emergencies.\n5. Use all monthly sessions within 4 weeks. Unused sessions are lost unless we agreed otherwise.\n6. Sessions cannot be given to someone else.', 'Paste the full guidelines here, one rule per line.'),
       set('agreement_basketball', 'SHORT VERSION. 1. You release NFW Centurions and its staff from liability for injuries to your child, including where caused by their negligence.\n2. You understand that training and equipment carry risks, including injury or death, and you accept those risks for your child.\n3. You confirm that your child is physically fit to take part and you have told us about any condition. If your child trains without a physician\'s approval, you take responsibility for that.', 'Paste the full waiver here. Keep three parts, one per line, starting 1. 2. 3.'),
@@ -1282,7 +1288,7 @@ function frame() {
   $('#top').innerHTML = '<div class="wrap"><button class="brand" data-act="home"><img src="' + IMG.logo + '" alt="Harris Physical Fitness" width="112" height="60"></button><nav class="nav" id="nav" aria-label="Main">' +
     [['rates', 'Rates'], ['basketball', 'Basketball'], ['trainers', 'Trainers'], ['questions', 'Questions'], ['contact', 'Contact']].map(function (n) { return '<button data-act="sec" data-id="' + n[0] + '">' + n[1] + '</button>'; }).join('') +
     '<button data-act="formsHome">Forms</button><button class="mob" data-act="admin">Trainer sign in</button></nav><button class="btn small" data-act="book">Book a session</button><button class="menu" data-act="menu" aria-expanded="false" aria-controls="nav">Menu</button></div>';
-  $('#foot').innerHTML = '<div class="wrap"><div><h3>Harris Physical Fitness</h3><p>Personal training and basketball skills in north Fort Worth, Texas.</p>' + (window.PREVIEW ? '<p style="margin-top:8px">Design preview. Requests made here are not sent.</p>' : '') + '</div><div>' + CAT.trainers.map(function (t) { return '<p>' + esc(t.name) + ' <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a></p>'; }).join('') +
+  $('#foot').innerHTML = '<div class="wrap"><div><h3>Harris Physical Fitness</h3><p>Personal training and basketball skills in north Fort Worth, Texas.</p>' + (window.SITE_NOTE ? '<p style="margin-top:8px">' + esc(SITE_NOTE) + '</p>' : '') + '</div><div>' + CAT.trainers.map(function (t) { return '<p>' + esc(t.name) + ' <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a></p>'; }).join('') +
     '</div><div><p><a href="https://www.instagram.com/harrisphysicalfitness/" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://www.facebook.com/Harris-Physical-Fitness-189659434443709/" target="_blank" rel="noopener">Facebook</a></p></div><div><button class="text" data-act="admin" style="padding-top:0">Trainer sign in</button></div></div>';
 }
 function tel(p) { return String(p).replace(/[^\d+]/g, ''); }
@@ -1440,7 +1446,7 @@ var STEP = {
     return '<h2>Check your booking</h2><div class="card"><dl>' + row('Gym', '<b>' + esc(l.name) + '</b><br>' + esc(l.address), 'gym') + row('Package', '<b>' + esc(s.name) + '</b><br>' + s.minutes + ' minutes' + (s.sessions > 1 ? ' each' : ''), 'package') +
       row('Trainer and times', '<b>With ' + esc(t.name) + '</b><ul class="when">' + list.map(function (x) { return '<li>' + niceDate(x.date) + ', ' + clock(x.start) + (x.taken ? ' <span class="taken">taken</span>' : '') + '</li>'; }).join('') + '</ul>', 'time') +
       (BK.replace ? '' : row('Your details', '<b>' + esc(d.name) + '</b><br>' + esc(d.phone) + '<br>' + esc(d.email) + (s.kind === 'basketball' ? '<br>Athlete: ' + esc(d.athlete) : '') + (d.notes.trim() ? '<br>Note: ' + esc(d.notes) : ''), 'details')) +
-      '</dl><div class="total"><span>Total' + (extra ? '<br><small>Includes ' + money(extra) + ' for later or weekend times</small>' : '') + '</span><span class="price">' + money(s.price + extra) + '</span></div></div>' + (list.some(function (x) { return x.taken; }) ? '<div class="heads">Some of these times are already taken. You can still send the request, and ' + esc(t.name) + ' will tell you if they are possible or suggest another time.</div>' : '') + '<p class="soft" style="margin-top:14px">No payment now. Your trainer approves the times first, then you pay before your first session.' + (window.PREVIEW ? ' This is a preview, so no real request is sent.' : '') + '</p>';
+      '</dl><div class="total"><span>Total' + (extra ? '<br><small>Includes ' + money(extra) + ' for later or weekend times</small>' : '') + '</span><span class="price">' + money(s.price + extra) + '</span></div></div>' + (list.some(function (x) { return x.taken; }) ? '<div class="heads">Some of these times are already taken. You can still send the request, and ' + esc(t.name) + ' will tell you if they are possible or suggest another time.</div>' : '') + '<p class="soft" style="margin-top:14px">No payment now. Your trainer approves the times first, then you pay before your first session.' + (window.SITE_NOTE ? ' ' + esc(SITE_NOTE) : '') + '</p>';
   }
 };
 function weeksOf(s) { return Math.ceil(s.sessions / s.per_week); }
@@ -1558,7 +1564,7 @@ function formsHome() {
   show('forms', '<div class="wrap page"><h1>Forms</h1><p style="margin-top:14px;font-size:1.08rem">If you have booked, open the link in your email so your forms attach to your booking. Otherwise start here, using the same email you will book with.</p><ul class="lines" style="max-width:780px;margin-top:28px">' + Object.keys(FORM_NAMES).map(function (t) { return '<li><span><b>' + FORM_NAMES[t] + '</b><br>' + FORM_ABOUT[t] + '</span><button class="btn small" data-act="form" data-type="' + t + '">' + (t === 'physician' ? 'Get link' : 'Fill in') + '</button></li>'; }).join('') + '</ul></div>');
 }
 function openForm(type) {
-  show('form', '<div class="wrap page"><div class="sheet"><h1>' + FORM_NAMES[type] + '</h1>' + formHtml(type, FORM_TOKEN ? BOOKING : null) + '</div></div>'); startPad();
+  show('form', '<div class="wrap page"><div class="sheet"><h1>' + FORM_NAMES[type] + '</h1>' + (window.SITE_NOTE ? '<p class="heads">' + esc(SITE_NOTE) + ' Please do not enter real health details.</p>' : '') + formHtml(type, FORM_TOKEN ? BOOKING : null) + '</div></div>'); startPad();
 }
 function openDoctor(token) {
   FORM_TOKEN = token;
