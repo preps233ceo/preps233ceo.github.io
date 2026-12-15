@@ -62,6 +62,7 @@ var ADMIN_ACTIONS = {
 
 function api(action, payload) {
   try {
+    READ = {};
     payload = payload || {};
     if (Object.prototype.hasOwnProperty.call(PUBLIC_ACTIONS, action)) return ok_(PUBLIC_ACTIONS[action](payload));
     if (Object.prototype.hasOwnProperty.call(ADMIN_ACTIONS, action)) {
@@ -752,6 +753,7 @@ function token_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/
 function locked_(fn) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) throw new UserError_('The booking system is busy. Try again in a moment.');
+  READ = {};
   try { var out = fn(); SpreadsheetApp.flush(); return out; } finally { lock.releaseLock(); }
 }
 function book_() { return SpreadsheetApp.getActiveSpreadsheet(); }
@@ -760,10 +762,12 @@ function sheet_(t) {
   if (!s) throw new Error('Missing tab ' + t + '. Run setup.');
   return s;
 }
+/** Each tab is read once per request. Any write, or waiting for the lock, forces a fresh read. */
+var READ = {};
 function rows_(t) {
-  var s = sheet_(t), last = s.getLastRow(), cols = TABLES[t];
-  if (last < 2) return [];
-  return s.getRange(2, 1, last - 1, cols.length).getDisplayValues().map(function (v, i) {
+  var cols = TABLES[t];
+  if (!READ[t]) { var s = sheet_(t), last = s.getLastRow(); READ[t] = last < 2 ? [] : s.getRange(2, 1, last - 1, cols.length).getDisplayValues(); }
+  return READ[t].map(function (v, i) {
     var o = { _row: i + 2 };
     cols.forEach(function (c, j) { o[c] = v[j]; });
     return o;
@@ -773,16 +777,18 @@ function rows_(t) {
 function cell_(v) { v = String(v == null ? '' : v); return /^[=+\-@']/.test(v) ? "'" + v : v; }
 function insert_(t, list) {
   if (!list.length) return;
+  delete READ[t];
   var s = sheet_(t), cols = TABLES[t], at = s.getLastRow() + 1, short = at + list.length - 1 - s.getMaxRows();
   if (short > 0) s.insertRowsAfter(s.getMaxRows(), short);
   s.getRange(at, 1, list.length, cols.length).setNumberFormat('@').setValues(list.map(function (o) { return cols.map(function (c) { return cell_(o[c]); }); }));
 }
 function update_(t, row, patch) {
   var cols = TABLES[t];
+  delete READ[t];
   Object.keys(patch).forEach(function (k) { row[k] = String(patch[k] == null ? '' : patch[k]); });
   sheet_(t).getRange(row._row, 1, 1, cols.length).setValues([cols.map(function (c) { return cell_(row[c]); })]);
 }
-function remove_(t, row) { sheet_(t).deleteRow(row._row); }
+function remove_(t, row) { delete READ[t]; sheet_(t).deleteRow(row._row); }
 
 /* ---------- First-time setup. Safe to run again: it only fills empty tabs. ---------- */
 
