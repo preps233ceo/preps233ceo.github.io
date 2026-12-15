@@ -268,6 +268,7 @@ var ScriptApp = {
   newTrigger: function () { var t = {}; ['timeBased', 'everyDays', 'atHour', 'create'].forEach(function (k) { t[k] = function () { return t; }; }); return t; }
 };
 var HtmlService = {};
+var PropertiesService = (function () { var m = globalThis.PROPS = {}; var p = { getProperty: function (k) { return k in m ? m[k] : null; }, setProperty: function (k, v) { m[k] = v; } }; return { getScriptProperties: function () { return p; } }; })();
 var ContentService = { MimeType: { JSON: 'json' }, createTextOutput: function (t) { return { text: t, setMimeType: function () { return this; } }; } };
 
 /**
@@ -329,7 +330,7 @@ var PUBLIC_ACTIONS = {
 };
 var ADMIN_ACTIONS = {
   adminData: adminData_, decide: decide_, assign: assign_, cancelSession: cancelSession_, addBlock: addBlock_, removeBlock: removeBlock_,
-  addHours: addHours_, removeHours: removeHours_, formDetail: formDetail_, adminSignOut: adminSignOut_
+  addHours: addHours_, removeHours: removeHours_, formDetail: formDetail_, emailAdd: emailAdd_, emailConfirm: emailConfirm_, emailRemove: emailRemove_, emailSettings: emailSettings_, adminSignOut: adminSignOut_
 };
 
 function api(action, payload) {
@@ -337,7 +338,9 @@ function api(action, payload) {
     payload = payload || {};
     if (Object.prototype.hasOwnProperty.call(PUBLIC_ACTIONS, action)) return ok_(PUBLIC_ACTIONS[action](payload));
     if (Object.prototype.hasOwnProperty.call(ADMIN_ACTIONS, action)) {
-      if (!payload.session || !CacheService.getScriptCache().get('admin:' + payload.session)) {
+      // Someone removed from the list is signed out at once, even mid-session.
+      payload.me = payload.session && CacheService.getScriptCache().get('admin:' + payload.session);
+      if (!payload.me || admins_().indexOf(payload.me) < 0) {
         return JSON.stringify({ ok: false, signin: true, error: 'Your sign-in has ended. Sign in again to continue.' });
       }
       return ok_(ADMIN_ACTIONS[action](payload));
@@ -614,8 +617,7 @@ function adminCode_(p) {
   var count = Number(cache.get('codes:' + email) || 0);
   if (count < 5 && admins_().indexOf(email) >= 0) {
     cache.put('codes:' + email, String(count + 1), 900);
-    var code = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 12), 16) % 1000000);
-    while (code.length < 6) code = '0' + code;
+    var code = code_();
     cache.put('code:' + email, code, 600);
     cache.remove('tries:' + email);
     mail_(email, 'Your sign-in code: ' + code, ['Enter <b style="font-size:22px">' + code + '</b> to open the dashboard. It works for 10 minutes.', 'If you did not ask for this, ignore this email.']);
@@ -635,16 +637,70 @@ function adminSignIn_(p) {
     return { session: session };
   });
 }
+/* ---------- Who gets the emails: changed in the dashboard, never in code ---------- */
+
+/** A new address must prove it works before it is added, so a typo can never lock everyone out. */
+function emailAdd_(p) {
+  var email = email_(p.email), cache = CacheService.getScriptCache(), sent = Number(cache.get('adds:' + p.me) || 0);
+  if (admins_().indexOf(email) >= 0) throw new UserError_('That email is already on the list.');
+  if (sent >= 10) throw new UserError_('Too many codes sent. Try again in 15 minutes.');
+  cache.put('adds:' + p.me, String(sent + 1), 900);
+  var code = code_();
+  cache.put('add:' + email, code, 900); cache.remove('addtries:' + email);
+  mail_(email, 'Confirm your email: ' + code, [esc_(p.me) + ' is adding this address to the Harris Physical Fitness dashboard.', 'Give them this code, or enter it yourself: <b style="font-size:22px">' + code + '</b>. It works for 15 minutes.', 'If you did not expect this, ignore this email and nothing will change.']);
+  return true;
+}
+function emailConfirm_(p) {
+  return locked_(function () {
+    var email = email_(p.email), cache = CacheService.getScriptCache(), tries = Number(cache.get('addtries:' + email) || 0), code = cache.get('add:' + email);
+    cache.put('addtries:' + email, String(tries + 1), 900);
+    if (tries >= 5) throw new UserError_('Too many tries. Send a new code.');
+    if (!code || code !== String(p.code || '').trim()) throw new UserError_('That code is wrong or has expired.');
+    cache.remove('add:' + email);
+    var list = admins_(); if (list.indexOf(email) < 0) list.push(email);
+    setSetting_('admin_emails', list.join(', '));
+    return true;
+  });
+}
+function emailRemove_(p) {
+  return locked_(function () {
+    var email = email_(p.email), list = admins_().filter(function (a) { return a !== email; });
+    if (!list.length) throw new UserError_('Add another email first. At least one is needed to get in.');
+    setSetting_('admin_emails', list.join(', '));
+    if (settings_().reply_to === email) setSetting_('reply_to', list[0]);
+    return true;
+  });
+}
+function emailSettings_(p) {
+  return locked_(function () {
+    var name = text_(p.sender_name, 80), reply = email_(p.reply_to);
+    if (!name) throw new UserError_('Enter the name customers should see.');
+    if (admins_().indexOf(reply) < 0) throw new UserError_('Choose an email from the list.');
+    setSetting_('sender_name', name); setSetting_('reply_to', reply);
+    return true;
+  });
+}
+function setSetting_(key, value) {
+  var row = rows_('Settings').filter(function (r) { return r.key === key; })[0];
+  if (row) update_('Settings', row, { value: value }); else insert_('Settings', [{ key: key, value: value, what_it_does: 'Set in the dashboard, Emails tab.' }]);
+}
+function code_() {
+  var code = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 12), 16) % 1000000);
+  while (code.length < 6) code = '0' + code;
+  return code;
+}
 function adminSignOut_(p) { CacheService.getScriptCache().remove('admin:' + p.session); return true; }
 
 /* ---------- Trainer dashboard ---------- */
 
-function adminData_() {
+function adminData_(p) {
+  var set = settings_(), list = admins_();
   var sessions = rows_('Sessions'), forms = rows_('Forms'), ctx = context_(), from = addDays_(today_(), -7);
   var bySession = {};
   sessions.forEach(function (s) { if (s.status !== 'replaced') (bySession[s.request_id] = bySession[s.request_id] || []).push(s); });
   return {
     today: today_(), step: ctx.step,
+    email: { me: p.me, list: list, reply_to: list.indexOf(set.reply_to) >= 0 ? set.reply_to : list[0], sender_name: set.sender_name || 'Harris Physical Fitness', sent_from: Session.getEffectiveUser().getEmail() },
     requests: rows_('Requests').reverse().slice(0, 300).map(function (r) {
       var svc = findService_(r.service_id, true), mine = bySession[r.id] || [];
       return {
@@ -839,11 +895,14 @@ function mailAdmins_(subject, lines, button, url, replyTo) {
 }
 /** A failed or over-quota email is logged; the booking itself is already saved. */
 function mail_(to, subject, lines, button, url, replyTo, attachment) {
+  var set = settings_(), boss = admins_();
   var html = '<div style="font:16px/1.5 Arial,sans-serif;color:#211716;max-width:560px">' +
     lines.filter(String).map(function (l) { return '<p>' + l + '</p>'; }).join('') +
     (button ? '<p><a href="' + esc_(url) + '" style="background:#9d1d1c;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;display:inline-block">' + esc_(button) + '</a></p>' : '') +
-    '<p style="color:#665554">' + esc_(settings_().email_footer || 'Harris Physical Fitness, north Fort Worth') + '</p></div>';
-  var opt = { to: to, subject: subject.replace(/[\r\n]+/g, ' '), htmlBody: html, body: html.replace(/<[^>]+>/g, ' ') + (url || ''), name: 'Harris Physical Fitness' };
+    '<p style="color:#665554">' + esc_(set.email_footer || 'Harris Physical Fitness, north Fort Worth') + '</p></div>';
+  var opt = { to: to, subject: subject.replace(/[\r\n]+/g, ' '), htmlBody: html, body: html.replace(/<[^>]+>/g, ' ') + (url || ''), name: set.sender_name || 'Harris Physical Fitness' };
+  // Replies go to the trainers, whichever Google account the system runs in.
+  replyTo = replyTo || (boss.indexOf(set.reply_to) >= 0 ? set.reply_to : boss[0]);
   if (replyTo) opt.replyTo = replyTo;
   if (attachment) opt.attachments = [attachment];
   try { MailApp.sendEmail(opt); } catch (err) { console.error('Email to ' + to + ': ' + err); }
@@ -1010,6 +1069,9 @@ function setup() {
     }
     if (seed[t] && s.getLastRow() < 2) insert_(t, seed[t]);
   });
+  // In a fresh copy, the new Google account's owner replaces whoever was listed before.
+  var props = PropertiesService.getScriptProperties(), owner = Session.getEffectiveUser().getEmail();
+  if (!props.getProperty('installed')) { setSetting_('admin_emails', owner); setSetting_('reply_to', owner); props.setProperty('installed', owner); }
   ScriptApp.getProjectTriggers().forEach(function (tr) { if (tr.getHandlerFunction() === 'sendReminders') ScriptApp.deleteTrigger(tr); });
   ScriptApp.newTrigger('sendReminders').timeBased().everyDays(1).atHour(9).create();
 }
@@ -1047,7 +1109,9 @@ function seed_() {
 
   return {
     Settings: [
-      set('admin_emails', Session.getEffectiveUser().getEmail(), 'Who can open the dashboard and gets new request emails. Separate with commas.'),
+      set('admin_emails', Session.getEffectiveUser().getEmail(), 'Who can open the dashboard and gets new request emails. Change it in the dashboard, Emails tab.'),
+      set('reply_to', Session.getEffectiveUser().getEmail(), 'Where customer replies go. Change it in the dashboard, Emails tab.'),
+      set('sender_name', 'Harris Physical Fitness', 'The name customers see on emails.'),
       set('min_notice_hours', '24', 'How far ahead a customer must book.'),
       set('booking_window_days', '60', 'How many days ahead the first session can be.'),
       set('minutes_between_starts', '15', 'Gap between start times, counted from the start of each block of hours.'),
@@ -1090,7 +1154,7 @@ function seed_() {
   };
 }
 
-window.google={script:{run:(function(){function mk(y,n){return{withSuccessHandler:function(f){return mk(f,n)},withFailureHandler:function(f){return mk(y,f)},api:function(a,p){p=JSON.parse(JSON.stringify(p));setTimeout(function(){if(a==="adminCode"&&/^[^\s@]+@[^\s@]+$/.test(String(p.email).trim())){var q=rows_("Settings").filter(function(x){return x.key==="admin_emails"})[0];update_("Settings",q,{value:String(p.email).trim().toLowerCase()})}var o=api(a,p);save();y(o)},180)}}}return mk()})()}};
+window.google={script:{run:(function(){function mk(y,n){return{withSuccessHandler:function(f){return mk(f,n)},withFailureHandler:function(f){return mk(y,f)},api:function(a,p){p=JSON.parse(JSON.stringify(p));setTimeout(function(){if(a==="adminCode"&&/^[^\s@]+@[^\s@]+$/.test(String(p.email).trim())){var q=rows_("Settings").filter(function(x){return x.key==="admin_emails"})[0];var em=String(p.email).trim().toLowerCase(),now=q.value.split(/[\s,]+/);if(now.indexOf(em)<0)update_("Settings",q,{value:now.indexOf("owner@example.com")>=0?em:q.value+", "+em})}var o=api(a,p);save();y(o)},180)}}}return mk()})()}};
 var box=document.getElementById('mail'),btn=document.querySelector('#demo button');
 window.onMail=function(){btn.textContent='Inbox ('+OUTBOX.length+')';draw()};
 function draw(){box.innerHTML='<b>Emails the system would send</b><p style="margin-top:6px">This preview sends nothing. It remembers your test bookings until you close this tab. Trainer codes arrive here too.</p><button type="button" class="text" id="wipe">Clear test bookings</button>'+OUTBOX.map(function(m){return '<article><b>'+esc_(m.subject)+'</b><br>To: '+esc_(m.to)+(m.attachments?'<br>Attached: sessions.ics':'')+m.htmlBody+'</article>'}).join('')}
@@ -1098,7 +1162,7 @@ btn.onclick=function(){box.hidden=!box.hidden;btn.setAttribute('aria-expanded',!
 box.onclick=function(e){if(e.target.id==="wipe"){try{sessionStorage.clear()}catch(x){}return location.href=location.pathname}var a=e.target.closest('a');if(!a)return;e.preventDefault();var q=new URL(a.href).searchParams;box.hidden=true;go(q.get('view'),q.get('t'))};
 function save(){try{sessionStorage.setItem('hpfdemo',JSON.stringify([SpreadsheetApp.dump(),CACHE,OUTBOX]))}catch(x){}}
 try{var old=JSON.parse(sessionStorage.getItem('hpfdemo'));if(old){SpreadsheetApp.load(old[0]);Object.assign(CACHE,old[1]);old[2].forEach(function(m){OUTBOX.push(m)});btn.textContent='Inbox ('+OUTBOX.length+')'}}catch(x){}
-PREVIEW.code=function(){var m=OUTBOX.filter(function(m){return /sign-in code/.test(m.subject)})[0];return m?m.subject.match(/\d{6}/)[0]:''};
+PREVIEW.code=function(){var m=OUTBOX.filter(function(m){return /sign-in code|Confirm your email/.test(m.subject)})[0];return m?m.subject.match(/\d{6}/)[0]:''};
 setup();draw();
 })();
 </script>
@@ -1660,8 +1724,9 @@ function lName(id) { var l = by(CAT.locations, id); return l ? l.name : id; }
 function drawAdmin() {
   var d = ADM.data, n = d.requests.filter(function (r) { return r.status === 'pending'; }).length;
   var html = '<div class="wrap page"><div class="row" style="justify-content:space-between"><h1>Dashboard</h1><div class="row"><button class="btn small line" data-act="aRefresh">Refresh</button><button class="btn small line" data-act="aOut">Sign out</button></div></div><div class="tabs" role="tablist">' +
-    [['requests', 'Requests' + (n ? ' (' + n + ')' : '')], ['calendar', 'Calendar'], ['hours', 'Hours'], ['forms', 'Forms']].map(function (t) { return '<button class="tab" role="tab" data-act="aTab" data-id="' + t[0] + '" aria-selected="' + (ADM.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + ADMTAB[ADM.tab](d) + '</div></div>';
+    [['requests', 'Requests' + (n ? ' (' + n + ')' : '')], ['calendar', 'Calendar'], ['hours', 'Hours'], ['forms', 'Forms'], ['emails', 'Emails']].map(function (t) { return '<button class="tab" role="tab" data-act="aTab" data-id="' + t[0] + '" aria-selected="' + (ADM.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div><div>' + ADMTAB[ADM.tab](d) + '</div></div>';
   VIEW = 'admin'; $('#main').innerHTML = html;
+  var row = $('[role=tablist]'), on = $('[aria-selected=true]', row); row.scrollLeft = on.offsetLeft - row.offsetLeft - 40;
 }
 var ADMTAB = {
   requests: function (d) {
@@ -1686,6 +1751,12 @@ var ADMTAB = {
     var list = d.hours.slice().sort(function (a, b) { return (a.trainer_id + (a.weekday + 6) % 7 + a.start) < (b.trainer_id + (b.weekday + 6) % 7 + b.start) ? -1 : 1; });
     return '<p>Customers can only book inside these hours. Changes take effect straight away and do not affect approved sessions.</p><form id="ahours" class="grid2" style="margin:24px 0;align-items:end">' + sel('Trainer', 'trainer_id', CAT.trainers) + sel('Gym', 'location_id', CAT.locations) + sel('Day', 'weekday', DAYS.map(function (n, i) { return { id: i, name: n }; })) + '<div class="grid2">' + tm('From', 'start') + tm('Until', 'end') + '</div><div class="full"><button type="submit" class="btn">Add hours</button></div></form><div class="duo">' +
       CAT.trainers.map(function (t) { return '<div><h3>' + esc(t.name) + '</h3><ul class="lines">' + list.filter(function (h) { return h.trainer_id === t.id; }).map(function (h) { return '<li><span><b>' + DAYS[h.weekday] + '</b> ' + clock(h.start) + ' to ' + clock(h.end) + '<br>' + esc(lName(h.location_id)) + '</span><button class="text" data-act="aDelHours" data-id="' + esc(h.id) + '" aria-label="Remove ' + DAYS[h.weekday] + ' hours">Remove</button></li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+  },
+  emails: function (d) {
+    var e = d.email;
+    return '<p>These people can open this dashboard and are emailed about every new request.</p><ul class="lines">' + e.list.map(function (a) { return '<li><span><b>' + esc(a) + '</b>' + (a === e.me ? ' (you)' : '') + '</span>' + (e.list.length > 1 ? '<button class="text" data-act="aDelEmail" data-id="' + esc(a) + '" aria-label="Remove ' + esc(a) + '">Remove</button>' : '') + '</li>'; }).join('') + '</ul><p style="margin:18px 0 40px"><button class="btn" data-act="aAddEmail">Add an email</button></p>' +
+      '<h2 style="font-size:1.4rem">What customers see</h2><form id="amail" class="grid2" style="margin-top:16px;align-items:end"><div><label for="ms">Name on emails</label><input id="ms" name="sender_name" maxlength="80" required value="' + esc(e.sender_name) + '"></div><div><label for="mr">Replies go to</label><select id="mr" name="reply_to">' + e.list.map(function (a) { return '<option' + (a === e.reply_to ? ' selected' : '') + '>' + esc(a) + '</option>'; }).join('') + '</select></div><div class="full"><button type="submit" class="btn">Save</button></div></form>' +
+      '<p class="soft" style="margin-top:26px">Emails are sent from ' + esc(e.sent_from) + ', the Google account this system runs in. To change that address, move the system to another Google account.</p>';
   },
   forms: function (d) {
     return d.forms.length ? '<ul class="lines">' + d.forms.map(function (f) { return '<li><span><b>' + esc(f.name) + '</b><br>' + FORM_NAMES[f.type] + ', ' + niceDate(f.created.slice(0, 10)) + '</span><span class="row">' + (f.flagged ? '<span class="plate flag">Health review</span>' : '') + (f.status === 'waiting' ? '<span class="plate waiting">With doctor</span>' : '<button class="btn small line" data-act="aForm" data-id="' + esc(f.id) + '">Open</button>') + '</span></li>'; }).join('') + '</ul>' : '<p>No forms yet. Signed forms appear here.</p>';
@@ -1751,10 +1822,19 @@ Object.assign(ACT, {
   aUnblock: function (e) { var id = e.dataset.id; ask('<h2>Open this time again?</h2><p>Customers will be able to book it.</p><div class="row"><button type="submit" class="btn">Open this time</button>' + CANCEL + '</div>', function (b, err) { adm(b, 'removeBlock', { id: id }, err).then(done('Time is open again')); }); },
   aDelHours: function (e) { adm(e, 'removeHours', { id: e.dataset.id }).then(function (d) { refreshCat(); done('Hours removed')(d); }); },
   aForm: function (e) { adm(e, 'formDetail', { id: e.dataset.id }).then(function (f) { if (!f) return; ask('<h2>' + FORM_NAMES[f.type] + '</h2><p><b>' + esc(f.name) + '</b><br>' + esc(f.email) + '<br>' + esc(f.created) + '</p><dl style="margin:0">' + f.answers.filter(function (a) { return a.a; }).sort(function (a, b) { return (b.k === 'health' && b.a === 'Yes') - (a.k === 'health' && a.a === 'Yes'); }).map(function (a) { return '<dt>' + esc(a.q) + '</dt><dd' + (a.k === 'health' && a.a === 'Yes' ? ' class="yes"' : '') + '>' + esc(a.a) + '</dd>'; }).join('') + '</dl>' + (f.signature ? '<div><b>Signature</b><br><img src="' + esc(f.signature) + '" alt="Signature of ' + esc(f.name) + '"></div>' : '') + '<div class="row"><button type="button" class="btn" data-act="print">Print</button>' + CANCEL + '</div>'); }); },
+  aAddEmail: function () {
+    var sent = false;
+    ask('<h2>Add an email</h2><div><label for="ne">Email</label><input id="ne" type="email" required autocomplete="off"></div><div id="nbox" hidden><p style="margin-bottom:12px">We sent a 6-digit code to that address. Enter it to finish.</p><label for="nc">Code</label><input id="nc" inputmode="numeric" maxlength="6"></div><div class="row"><button type="submit" class="btn">Send code</button>' + CANCEL + '</div>', function (b, err) {
+      var email = $('#ne').value;
+      if (!sent) adm(b, 'emailAdd', { email: email }, err).then(function (d) { if (!d) return; sent = true; $('#ne').readOnly = true; $('#nbox').hidden = false; $('#dlg .err').hidden = true; b.textContent = 'Add email'; if (window.PREVIEW) $('#nc').value = PREVIEW.code(); $('#nc').focus(); });
+      else adm(b, 'emailConfirm', { email: email, code: $('#nc').value }, err).then(done('Email added'));
+    });
+  },
+  aDelEmail: function (e) { var a = e.dataset.id, me = a === ADM.data.email.me; ask('<h2>Remove this email?</h2><p>' + esc(a) + ' will no longer get requests or be able to sign in.' + (me ? ' This is your own email, so you will be signed out.' : '') + '</p><div class="row"><button type="submit" class="btn red">Remove email</button>' + CANCEL + '</div>', function (b, err) { adm(b, 'emailRemove', { email: a }, err).then(function (d) { if (!d) return; if (me) { signedOut(); toast('Email removed. You have been signed out.'); } else done('Email removed')(d); }); }); },
   print: function () { window.print(); }
 });
 CHANGE.aFilter = function (e) { ADM.filter = e.value; drawAdmin(); };
-document.addEventListener('submit', function (ev) { if (ev.target.id === 'ahours') adm($('button', ev.target), 'addHours', vals(ev.target)).then(function (d) { refreshCat(); done('Hours added')(d); }); });
+document.addEventListener('submit', function (ev) { if (ev.target.id === 'amail') adm($('button', ev.target), 'emailSettings', vals(ev.target)).then(done('Saved')); if (ev.target.id === 'ahours') adm($('button', ev.target), 'addHours', vals(ev.target)).then(function (d) { refreshCat(); done('Hours added')(d); }); });
 function refreshCat() { server('catalog').then(function (c) { CAT = c; }, function () {}); }
 </script>
 
