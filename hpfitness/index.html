@@ -175,7 +175,7 @@ dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-dir
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>#demo{position:fixed;right:16px;bottom:16px;z-index:40}#demo>button{min-height:48px;border-radius:999px;border:2px solid #fff;background:#211716;color:#fff;font:700 1rem Archivo,sans-serif;padding:10px 20px;cursor:pointer}#mail{position:fixed;right:16px;bottom:76px;width:min(420px,calc(100% - 32px));max-height:70vh;overflow:auto;background:#fff;border:2px solid #211716;border-radius:10px;padding:20px;z-index:41}#mail article{border-top:1px solid #e6d3d2;padding:14px 0}</style>
-<script>window.PREVIEW=true</script><style>@media(max-width:720px){#demo{bottom:92px}#mail{bottom:150px}}</style><div id="demo"><button type="button" aria-expanded="false">Preview inbox</button></div><div id="mail" hidden></div>
+<script>window.PREVIEW=true</script><style>@media(max-width:720px){#demo{bottom:92px}body:has(#tnote .heads) #demo{bottom:190px}#mail{bottom:150px}}</style><div id="demo"><button type="button" aria-expanded="false">Preview inbox</button></div><div id="mail" hidden></div>
 <script>
 (function(){
 /* Stand-ins for Google's services so the real Code.gs runs in a browser or Node. Preview only. */
