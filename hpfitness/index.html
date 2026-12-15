@@ -103,8 +103,8 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 .opt input{margin-top:3px}.opt b{display:block}.opt .price{margin-left:auto;font-size:1.2rem}
 .weekbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .busy{opacity:.45;pointer-events:none}
-.wiz{width:min(900px,100% - 40px);padding-top:36px}
-.prog{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:26px 0 34px;padding:0}
+.wiz{width:min(900px,100% - 40px);padding-top:26px}.wiz h1{font-size:2rem}
+.prog{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:18px 0 24px;padding:0}
 .prog button{width:100%;min-height:52px;display:flex;align-items:center;gap:9px;background:none;border:0;border-top:5px solid var(--rule);padding:10px 0 0;font-family:inherit;font-size:1rem;color:var(--soft);text-align:left}
 .prog button:not([disabled]){cursor:pointer;color:var(--brand)}.prog .past button{border-color:var(--brand)}.prog [aria-current] button{border-color:var(--mark);color:var(--ink);font-weight:700}
 #step{min-height:300px}#step>h2{font-size:1.6rem;margin-bottom:10px}#step>h2:focus{outline:none;box-shadow:none}#step form{margin-top:20px}
@@ -119,7 +119,8 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 .day[disabled]{background:none;color:#7d6b6a;font-weight:400;cursor:default}.day:not([disabled]):hover,.day[aria-pressed=true]{border-color:var(--brand)}.day.today{text-decoration:underline;text-underline-offset:4px}
 .day.on,.day.on[disabled]{background:var(--brand);color:#fff;font-weight:700}.day.rep,.day.rep[disabled]{border:2px dashed var(--brand);color:var(--deep)}
 #times h3{margin:10px 0 4px}#times .soft{margin:2px 0 10px}#picked{margin-top:22px}
-.tlist{max-height:292px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--rule);border-radius:8px;position:relative;scrollbar-width:thin}
+.tlist{max-height:314px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:relative;scrollbar-width:thin;scrollbar-color:var(--brand) var(--rule)}
+.tbox{border:2px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:12px}.more{display:block;width:100%;min-height:44px;border:0;background:var(--floor);color:var(--brand);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}.more::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border:solid;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}.more.up::after{transform:translateY(2px) rotate(225deg)}
 .slot{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 16px;border:0;border-bottom:1px solid var(--rule);background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;cursor:pointer;font-variant-numeric:tabular-nums}.slot:last-child{border:0}.slot:hover{background:var(--floor)}.slot span{color:var(--green);font-size:.95rem}.slot.gone b{font-weight:400;color:var(--soft)}.slot.gone span{color:var(--soft)}
 .slot[aria-pressed=true]{background:var(--brand)}.slot[aria-pressed=true] b,.slot[aria-pressed=true] span{color:#fff;font-weight:700}.slot:focus-visible{outline-offset:-4px}
 .day.full{background:#fff;border-color:var(--rule);color:var(--soft);font-weight:400}.heads{background:var(--yellow-bg);color:#5f4000;border-radius:8px;padding:14px 18px;margin-top:16px}
@@ -163,6 +164,35 @@ dialog{border:0;border-radius:10px;padding:28px;width:min(620px,calc(100% - 32px
 dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-direction:column;gap:18px}dialog dt{font-weight:600;margin-top:12px}dialog dd{margin:2px 0 0;white-space:pre-line}dialog .yes{color:var(--red);font-weight:700}
 #toast{width:max-content;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:6px;padding:0;font-weight:600;z-index:60;max-width:calc(100% - 32px)}#toast.on{padding:14px 20px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.mob{display:none}
+/* phones */
+@media(max-width:720px){
+ body{font-size:16px}.wrap{width:calc(100% - 32px)}h1{font-size:1.95rem}h2{font-size:1.55rem}
+ .top .wrap{min-height:58px}.brand{padding:4px 0}.brand img{width:90px;height:48px}.nav{padding:8px 16px 14px;max-height:calc(100dvh - 58px);overflow:auto}.nav button{min-height:48px;border-bottom:1px solid var(--rule);border-radius:0}.mob{display:block}
+ .sec{padding:40px 0}.page{padding:26px 0 64px}.foot{padding:32px 0 calc(90px + env(safe-area-inset-bottom))}.foot a,.foot .text{display:inline-block;padding:8px 0}
+ .hero .wrap{padding:28px 0 22px}.hero p{font-size:1.05rem;margin-bottom:18px}.hero .row{flex-wrap:nowrap}.hero .row .btn{flex:1;padding:10px 8px}.lead{gap:14px;margin-bottom:20px}.gal img{height:215px}
+ .car{margin-top:18px}.cbar{margin-top:10px}.track{gap:12px}.three .track,.gal .track{grid-auto-columns:82%}.tile{padding:18px}
+ .steps{margin-top:16px;gap:10px}.steps li{padding:12px 14px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin:18px -16px 16px;padding:3px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;white-space:nowrap}
+ .rate{grid-template-columns:1fr auto;gap:2px 14px;padding:14px 16px}.rate>div{display:contents}.rate h3{grid-area:1/1;align-self:center;font-size:1.08rem}.rate .price{grid-area:1/2;font-size:1.25rem;text-align:right}.rate p{grid-area:2/1;font-size:.95rem}.rate .btn{grid-area:2/2;align-self:center}
+ .club{flex-direction:row;align-items:center;gap:14px}.club img{width:92px}
+ .coach{gap:14px}.coach img{aspect-ratio:auto;height:270px}.coach h3{font-size:1.5rem}.coach p{margin:8px 0 16px;font-size:1rem}
+ summary{padding:15px 0;font-size:1.02rem}.duo{gap:28px}
+ /* booking steps fill the screen: no extra button or footer in the way */
+ [data-view=book] .top .btn,[data-view=book] .foot{display:none}[data-view=book] .menu{margin-left:auto}
+ .wiz{width:calc(100% - 32px);padding:14px 0 0}.wiz>h1{position:absolute;left:-9999px}.prog{margin:0 0 18px}.prog button{min-height:44px;padding-top:6px}
+ #step{min-height:calc(100dvh - 240px)}#step>h2{font-size:1.4rem;margin-bottom:6px}#step .tabs{margin-top:12px;margin-bottom:12px}
+ .opts{gap:10px;margin-top:14px}.opt{padding:13px 14px;gap:12px}.opt .price{font-size:1.15rem}
+ .wnav{margin:18px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(60,10,10,.07);gap:10px}
+ .dtp{padding:10px;gap:10px;margin-top:12px}.mbar{margin-bottom:2px}.mgrid{gap:2px}.day{aspect-ratio:auto;height:40px;width:40px;min-height:0}.wd{font-size:.85rem;padding:2px 0}
+ #times{scroll-margin-top:70px;border-top:1px solid var(--rule);padding-top:4px}.tbox{margin-top:8px}.tlist{max-height:clamp(168px,calc(100dvh - 350px),312px)}.slot{min-height:48px}#picked{margin-top:16px}
+ .heads{padding:12px 14px}.total .price{font-size:1.6rem}
+ #toast{bottom:88px}dialog{padding:20px;width:calc(100% - 20px);max-height:92dvh}
+ /* dashboard */
+ .req{padding:16px;gap:14px}.req .do{display:grid;grid-template-columns:1fr 1fr;min-width:0}.req .do .btn{padding:8px 6px;font-size:.96rem}.req .do .btn:first-child:nth-last-child(odd){grid-column:1/-1}
+ .cal{gap:8px}.cal>div{padding:10px 12px}.cal>div:has(.free0){display:flex;justify-content:space-between;align-items:center}.cal>div:has(.free0) h3{margin:0}
+ .weekbar b{text-align:center;font-size:.98rem}.weekbar .btn{padding:6px 10px}[role=tablist]{gap:6px}[role=tablist] .tab{padding:8px 10px;font-size:.93rem}.wnav .btn{padding:10px 8px;white-space:nowrap}.lines li{padding:11px 0}
+}
 @media print{body>*:not(dialog){display:none}dialog{position:static;max-height:none;width:100%}dialog .btn{display:none}}
 </style>
 
@@ -175,7 +205,7 @@ dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-dir
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>#demo{position:fixed;right:16px;bottom:16px;z-index:40}#demo>button{min-height:48px;border-radius:999px;border:2px solid #fff;background:#211716;color:#fff;font:700 1rem Archivo,sans-serif;padding:10px 20px;cursor:pointer}#mail{position:fixed;right:16px;bottom:76px;width:min(420px,calc(100% - 32px));max-height:70vh;overflow:auto;background:#fff;border:2px solid #211716;border-radius:10px;padding:20px;z-index:41}#mail article{border-top:1px solid #e6d3d2;padding:14px 0}</style>
-<script>window.PREVIEW=true</script><style>@media(max-width:720px){#demo{bottom:92px}body:has(#tnote .heads) #demo{bottom:190px}#mail{bottom:150px}}</style><div id="demo"><button type="button" aria-expanded="false">Preview inbox</button></div><div id="mail" hidden></div>
+<script>window.PREVIEW=true</script><style>@media(max-width:720px){#demo{right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}#demo>button{min-height:44px;padding:8px 16px;font-size:.92rem}[data-view=book] #demo{top:7px;bottom:auto;right:84px}#mail{right:10px;left:10px;width:auto;bottom:66px;max-height:72dvh}[data-view=book] #mail{top:62px;bottom:auto}}</style><div id="demo"><button type="button" aria-expanded="false">Inbox</button></div><div id="mail" hidden></div>
 <script>
 (function(){
 /* Stand-ins for Google's services so the real Code.gs runs in a browser or Node. Preview only. */
@@ -207,7 +237,9 @@ var SpreadsheetApp = (function () {
     }
   };
   var b = { getSheetByName: function (n) { return tabs[n] || null; }, insertSheet: function (n) { return tabs[n] = new Sheet(n); } };
-  return { getActiveSpreadsheet: function () { return b; }, flush: function () {} };
+  function dump() { var o = {}; Object.keys(tabs).forEach(function (k) { o[k] = tabs[k].d; }); return o; }
+  function load(o) { Object.keys(o).forEach(function (k) { (tabs[k] = new Sheet(k)).d = o[k]; }); }
+  return { dump: dump, load: load, getActiveSpreadsheet: function () { return b; }, flush: function () {} };
 })();
 var Utilities = {
   getUuid: function () { return globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); },
@@ -219,7 +251,7 @@ var Utilities = {
 };
 var Session = { getScriptTimeZone: function () { return 'America/Chicago'; }, getEffectiveUser: function () { return { getEmail: function () { return 'owner@example.com'; } }; } };
 var LockService = { getScriptLock: function () { return { tryLock: function () { if (LOCKED) throw new Error('Nested lock'); return LOCKED = true; }, releaseLock: function () { LOCKED = false; } }; } };
-var CacheService = (function () { var m = {}; var c = { get: function (k) { return k in m ? m[k] : null; }, put: function (k, v) { m[k] = v; }, remove: function (k) { delete m[k]; } }; return { getScriptCache: function () { return c; } }; })();
+var CacheService = (function () { var m = globalThis.CACHE = {}; var c = { get: function (k) { return k in m ? m[k] : null; }, put: function (k, v) { m[k] = v; }, remove: function (k) { delete m[k]; } }; return { getScriptCache: function () { return c; } }; })();
 var CalendarApp = (function () {
   var c = { createEvent: function (t, a, b) { var id = 'ev' + Math.random(); EVENTS[id] = { t: t, a: a, b: b }; return { getId: function () { return id; } }; }, getEventById: function (id) { return EVENTS[id] ? { deleteEvent: function () { delete EVENTS[id]; } } : null; } };
   return { getDefaultCalendar: function () { return c; }, getCalendarById: function () { return c; } };
@@ -1029,12 +1061,14 @@ function seed_() {
   };
 }
 
-window.google={script:{run:(function(){function mk(y,n){return{withSuccessHandler:function(f){return mk(f,n)},withFailureHandler:function(f){return mk(y,f)},api:function(a,p){p=JSON.parse(JSON.stringify(p));setTimeout(function(){y(api(a,p))},180)}}}return mk()})()}};
+window.google={script:{run:(function(){function mk(y,n){return{withSuccessHandler:function(f){return mk(f,n)},withFailureHandler:function(f){return mk(y,f)},api:function(a,p){p=JSON.parse(JSON.stringify(p));setTimeout(function(){var o=api(a,p);save();y(o)},180)}}}return mk()})()}};
 var box=document.getElementById('mail'),btn=document.querySelector('#demo button');
-window.onMail=function(){btn.textContent='Preview inbox ('+OUTBOX.length+')';draw()};
-function draw(){box.innerHTML='<b>Emails the system would send</b><p style="margin-top:6px">This preview sends nothing and forgets everything when you reload. To sign in as a trainer, use <b>owner@example.com</b> and the code that lands here.</p>'+OUTBOX.map(function(m){return '<article><b>'+esc_(m.subject)+'</b><br>To: '+esc_(m.to)+(m.attachments?'<br>Attached: sessions.ics':'')+m.htmlBody+'</article>'}).join('')}
+window.onMail=function(){btn.textContent='Inbox ('+OUTBOX.length+')';draw()};
+function draw(){box.innerHTML='<b>Emails the system would send</b><p style="margin-top:6px">This preview sends nothing. It remembers your test bookings until you close this tab. Trainer codes arrive here too.</p><button type="button" class="text" id="wipe">Clear test bookings</button>'+OUTBOX.map(function(m){return '<article><b>'+esc_(m.subject)+'</b><br>To: '+esc_(m.to)+(m.attachments?'<br>Attached: sessions.ics':'')+m.htmlBody+'</article>'}).join('')}
 btn.onclick=function(){box.hidden=!box.hidden;btn.setAttribute('aria-expanded',!box.hidden)};
-box.onclick=function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var q=new URL(a.href).searchParams;box.hidden=true;go(q.get('view'),q.get('t'))};
+box.onclick=function(e){if(e.target.id==="wipe"){try{sessionStorage.clear()}catch(x){}return location.href=location.pathname}var a=e.target.closest('a');if(!a)return;e.preventDefault();var q=new URL(a.href).searchParams;box.hidden=true;go(q.get('view'),q.get('t'))};
+function save(){try{sessionStorage.setItem('hpfdemo',JSON.stringify([SpreadsheetApp.dump(),CACHE,OUTBOX]))}catch(x){}}
+try{var old=JSON.parse(sessionStorage.getItem('hpfdemo'));if(old){SpreadsheetApp.load(old[0]);Object.assign(CACHE,old[1]);old[2].forEach(function(m){OUTBOX.push(m)});btn.textContent='Inbox ('+OUTBOX.length+')'}}catch(x){}
 setup();draw();
 })();
 </script>
@@ -1223,12 +1257,12 @@ function run(btn, action, payload, onErr) {
 function frame() {
   $('#top').innerHTML = '<div class="wrap"><button class="brand" data-act="home"><img src="' + IMG.logo + '" alt="Harris Physical Fitness" width="112" height="60"></button><nav class="nav" id="nav" aria-label="Main">' +
     [['rates', 'Rates'], ['basketball', 'Basketball'], ['trainers', 'Trainers'], ['questions', 'Questions'], ['contact', 'Contact']].map(function (n) { return '<button data-act="sec" data-id="' + n[0] + '">' + n[1] + '</button>'; }).join('') +
-    '<button data-act="formsHome">Forms</button></nav><button class="btn small" data-act="book">Book a session</button><button class="menu" data-act="menu" aria-expanded="false" aria-controls="nav">Menu</button></div>';
+    '<button data-act="formsHome">Forms</button><button class="mob" data-act="admin">Trainer sign in</button></nav><button class="btn small" data-act="book">Book a session</button><button class="menu" data-act="menu" aria-expanded="false" aria-controls="nav">Menu</button></div>';
   $('#foot').innerHTML = '<div class="wrap"><div><h3>Harris Physical Fitness</h3><p>Personal training and basketball skills in north Fort Worth, Texas.</p>' + (window.PREVIEW ? '<p style="margin-top:8px">Design preview. Requests made here are not sent.</p>' : '') + '</div><div>' + CAT.trainers.map(function (t) { return '<p>' + esc(t.name) + ' <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a></p>'; }).join('') +
     '</div><div><p><a href="https://www.instagram.com/harrisphysicalfitness/" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://www.facebook.com/Harris-Physical-Fitness-189659434443709/" target="_blank" rel="noopener">Facebook</a></p></div><div><button class="text" data-act="admin" style="padding-top:0">Trainer sign in</button></div></div>';
 }
 function tel(p) { return String(p).replace(/[^\d+]/g, ''); }
-function show(view, html) { VIEW = view; $('#nav').classList.remove('open'); $('#main').innerHTML = html; window.scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
+function show(view, html) { VIEW = view; document.body.dataset.view = view; $('#nav').classList.remove('open'); $('#main').innerHTML = html; window.scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
 
 /* ---------- Home ---------- */
 function home(section) {
@@ -1426,12 +1460,17 @@ function takenText(x, weeks) { return !x.taken.length ? 'Open' : weeks > 1 && x.
 function drawTimes() {
   var d = BK.day, list = d ? BK.open[d] || [] : [], p = pickOn(d), s = bkSvc(), left = s.per_week - BK.picks.length, old = $('#tlist'), keep = old && old.dataset.day === d ? old.scrollTop : -1, who = by(CAT.trainers, BK.trainer).name;
   var clashes = BK.picks.filter(function (x) { return (x.taken || []).length; });
-  $('#times').innerHTML = (list.length && fits(d) ? '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3><p class="soft">Scroll for more times</p><div class="tlist" id="tlist" data-day="' + d + '" role="group" aria-label="Times" tabindex="0">' + list.map(function (x) {
+  $('#times').innerHTML = (list.length && fits(d) ? '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3><div class="tbox"><button class="more up" data-act="tmore" data-n="-1" hidden>Earlier times</button><div class="tlist" id="tlist" data-day="' + d + '" role="group" aria-label="Times" tabindex="0">' + list.map(function (x) {
     return '<button class="slot' + (x.taken.length ? ' gone' : '') + '" data-act="pick" data-date="' + d + '" data-start="' + x.start + '" aria-pressed="' + !!(p && p.start === x.start) + '"><b>' + clock(x.start) + '</b><span>' + takenText(x, weeksOf(s)) + '</span></button>';
-  }).join('') + '</div>' : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>');
+  }).join('') + '</div><button class="more" data-act="tmore" data-n="1" hidden>Later times</button></div>' : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>');
   $('#tnote').innerHTML = clashes.length ? '<div class="heads"><b>' + clashes.map(function (x) { return niceDate(x.date) + ' at ' + clock(x.start); }).join(' and ') + (clashes.length > 1 ? ' are' : ' is') + ' already taken' + (weeksOf(s) > 1 ? ' in at least one week' : '') + '.</b> You can still ask for ' + (clashes.length > 1 ? 'them' : 'it') + '. ' + esc(who) + ' will tell you if it is possible or suggest another time.</div>' : '';
-  var box = $('#tlist'); if (box) { var sel = $('[aria-pressed=true]', box) || $('.slot:not(.gone)', box); box.scrollTop = keep >= 0 ? keep : sel ? sel.offsetTop - 60 : 0; }
+  var box = $('#tlist'); if (box) { var sel = $('[aria-pressed=true]', box) || $('.slot:not(.gone)', box); box.scrollTop = keep >= 0 ? keep : sel ? sel.offsetTop - 60 : 0; box.onscroll = moreTimes; moreTimes(); }
   $('#picked').innerHTML = s.per_week > 1 || BK.picks.length ? '<h3>' + (s.per_week > 1 ? BK.picks.length + ' of ' + s.per_week + ' times chosen' : 'Your time') + '</h3>' + (BK.picks.length ? '<ul class="lines">' + BK.picks.map(function (x) { return '<li><span>' + (weeksOf(s) > 1 ? fmt(x.date, { weekday: 'long' }) + 's at ' + clock(x.start) + ', from ' + fmt(x.date, { month: 'short', day: 'numeric' }) : niceDate(x.date) + ' at ' + clock(x.start)) + '</span><button class="text" data-act="unpick" data-date="' + x.date + '" aria-label="Remove ' + niceDate(x.date) + '">Remove</button></li>'; }).join('') + '</ul>' : '') : '';
+}
+/** Shows the Earlier and Later buttons only when there is something to scroll to. */
+function moreTimes() {
+  var b = $('#tlist'); if (!b) return;
+  $('.more.up').hidden = b.scrollTop < 4; $('.more:not(.up)').hidden = b.scrollTop + b.clientHeight > b.scrollHeight - 4;
 }
 function sendBooking(btn) {
   var d = BK.d, p = BK.replace ? { token: BK.replace, trainer_id: BK.trainer, picks: BK.picks } : { service_id: BK.svc, trainer_id: BK.trainer, picks: BK.picks, name: d.name, phone: d.phone, email: d.email, athlete: bkSvc().kind === 'basketball' ? d.athlete : '', notes: d.notes, website: d.website };
@@ -1492,7 +1531,8 @@ var ACT = {
   cPrev: function (e) { var c = e.closest('.car'); setPlay(c, false); slideBy(c, -1); }, cNext: function (e) { var c = e.closest('.car'); setPlay(c, false); slideBy(c, 1); }, cPlay: function (e) { var c = e.closest('.car'); setPlay(c, !c.playing); },
   step: function (e) { BK.edit = false; goStep(e.dataset.id); }, prev: function () { goStep(BK.steps[BK.steps.indexOf(BK.step) - 1]); }, next: nextStep, edit: function (e) { BK.edit = true; goStep(e.dataset.id); },
   month: function (e) { var m = nextMonth(BK.month, +e.dataset.n); BK.month = m; loadMonth(); },
-  day: function (e) { BK.day = e.dataset.date; drawMonth(); var b = $('.day[data-date="' + BK.day + '"]'); if (b) b.focus({ preventScroll: true }); if (innerWidth < 720) $('#times').scrollIntoView({ block: 'center' }); },
+  day: function (e) { BK.day = e.dataset.date; drawMonth(); var b = $('.day[data-date="' + BK.day + '"]'); if (b) b.focus({ preventScroll: true }); if (innerWidth <= 720) $('#times').scrollIntoView({ block: 'start' }); },
+  tmore: function (e) { var b = $('#tlist'); b.scrollBy({ top: e.dataset.n * (b.clientHeight - 56), behavior: calm() ? 'auto' : 'smooth' }); },
   pick: function (e) {
     var d = e.dataset.date, s = e.dataset.start, was = pickOn(d);
     BK.picks = bkSvc().per_week === 1 ? [] : BK.picks.filter(function (p) { return p.date !== d; });
@@ -1545,7 +1585,7 @@ function keep(v) { try { if (v) sessionStorage.setItem('hpf', v); else sessionSt
 function openAdmin() {
   if (!ADM.session) try { ADM.session = sessionStorage.getItem('hpf') || ''; } catch (e) {}
   if (ADM.session) return loadAdmin(true);
-  show('signin', '<div class="wrap page"><div class="sheet"><h1>Trainer sign in</h1><form id="si" style="max-width:420px"><p>We email you a 6-digit code. There is no password.</p><div><label for="se">Email</label><input id="se" type="email" required autocomplete="email"></div><div id="cbox" hidden><label for="sc">Code from your email</label><input id="sc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><p class="err" id="ferr" role="alert" hidden></p><div><button class="btn">Email me a code</button></div></form></div></div>');
+  show('signin', '<div class="wrap page"><div class="sheet"><h1>Trainer sign in</h1><form id="si" style="max-width:420px"><p>We email you a 6-digit code. There is no password.</p>' + (window.PREVIEW ? '<p class="heads" style="margin:0">In this preview the email is filled in for you. Your code appears under the Inbox button.</p>' : '') + '<div><label for="se">Email</label><input id="se" type="email" required autocomplete="email" value="' + (window.PREVIEW ? 'owner@example.com' : '') + '"></div><div id="cbox" hidden><label for="sc">Code from your email</label><input id="sc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><p class="err" id="ferr" role="alert" hidden></p><div><button class="btn">Email me a code</button></div></form></div></div>');
   $('#si').onsubmit = function (ev) {
     ev.preventDefault(); ev.stopPropagation(); showErr(''); var b = $('#si button');
     if ($('#cbox').hidden) run(b, 'adminCode', { email: $('#se').value }, showErr).then(function (d) { if (d) { $('#cbox').hidden = false; $('#se').readOnly = true; b.textContent = 'Sign in'; $('#sc').focus(); toast('If that email is registered, a code is on its way'); } });
@@ -1580,7 +1620,7 @@ var ADMTAB = {
         if (!s.request_id) return '<button class="ev block" data-act="aUnblock" data-id="' + esc(s.id) + '"><b>' + clock(s.start) + ' to ' + clock(s.end) + '</b>' + esc(tName(s.trainer_id)) + ' blocked' + (s.reason ? ': ' + esc(s.reason) : '') + '</button>';
         var r = by(d.requests, s.request_id) || { name: 'Client' };
         return '<button class="ev ' + s.status + '" data-act="aSession" data-id="' + esc(s.id) + '"><b>' + clock(s.start) + '</b>' + esc(r.athlete || r.name) + ' with ' + esc(tName(s.trainer_id)) + '</button>';
-      }).join('') || '<p class="soft">Free</p>') + '</div>';
+      }).join('') || '<p class="soft free0">Free</p>') + '</div>';
     }
     return out + '</div>';
   },
