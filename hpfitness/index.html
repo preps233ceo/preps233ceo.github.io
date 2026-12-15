@@ -121,7 +121,7 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 #times h3{margin:10px 0 4px}#times .soft{margin:2px 0 10px}#picked{margin-top:22px}
 .tlist{max-height:314px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:relative;scrollbar-width:thin;scrollbar-color:var(--brand) var(--rule)}
 .tbox{border:2px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:12px}.more{display:block;width:100%;min-height:44px;border:0;background:var(--floor);color:var(--brand);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}.more::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border:solid;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}.more.up::after{transform:translateY(2px) rotate(225deg)}
-.slot{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 16px;border:0;border-bottom:1px solid var(--rule);background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;cursor:pointer;font-variant-numeric:tabular-nums}.slot:last-child{border:0}.slot:hover{background:var(--floor)}.slot span{color:var(--green);font-size:.95rem}.slot.gone b{font-weight:400;color:var(--soft)}.slot.gone span{color:var(--soft)}
+.slot{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 16px;border:0;border-bottom:1px solid var(--rule);background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;cursor:pointer;font-variant-numeric:tabular-nums}.slot:last-child{border:0}.slot:hover{background:var(--floor)}.slot span{color:var(--green);font-size:.95rem}.slot[disabled]{cursor:default;background:var(--floor)}.slot.gone b{font-weight:400;color:var(--soft)}.slot.gone span{color:var(--soft)}
 .slot[aria-pressed=true]{background:var(--brand)}.slot[aria-pressed=true] b,.slot[aria-pressed=true] span{color:#fff;font-weight:700}.slot:focus-visible{outline-offset:-4px}
 .day.full{background:#fff;border-color:var(--rule);color:var(--soft);font-weight:400}.heads{background:var(--yellow-bg);color:#5f4000;border-radius:8px;padding:14px 18px;margin-top:16px}
 .asg{border-top:1px solid var(--rule);padding-top:14px}.asg .grid2{gap:12px}@media(max-width:620px){.asg .grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.asg input{padding:10px 8px!important;min-width:0}}.state{display:block;margin:8px 0;font-weight:600}.state.ok{color:var(--green)}.free{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px}.free .chip{flex:none}
@@ -377,8 +377,9 @@ function slots_(p) {
   for (var d = 0; d < count; d++) {
     var date = addDays_(from, d), list = [];
     startTimes_(ctx, trainer.id, svc, date).forEach(function (start) {
-      if (!offered_(ctx, trainer.id, svc, date, start)) return;
-      list.push({ start: start, taken: takenDates_(ctx, trainer.id, svc, date, start, weeks) });
+      if (date > ctx.horizon || date + ' ' + start <= ctx.now) return;
+      // Times inside the notice period are shown so the day looks complete, but cannot be chosen.
+      list.push({ start: start, soon: !offered_(ctx, trainer.id, svc, date, start), taken: takenDates_(ctx, trainer.id, svc, date, start, weeks) });
     });
     days.push({ date: date, slots: list });
   }
@@ -1438,8 +1439,10 @@ function loadMonth() {
   server('slots', { service_id: BK.svc, trainer_id: BK.trainer, from: BK.month, days: 31 }).then(function (d) {
     if (BK.key !== key || !$('#cal')) return;
     var o = { key: key }; d.days.forEach(function (x) { if (x.date.slice(0, 7) === BK.month.slice(0, 7)) o[x.date] = x.slots; }); BK.open = o;
-    var good = Object.keys(o).filter(function (x) { return x !== 'key' && fits(x) && o[x].some(function (z) { return !z.taken.length; }); }).sort();
-    if (!(o[BK.day] || []).length) BK.day = good[0] || '';
+    function openOn(x) { return (o[x] || []).filter(function (z) { return !z.soon && !z.taken.length; }).length; }
+    var good = Object.keys(o).filter(function (x) { return x !== 'key' && fits(x) && openOn(x); }).sort();
+    // Start on the first day with a real choice of times.
+    if (!(o[BK.day] || []).length) BK.day = good.filter(function (x) { return openOn(x) > 3; })[0] || good[0] || '';
     $('#cal').classList.remove('busy'); drawMonth();
   }, function (e) { if (!$('#cal')) return; $('#cal').classList.remove('busy'); $('#cal').innerHTML = '<p class="err">' + esc(e.error) + '</p>'; });
 }
@@ -1447,10 +1450,10 @@ function drawMonth() {
   var m = BK.month, pad0 = dt(m).getUTCDay(), end = plus(nextMonth(m, 1), -1), s = bkSvc(), reps = allSessions(s).map(function (x) { return x.date; }), cells = '';
   for (var i = 0; i < pad0; i++) cells += '<span></span>';
   for (var d = m; d <= end; d = plus(d, 1)) {
-    var slots = BK.open[d] || [], n = slots.filter(function (x) { return !x.taken.length; }).length, p = pickOn(d), ok = slots.length && fits(d);
-    cells += '<button class="day' + (slots.length && !n ? ' full' : '') + (p ? ' on' : reps.indexOf(d) >= 0 ? ' rep' : '') + (d === CAT.today ? ' today' : '') + '" data-act="day" data-date="' + d + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (d === BK.day) + '" aria-label="' + niceDate(d) + (p ? ', chosen' : n ? ', ' + n + ' times open' : slots.length ? ', all times taken' : ', no training') + '">' + (+d.slice(8)) + '</button>';
+    var slots = BK.open[d] || [], can = slots.filter(function (x) { return !x.soon; }), n = can.filter(function (x) { return !x.taken.length; }).length, p = pickOn(d), ok = can.length && fits(d);
+    cells += '<button class="day' + (can.length && !n ? ' full' : '') + (p ? ' on' : reps.indexOf(d) >= 0 ? ' rep' : '') + (d === CAT.today ? ' today' : '') + '" data-act="day" data-date="' + d + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (d === BK.day) + '" aria-label="' + niceDate(d) + (p ? ', chosen' : n ? ', ' + n + ' times open' : can.length ? ', all times taken' : ', cannot be booked') + '">' + (+d.slice(8)) + '</button>';
   }
-  var any = Object.keys(BK.open).some(function (k) { return k !== 'key' && BK.open[k].length; }), more = nextMonth(m, 1) <= plus(CAT.today, CAT.horizon);
+  var any = Object.keys(BK.open).some(function (k) { return k !== 'key' && BK.open[k].some(function (x) { return !x.soon; }); }), more = nextMonth(m, 1) <= plus(CAT.today, CAT.horizon);
   $('#cal').innerHTML = '<div class="mbar"><button class="arrow" data-act="month" data-n="-1" aria-label="Previous month"' + (m <= CAT.today ? ' disabled' : '') + '>' + ARROW + '</button><b aria-live="polite">' + fmt(m, { month: 'long', year: 'numeric' }) + '</b><button class="arrow fwd" data-act="month" data-n="1" aria-label="Next month"' + (more ? '' : ' disabled') + '>' + ARROW + '</button></div><div class="mgrid">' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (x) { return '<span class="wd">' + x + '</span>'; }).join('') + cells + '</div>' +
     (any ? '' : '<p style="margin-top:12px">There is no training this month.' + (more ? ' Try the next month.' : '') + '</p>');
   drawTimes();
@@ -1461,8 +1464,8 @@ function drawTimes() {
   var d = BK.day, list = d ? BK.open[d] || [] : [], p = pickOn(d), s = bkSvc(), left = s.per_week - BK.picks.length, old = $('#tlist'), keep = old && old.dataset.day === d ? old.scrollTop : -1, who = by(CAT.trainers, BK.trainer).name;
   var clashes = BK.picks.filter(function (x) { return (x.taken || []).length; });
   $('#times').innerHTML = (list.length && fits(d) ? '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3><div class="tbox"><button class="more up" data-act="tmore" data-n="-1" hidden>Earlier times</button><div class="tlist" id="tlist" data-day="' + d + '" role="group" aria-label="Times" tabindex="0">' + list.map(function (x) {
-    return '<button class="slot' + (x.taken.length ? ' gone' : '') + '" data-act="pick" data-date="' + d + '" data-start="' + x.start + '" aria-pressed="' + !!(p && p.start === x.start) + '"><b>' + clock(x.start) + '</b><span>' + takenText(x, weeksOf(s)) + '</span></button>';
-  }).join('') + '</div><button class="more" data-act="tmore" data-n="1" hidden>Later times</button></div>' : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>');
+    return '<button class="slot' + (x.taken.length || x.soon ? ' gone' : '') + '"' + (x.soon ? ' disabled' : '') + ' data-act="pick" data-date="' + d + '" data-start="' + x.start + '" aria-pressed="' + !!(p && p.start === x.start) + '"><b>' + clock(x.start) + '</b><span>' + (x.soon ? 'Too soon' : takenText(x, weeksOf(s))) + '</span></button>';
+  }).join('') + '</div><button class="more" data-act="tmore" data-n="1" hidden>Later times</button></div>' + (list.some(function (x) { return x.soon; }) ? '<p class="soft" style="margin-top:10px">For a time marked too soon, call ' + esc(who) + ' on <a href="tel:' + tel(by(CAT.trainers, BK.trainer).phone) + '">' + esc(by(CAT.trainers, BK.trainer).phone) + '</a>.</p>' : '') : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>');
   $('#tnote').innerHTML = clashes.length ? '<div class="heads"><b>' + clashes.map(function (x) { return niceDate(x.date) + ' at ' + clock(x.start); }).join(' and ') + (clashes.length > 1 ? ' are' : ' is') + ' already taken' + (weeksOf(s) > 1 ? ' in at least one week' : '') + '.</b> You can still ask for ' + (clashes.length > 1 ? 'them' : 'it') + '. ' + esc(who) + ' will tell you if it is possible or suggest another time.</div>' : '';
   var box = $('#tlist'); if (box) { var sel = $('[aria-pressed=true]', box) || $('.slot:not(.gone)', box); box.scrollTop = keep >= 0 ? keep : sel ? sel.offsetTop - 60 : 0; box.onscroll = moreTimes; moreTimes(); }
   $('#picked').innerHTML = s.per_week > 1 || BK.picks.length ? '<h3>' + (s.per_week > 1 ? BK.picks.length + ' of ' + s.per_week + ' times chosen' : 'Your time') + '</h3>' + (BK.picks.length ? '<ul class="lines">' + BK.picks.map(function (x) { return '<li><span>' + (weeksOf(s) > 1 ? fmt(x.date, { weekday: 'long' }) + 's at ' + clock(x.start) + ', from ' + fmt(x.date, { month: 'short', day: 'numeric' }) : niceDate(x.date) + ' at ' + clock(x.start)) + '</span><button class="text" data-act="unpick" data-date="' + x.date + '" aria-label="Remove ' + niceDate(x.date) + '">Remove</button></li>'; }).join('') + '</ul>' : '') : '';
