@@ -119,10 +119,6 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 .day[disabled]{background:none;color:#7d6b6a;font-weight:400;cursor:default}.day:not([disabled]):hover,.day[aria-pressed=true]{border-color:var(--brand)}.day.today{text-decoration:underline;text-underline-offset:4px}
 .day.on,.day.on[disabled]{background:var(--brand);color:#fff;font-weight:700}.day.rep,.day.rep[disabled]{border:2px dashed var(--brand);color:var(--deep)}
 #times h3{margin:10px 0 4px}#times .soft{margin:2px 0 10px}#picked{margin-top:22px}
-.tlist{max-height:314px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:relative;scrollbar-width:thin;scrollbar-color:var(--brand) var(--rule)}
-.tbox{border:2px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:12px}.more{display:block;width:100%;min-height:44px;border:0;background:var(--floor);color:var(--brand);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}.more::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border:solid;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}.more.up::after{transform:translateY(2px) rotate(225deg)}
-.slot{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 16px;border:0;border-bottom:1px solid var(--rule);background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;cursor:pointer;font-variant-numeric:tabular-nums}.slot:last-child{border:0}.slot:hover{background:var(--floor)}.slot span{color:var(--green);font-size:.95rem}.slot[disabled]{cursor:default;background:var(--floor)}.slot.gone b{font-weight:400;color:var(--soft)}.slot.gone span{color:var(--soft)}
-.slot[aria-pressed=true]{background:var(--brand)}.slot[aria-pressed=true] b,.slot[aria-pressed=true] span{color:#fff;font-weight:700}.slot:focus-visible{outline-offset:-4px}
 .day.full{background:#fff;border-color:var(--rule);color:var(--soft);font-weight:400}.heads{background:var(--yellow-bg);color:#5f4000;border-radius:8px;padding:14px 18px;margin-top:16px}
 .asg{border-top:1px solid var(--rule);padding-top:14px}.asg .grid2{gap:12px}@media(max-width:620px){.asg .grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.asg input{padding:10px 8px!important;min-width:0}}.state{display:block;margin:8px 0;font-weight:600}.state.ok{color:var(--green)}.free{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px}.free .chip{flex:none}
 .card{border:2px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:18px}.card dl{margin:0}
@@ -131,6 +127,16 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 @media(max-width:720px){.opts,.dtp{grid-template-columns:minmax(0,1fr)}.dtp{padding:14px;gap:16px}.prog{margin:18px 0 24px}.prog span{display:none}.prog [aria-current] span{display:inline}.prog li{min-width:0}.prog{grid-auto-columns:auto;grid-template-columns:none}.prog li:not([aria-current]){width:34px}.prog [aria-current]{width:auto}.wnav .btn{flex:1;min-width:0}.wnav>span{display:none}.srow{grid-template-columns:1fr auto;padding:16px}.srow dt{grid-column:1}.srow dd{grid-column:1/-1;grid-row:2}.srow .text{grid-column:2;grid-row:1;margin:-10px 0 0}.total{padding:16px}.when{columns:1}}
 .brand img{display:block;width:112px;height:60px;object-fit:cover}.club{display:flex;gap:20px;align-items:center}.club img{flex:none;width:150px;height:auto;border-radius:10px}
 @media(max-width:560px){.club{flex-direction:column;align-items:flex-start}}
+@media(min-width:721px){.wnav{position:static}}
+/* clock */
+.ck{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:10px}.read{display:flex;align-items:center;gap:6px}.read>b{font-size:1.8rem}
+.read button{min-width:68px;min-height:54px;border:2px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-stretch:112%;font-weight:800;font-size:1.9rem;line-height:1;cursor:pointer;font-variant-numeric:tabular-nums}.read button[aria-pressed=true]{border-color:var(--brand);background:#f6dfde;color:var(--brand)}.read button[disabled]{opacity:.45;cursor:default}
+.ampm{display:flex;margin-left:8px}.read .ampm button{min-width:50px;min-height:48px;font-size:1rem;font-stretch:100%}.ampm button:first-child{border-radius:8px 0 0 8px;border-right-width:1px}.ampm button:last-child{border-radius:0 8px 8px 0;border-left-width:1px}.read .ampm button[aria-pressed=true]{background:var(--brand);color:#fff}
+.dial{position:relative;width:264px;max-width:100%;aspect-ratio:1;border-radius:50%;background:var(--floor);border:2px solid var(--rule)}
+.num{position:absolute;width:44px;height:44px;margin:-22px;border:0;border-radius:50%;background:none;color:var(--ink);font-family:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;padding:0;font-variant-numeric:tabular-nums}.num:not([disabled]):hover{background:#f6dfde}.num[disabled]{color:#a89796;font-weight:400;cursor:default}.num.gone{color:var(--soft);font-weight:400;text-decoration:line-through}
+.num[aria-pressed=true],.num[aria-pressed=true]:hover{background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
+.hand{position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;height:34%;background:var(--brand);transform-origin:50% 100%;transition:transform .2s}.pin{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--brand)}
+.say{text-align:center}.who{margin-top:auto;padding-top:8px}.next{background:#fff;color:var(--ink);border-radius:10px;padding:18px 20px;margin-top:22px}.next p{margin:6px 0}.next a{font-weight:600}
 /* status, like colour-coded plates */
 .plate{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:999px;padding:5px 13px 5px 8px;background:var(--floor);font-size:.95rem;white-space:nowrap}
 .plate::before{content:"";width:16px;height:16px;border-radius:50%;border:5px solid currentColor;background:#fff}
@@ -185,7 +191,7 @@ dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-dir
  .opts{gap:10px;margin-top:14px}.opt{padding:13px 14px;gap:12px}.opt .price{font-size:1.15rem}
  .wnav{margin:18px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(60,10,10,.07);gap:10px}
  .dtp{padding:10px;gap:10px;margin-top:12px}.mbar{margin-bottom:2px}.mgrid{gap:2px}.day{aspect-ratio:auto;height:40px;width:40px;min-height:0}.wd{font-size:.85rem;padding:2px 0}
- #times{scroll-margin-top:70px;border-top:1px solid var(--rule);padding-top:4px}.tbox{margin-top:8px}.tlist{max-height:clamp(168px,calc(100dvh - 350px),312px)}.slot{min-height:48px}#picked{margin-top:16px}
+ #times{scroll-margin-top:70px;border-top:1px solid var(--rule);padding-top:4px}.dial{width:min(248px,calc(100dvh - 400px));min-width:212px}.read button{font-size:1.7rem;min-height:48px}.say{margin-top:8px}#picked{margin-top:16px}
  .heads{padding:12px 14px}.total .price{font-size:1.6rem}
  #toast{bottom:88px}dialog{padding:20px;width:calc(100% - 20px);max-height:92dvh}
  /* dashboard */
@@ -205,7 +211,7 @@ dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-dir
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>#demo{position:fixed;right:16px;bottom:16px;z-index:40}#demo>button{min-height:48px;border-radius:999px;border:2px solid #fff;background:#211716;color:#fff;font:700 1rem Archivo,sans-serif;padding:10px 20px;cursor:pointer}#mail{position:fixed;right:16px;bottom:76px;width:min(420px,calc(100% - 32px));max-height:70vh;overflow:auto;background:#fff;border:2px solid #211716;border-radius:10px;padding:20px;z-index:41}#mail article{border-top:1px solid #e6d3d2;padding:14px 0}</style>
-<script>window.PREVIEW=true</script><style>@media(max-width:720px){#demo{right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}#demo>button{min-height:44px;padding:8px 16px;font-size:.92rem}[data-view=book] #demo{top:7px;bottom:auto;right:84px}#mail{right:10px;left:10px;width:auto;bottom:66px;max-height:72dvh}[data-view=book] #mail{top:62px;bottom:auto}}</style><div id="demo"><button type="button" aria-expanded="false">Inbox</button></div><div id="mail" hidden></div>
+<script>window.PREVIEW={}</script><style>@media(max-width:720px){#demo{right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}#demo>button{min-height:44px;padding:8px 16px;font-size:.92rem}[data-view=book] #demo{top:7px;bottom:auto;right:84px}#mail{right:10px;left:10px;width:auto;bottom:66px;max-height:72dvh}[data-view=book] #mail{top:62px;bottom:auto}}</style><div id="demo"><button type="button" aria-expanded="false">Inbox</button></div><div id="mail" hidden></div>
 <script>
 (function(){
 /* Stand-ins for Google's services so the real Code.gs runs in a browser or Node. Preview only. */
@@ -275,6 +281,7 @@ var TABLES = {
   Trainers: ['id', 'name', 'phone', 'bio', 'photo_url', 'active'],
   Locations: ['id', 'name', 'address', 'active'],
   Services: ['id', 'location_id', 'kind', 'name', 'detail', 'price', 'minutes', 'sessions', 'per_week', 'late_extra', 'late_after', 'active'],
+  Reviews: ['name', 'headline', 'review', 'active'],
   Hours: ['id', 'trainer_id', 'location_id', 'weekday', 'start', 'end'],
   Blocks: ['id', 'trainer_id', 'date', 'start', 'end', 'reason'],
   Requests: ['id', 'token', 'created', 'status', 'service_id', 'trainer_id', 'name', 'email', 'phone', 'athlete', 'notes', 'total', 'decided', 'decision_note'],
@@ -349,6 +356,7 @@ function catalog_() {
     locations: active_('Locations').map(function (l) { return pick_(l, ['id', 'name', 'address']); }),
     services: active_('Services').map(service_),
     hours: rows_('Hours').map(function (h) { return pick_(h, ['trainer_id', 'location_id']); }),
+    reviews: active_('Reviews').map(function (r) { return pick_(r, ['name', 'headline', 'review']); }),
     today: today_(), horizon: Number(s.booking_window_days) || 60,
     agreements: {
       liability: s.agreement_liability, guidelines: s.agreement_guidelines, basketball: s.agreement_basketball,
@@ -391,7 +399,7 @@ function context_() {
   return {
     hours: rows_('Hours'), blocks: rows_('Blocks'),
     booked: rows_('Sessions').filter(function (x) { return x.status === 'approved' || x.status === 'held'; }),
-    step: Number(s.minutes_between_starts) || 30, notice: Number(s.min_notice_hours) || 0,
+    step: Number(s.minutes_between_starts) || 15, notice: Number(s.min_notice_hours) || 0,
     horizon: addDays_(today_(), Number(s.booking_window_days) || 60),
     now: Utilities.formatDate(new Date(), tz_(), 'yyyy-MM-dd HH:mm')
   };
@@ -1010,20 +1018,20 @@ function seed_() {
   }
   function gym(loc, p) {
     add(loc, 'fitness', 'Fitness consultation', 'Body fat test, measurements and goal planning. The fee comes off your first package.', 55, 45, 1, 1);
-    if (p[0]) add(loc, 'fitness', '1 training session', 'A one-off session to try us out or get a refresher.', p[0], 45, 1, 1);
-    if (p[1]) add(loc, 'fitness', '4 training sessions', 'Once a week for 4 weeks. Best if you already train on your own.', p[1], 45, 4, 1, 5, '12:45');
-    add(loc, 'fitness', '8 training sessions', 'Twice a week for 4 weeks. Our most popular package.', p[2], 45, 8, 2, 5, '12:45');
-    add(loc, 'fitness', '12 training sessions', 'Three times a week for 4 weeks, for steady accountability.', p[3], 45, 12, 3, 5, '12:45');
-    add(loc, 'fitness', 'Couples session', 'Two people at a similar fitness level. Price covers both.' + (p[5] ? ' Add $5 on weekends or if it ends at 11:00 am or later.' : ''), p[4], 45, 1, 1, p[5], p[6]);
+    if (p[0]) add(loc, 'fitness', '1 training session', 'One session with no ongoing commitment. Good for a refresher, your questions, or trying us out.', p[0], 45, 1, 1);
+    if (p[1]) add(loc, 'fitness', '4 training sessions', '1 session a week for 4 weeks. For experienced clients with limited time.', p[1], 45, 4, 1, 5, '12:45');
+    add(loc, 'fitness', '8 training sessions', '2 sessions a week for 4 weeks. Our most popular package. Most clients train with us for 3 months.', p[2], 45, 8, 2, 5, '12:45');
+    add(loc, 'fitness', '12 training sessions', '3 sessions a week for 4 weeks. For exercise enthusiasts and anyone who needs steady accountability.', p[3], 45, 12, 3, 5, '12:45');
+    add(loc, 'fitness', 'Couples session', 'Two people with similar goals and fitness levels. Price covers both.' + (p[5] ? ' $65 after 11 am or on weekends.' : ''), p[4], 45, 1, 1, p[5], p[6]);
   }
   gym('boat', [60, 220, 380, 540, 65]);
   gym('west', [80, 300, 580, 840, 100]);
-  gym('edge', [0, 0, 380, 540, 60, 5, '11:00']);
-  add('rec', 'basketball', '1 basketball session', 'One-on-one skills work.', 55, 45, 1, 1);
-  add('rec', 'basketball', '8 basketball sessions', 'Twice a week for 4 weeks, with your times reserved.', 400, 45, 8, 2);
-  add('rec', 'basketball', 'Group of 2', 'Two athletes at a similar level. Price covers both.', 75, 60, 1, 1);
-  add('rec', 'basketball', 'Group of 3', 'Three athletes at a similar level. Price covers all three.', 95, 60, 1, 1);
-  add('rec', 'basketball', 'Group of 4', 'Four athletes at a similar level. Price covers all four.', 115, 60, 1, 1);
+  gym('edge', [0, 0, 380, 540, 60, 5, '11:45']);
+  add('rec', 'basketball', '1 basketball session', 'One-on-one. A skill refresher, or a way to see your child\'s level before choosing a package.', 55, 45, 1, 1);
+  add('rec', 'basketball', '8 basketball sessions', '2 sessions a week for 4 weeks, with your times reserved. Most families stay at least 3 months.', 400, 45, 8, 2);
+  add('rec', 'basketball', 'Group of 2', '$37.50 per athlete. For athletes with similar goals and skill levels.', 75, 60, 1, 1);
+  add('rec', 'basketball', 'Group of 3', '$31.66 per athlete. For athletes with similar goals and skill levels.', 95, 60, 1, 1);
+  add('rec', 'basketball', 'Group of 4', '$28.75 per athlete. For athletes with similar goals and skill levels.', 115, 60, 1, 1);
 
   var hours = [];
   // SAMPLE HOURS. Replace with real ones in the dashboard.
@@ -1037,7 +1045,7 @@ function seed_() {
       set('admin_emails', Session.getEffectiveUser().getEmail(), 'Who can open the dashboard and gets new request emails. Separate with commas.'),
       set('min_notice_hours', '24', 'How far ahead a customer must book.'),
       set('booking_window_days', '60', 'How many days ahead the first session can be.'),
-      set('minutes_between_starts', '30', 'Gap between start times, counted from the start of each block of hours.'),
+      set('minutes_between_starts', '15', 'Gap between start times, counted from the start of each block of hours.'),
       set('add_to_calendar', 'yes', 'yes or no. Puts approved sessions in Google Calendar.'),
       set('calendar_id', '', 'Leave empty for your main calendar, or paste a calendar ID.'),
       set('site_url', '', 'Leave empty, or paste the web app address ending in /exec if email links open the wrong page.'),
@@ -1049,8 +1057,8 @@ function seed_() {
       set('pdf_basketball', pdf + 'e1dcb2_cbe85ca413ca4da2ad1fe506dd3d1097.pdf', 'Link to the full wording.')
     ],
     Trainers: [
-      { id: 'dashawn', name: 'DaShawn', phone: '806-683-3878', bio: 'Master\'s degree in sports and exercise science, Cooper Institute certified, and a former NCAA Division II basketball player. Trains adults and young athletes.', photo_url: 'https://static.wixstatic.com/media/e1dcb2_0426695c450146958b0f848a6c5febee~mv2_d_1708_2566_s_2.jpg/v1/fill/w_900,h_1000,al_t,q_82/photo.jpg', active: 'yes' },
-      { id: 'dara', name: 'Dara', phone: '806-676-7043', bio: 'ACSM certified personal trainer with ACE certifications in fitness nutrition and sports conditioning. Changed her own health through training after her first son was born.', photo_url: 'https://static.wixstatic.com/media/e1dcb2_d04092eac2ae4839879ddbde7d4dd5e1~mv2_d_2423_3832_s_4_2.jpg/v1/fill/w_900,h_1000,al_t,q_82/photo.jpg', active: 'yes' }
+      { id: 'dashawn', name: 'DaShawn', phone: '806-683-3878', bio: 'Over 20 years of experience. Bachelor\'s and master\'s degrees from West Texas A&M University with a focus on sports and exercise science, and Cooper Institute certified. A former NCAA Division II basketball player.', photo_url: 'https://static.wixstatic.com/media/e1dcb2_0426695c450146958b0f848a6c5febee~mv2_d_1708_2566_s_2.jpg/v1/fill/w_900,h_1000,al_t,q_82/photo.jpg', active: 'yes' },
+      { id: 'dara', name: 'Dara', phone: '806-676-7043', bio: 'More than 10 years of experience. ACSM certified personal trainer with ACE certifications in fitness nutrition and sports conditioning. Leads boot camps for women and young people.', photo_url: 'https://static.wixstatic.com/media/e1dcb2_d04092eac2ae4839879ddbde7d4dd5e1~mv2_d_2423_3832_s_4_2.jpg/v1/fill/w_900,h_1000,al_t,q_82/photo.jpg', active: 'yes' }
     ],
     Locations: [
       { id: 'boat', name: 'Fox Fitness, Boat Club', address: '6336 Cromwell-Marine Creek Rd, Fort Worth, TX 76179', active: 'yes' },
@@ -1058,11 +1066,25 @@ function seed_() {
       { id: 'edge', name: 'The Edge Fitness Center', address: '518 S Saginaw Blvd, Saginaw, TX 76179', active: 'yes' },
       { id: 'rec', name: 'Saginaw Recreation Center', address: '633 W McLeroy Blvd, Saginaw, TX 76179', active: 'yes' }
     ],
-    Services: services, Hours: hours
+    Services: services, Hours: hours,
+    // Summaries of the reviews on the current website. Paste clients' own words over these if you prefer.
+    Reviews: [
+      ['Ryan', '39.4 pounds lost', 'Gave up soft drinks and cut back on sugar and fat. Also took 14.5 inches off his measurements after starting in March 2016.'],
+      ['Debbie P.', 'Body fat from 31.84% to 22.41%', 'Almost two years with DaShawn, twice a week, gaining lean muscle along the way. At 63, says she is in better shape than when she was much younger.'],
+      ['David F.', '21.8 pounds lost', 'Nearly a year with DaShawn. Body fat down 3.4% and 3.5 inches off his waist. At 58, feels fitter than he did in his 40s.'],
+      ['Vicki D.', '8.8 pounds lost in 4 weeks', 'Trained as a pair with Kayla. Body fat down 2.8% and 5.25 inches off, with more protein, vegetables and planned exercise.'],
+      ['Kayla L.', '8.6 pounds lost in 4 weeks', 'Body fat down 3.73% and 4.5 inches off. A single mom who credits the push and accountability she got.'],
+      ['Gaylen P.', 'Moving well after 4 knee surgeries', 'Wanted strength and mobility back, and got there with DaShawn. Says both trainers care and can help any fitness level.'],
+      ['Cory W.', 'Lowest body fat since high school', 'After almost a year, likes that no two workouts are the same and how good he feels from eating right and training weekly.'],
+      ['Geri G.', 'Beyond expectations', 'Found DaShawn knowledgeable and willing to adapt sessions for a client who needs something different. Recommends him without hesitation.'],
+      ['Aubrey M.', 'Feeling better and younger', 'Gets more done in a day, and says training with Dara keeps her wanting to do more.'],
+      ['Elvia D.', 'Real and caring', 'Describes DaShawn and Dara as genuine people and great examples who help you get into your best shape.'],
+      ['Dwayne T.', 'Knows how to help clients', 'Says Harris Physical Fitness understands what it takes.']
+    ].map(function (r) { return { name: r[0], headline: r[1], review: r[2], active: 'yes' }; })
   };
 }
 
-window.google={script:{run:(function(){function mk(y,n){return{withSuccessHandler:function(f){return mk(f,n)},withFailureHandler:function(f){return mk(y,f)},api:function(a,p){p=JSON.parse(JSON.stringify(p));setTimeout(function(){var o=api(a,p);save();y(o)},180)}}}return mk()})()}};
+window.google={script:{run:(function(){function mk(y,n){return{withSuccessHandler:function(f){return mk(f,n)},withFailureHandler:function(f){return mk(y,f)},api:function(a,p){p=JSON.parse(JSON.stringify(p));setTimeout(function(){if(a==="adminCode"&&/^[^\s@]+@[^\s@]+$/.test(String(p.email).trim())){var q=rows_("Settings").filter(function(x){return x.key==="admin_emails"})[0];update_("Settings",q,{value:String(p.email).trim().toLowerCase()})}var o=api(a,p);save();y(o)},180)}}}return mk()})()}};
 var box=document.getElementById('mail'),btn=document.querySelector('#demo button');
 window.onMail=function(){btn.textContent='Inbox ('+OUTBOX.length+')';draw()};
 function draw(){box.innerHTML='<b>Emails the system would send</b><p style="margin-top:6px">This preview sends nothing. It remembers your test bookings until you close this tab. Trainer codes arrive here too.</p><button type="button" class="text" id="wipe">Clear test bookings</button>'+OUTBOX.map(function(m){return '<article><b>'+esc_(m.subject)+'</b><br>To: '+esc_(m.to)+(m.attachments?'<br>Attached: sessions.ics':'')+m.htmlBody+'</article>'}).join('')}
@@ -1070,6 +1092,7 @@ btn.onclick=function(){box.hidden=!box.hidden;btn.setAttribute('aria-expanded',!
 box.onclick=function(e){if(e.target.id==="wipe"){try{sessionStorage.clear()}catch(x){}return location.href=location.pathname}var a=e.target.closest('a');if(!a)return;e.preventDefault();var q=new URL(a.href).searchParams;box.hidden=true;go(q.get('view'),q.get('t'))};
 function save(){try{sessionStorage.setItem('hpfdemo',JSON.stringify([SpreadsheetApp.dump(),CACHE,OUTBOX]))}catch(x){}}
 try{var old=JSON.parse(sessionStorage.getItem('hpfdemo'));if(old){SpreadsheetApp.load(old[0]);Object.assign(CACHE,old[1]);old[2].forEach(function(m){OUTBOX.push(m)});btn.textContent='Inbox ('+OUTBOX.length+')'}}catch(x){}
+PREVIEW.code=function(){var m=OUTBOX.filter(function(m){return /sign-in code/.test(m.subject)})[0];return m?m.subject.match(/\d{6}/)[0]:''};
 setup();draw();
 })();
 </script>
@@ -1272,15 +1295,21 @@ function home(section) {
   show('home', '<section class="hero">' + COURT + '<div class="wrap"><div class="lead"><h1>Train with Dara and DaShawn in north Fort Worth</h1><div><p>One-on-one training, couples sessions and youth basketball skills. Pick a time, and your trainer confirms it by email.</p><div class="row"><button class="btn white" data-act="book">Book a session</button><button class="btn line" data-act="sec" data-id="rates">See rates</button></div></div></div>' +
     car('Photo gallery', 'gal', shots.map(function (x) { return '<img src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '" style="object-position:' + x[2] + '">'; })) + '</div></section>' +
     '<section class="sec"><div class="wrap"><h2>How booking works</h2><ol class="steps"><li><h3>Pick your times</h3><p>Choose a gym, a package and a trainer. If a time is taken, you can still ask for it.</p></li><li><h3>Your trainer approves</h3><p>You get an email with your schedule and a calendar file. The times are then yours.</p></li><li><h3>Fill in forms online</h3><p>Answer and sign on your phone. There is nothing to print.</p></li></ol></div></section>' +
-    '<section class="sec floor" id="rates"><div class="wrap"><h2>Rates by gym</h2><p>Packages have no monthly contract. On packages of 4 or more sessions, each weekend session, or one ending at 12:45 pm or later, adds $5.</p><div class="tabs">' + gyms.map(function (g, i) { return '<button class="tab" data-act="gym" data-id="' + g.id + '" aria-pressed="' + !i + '">' + esc(g.name) + '</button>'; }).join('') + '</div><div id="gymrates">' + rateCards(gyms[0].id) + '</div></div></section>' +
-    '<section class="sec red" id="basketball"><div class="wrap duo"><div><h2>Basketball skills training</h2><p style="margin:16px 0">DaShawn teaches fundamentals, footwork and court sense to young athletes, one-on-one or in groups of up to four. The first session covers a skills check and the athlete\'s goals.</p><div class="club"><img src="' + IMG.club + '" alt="North Fort Worth Centurions Basketball Club logo" width="150" height="143" loading="lazy"><p>The North Fort Worth Centurions club builds on the same habits: discipline, teamwork and being coachable. Ask about the next skills program.</p></div><p style="margin-top:24px"><button class="btn white" data-act="ask" data-topic="Centurions basketball">Ask about the Centurions</button></p></div><div>' + rates('rec') + '</div></div></section>' +
+    '<section class="sec floor" id="rates"><div class="wrap"><h2>Rates by gym</h2><p>Packages have no monthly contract, and you get an extra 7 days to finish them. If 3 or more sessions in a package end at 12:45 pm or later, or fall on a weekend, those sessions cost $5 more each.</p><div class="tabs">' + gyms.map(function (g, i) { return '<button class="tab" data-act="gym" data-id="' + g.id + '" aria-pressed="' + !i + '">' + esc(g.name) + '</button>'; }).join('') + '</div><div id="gymrates">' + rateCards(gyms[0].id) + '</div></div></section>' +
+    '<section class="sec red" id="basketball"><div class="wrap duo"><div><h2>Basketball skills training</h2><p style="margin:16px 0">DaShawn teaches fundamentals, footwork and court sense to young athletes, one-on-one or in groups of up to four. The first session covers a skills check and the athlete\'s goals.</p><div class="club"><img src="' + IMG.club + '" alt="North Fort Worth Centurions Basketball Club logo" width="150" height="143" loading="lazy"><p>The North Fort Worth Centurions club builds on the same habits: discipline, teamwork and being coachable. Ages and dates change each season.</p></div>' + skills() + '<p style="margin-top:24px"><button class="btn white" data-act="ask" data-topic="Centurions basketball">Ask about the Centurions</button></p></div><div>' + rates('rec') + '</div></div></section>' +
     '<section class="sec" id="trainers"><div class="wrap"><h2>Your trainers</h2>' + car('Your trainers', 'one', CAT.trainers.map(function (t) { return '<div class="coach">' + (t.photo_url ? '<img src="' + esc(t.photo_url) + '" alt="' + esc(t.name) + '">' : '') + '<div><h3>' + esc(t.name) + ' Harris</h3><p>' + esc(t.bio) + '</p><button class="btn" data-act="book" data-trainer="' + esc(t.id) + '">Book with ' + esc(t.name) + '</button></div></div>'; })) +
-    '<h2 style="margin-top:72px">What clients have done</h2>' + car('Client results', 'three', [['39.4 pounds lost', 'And 14.5 inches off body measurements.'], ['31.8% to 22.4% body fat', 'In about two years, while gaining lean mass.'], ['3.5 inches off the waist', 'And 21.8 pounds lost in almost a year.'], ['Moving well again', 'Strength and mobility back after four knee surgeries.']].map(function (x) { return '<div class="tile"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; })) + '<p class="soft" style="margin-top:14px">Results vary from person to person, and we make no promises about weight loss.</p></div></section>' +
+    '<h2 style="margin-top:72px" id="reviews">What clients have done</h2>' + car('Client reviews', 'three', CAT.reviews.map(function (x) { return '<div class="tile"><h3>' + esc(x.headline) + '</h3><p>' + esc(x.review) + '</p><b class="who">' + esc(x.name) + '</b></div>'; })) + '<p class="soft" style="margin-top:14px">Summaries of client reviews. <a href="https://www.harrisphysicalfitness.com/client-reviews" target="_blank" rel="noopener">Read them in full</a>. Results vary, and we make no promises about fat loss or inches.</p></div></section>' +
     '<section class="sec floor" id="questions"><div class="wrap"><h2>Common questions</h2><div style="margin-top:28px">' + FAQ.map(function (q) { return '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div></div></section>' +
     '<section class="sec" id="contact"><div class="wrap duo"><div><h2>Ask us anything</h2><p style="margin:16px 0 20px">We reply within 2 to 3 days. For something sooner, call or text.</p>' + CAT.trainers.map(function (t) { return '<p>' + esc(t.name) + ': <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a></p>'; }).join('') + '<p style="margin-top:20px">We can also train you at home or in a park near zip code 76131. Write to us for a quote.</p></div>' +
     '<form id="ask" class="grid2"><div><label for="an">Full name</label><input id="an" required maxlength="120" autocomplete="name"></div><div><label for="ae">Email</label><input id="ae" type="email" required autocomplete="email"></div><div><label for="ap">Phone <small>optional</small></label><input id="ap" type="tel" autocomplete="tel"></div><div><label for="at">About</label><select id="at"><option>Personal training</option><option>Centurions basketball</option><option>Training at home or in a park</option><option>Small group or boot camp</option><option>Something else</option></select></div><div class="full"><label for="am">Message</label><textarea id="am" required maxlength="2000"></textarea></div><input class="hp" id="aw" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full"><button class="btn">Send message</button></div></form></div></section>');
   startCars();
   if (section) $('#' + section).scrollIntoView();
+}
+/** The Centurions skills sessions. Past dates drop off by themselves, and the box hides after the last one. */
+var SKILLS = { title: 'Fall 2026 skills sessions', dates: ['2026-12-06', '2026-12-13', '2026-12-20'], when: '6 to 7 pm', price: 20, place: 'The Keller Pointe, 405 Rufe Snow Dr, Keller, TX 76248', who: 'Boys in grades 5 to 8 and girls in grade 8. Up to 12 athletes.', link: 'https://www.harrisphysicalfitness.com/skills' };
+function skills() {
+  var left = SKILLS.dates.filter(function (d) { return d >= CAT.today; }); if (!left.length) return '';
+  return '<div class="next"><h3>' + SKILLS.title + '</h3><p><b>' + left.map(niceDate).join(', ') + ', ' + SKILLS.when + '</b><br>' + SKILLS.place + '<br>' + SKILLS.who + '<br>' + money(SKILLS.price) + ' a session, no refunds. Bring a ball and water.</p><a href="' + SKILLS.link + '" target="_blank" rel="noopener">How to register and pay</a></div>';
 }
 function optn(x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }
 function kindAt(loc) { var s = CAT.services.filter(function (s) { return s.location_id === loc; })[0]; return s ? s.kind : ''; }
@@ -1434,6 +1463,7 @@ function loadMonth() {
   var key = BK.svc + BK.trainer + BK.month;
   BK.key = key;
   if (!BK.trainer) { $('#cal').innerHTML = '<p>No trainer has hours at this gym right now. Go back and choose another gym, or send us a message.</p>'; return; }
+  BK.clk = null;
   if (BK.open.key === key) return drawMonth();
   if ($('#cal').firstChild) $('#cal').classList.add('busy'); else $('#cal').innerHTML = '<p class="soft">Checking dates</p>';
   server('slots', { service_id: BK.svc, trainer_id: BK.trainer, from: BK.month, days: 31 }).then(function (d) {
@@ -1460,20 +1490,40 @@ function drawMonth() {
 }
 var ARROW = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>';
 function takenText(x, weeks) { return !x.taken.length ? 'Open' : weeks > 1 && x.taken.length < weeks ? 'Taken ' + x.taken.length + ' of ' + weeks + ' weeks' : 'Taken'; }
+/** Puts the clock on the right half of the day for this date, keeping a time already chosen. */
+function setClock(d) {
+  var list = (BK.open[d] || []).filter(function (x) { return !x.soon; }), p = pickOn(d), at = p ? p.start : (list.filter(function (x) { return !x.taken.length; })[0] || list[0] || { start: '08:00' }).start;
+  BK.clk = { d: d, pm: +at.slice(0, 2) >= 12, h: p ? +at.slice(0, 2) : null, m: p ? at.slice(3) : null, mode: 'h' };
+}
+function dial(items, hand) {
+  return '<div class="dial">' + (hand == null ? '' : '<i class="hand" style="transform:rotate(' + hand + 'deg)"></i>') + '<i class="pin"></i>' + items.map(function (x) {
+    var a = x.pos * Math.PI / 6;
+    return '<button class="num' + (x.gone ? ' gone' : '') + '" style="left:' + (50 + 39 * Math.sin(a)).toFixed(2) + '%;top:' + (50 - 39 * Math.cos(a)).toFixed(2) + '%" data-act="' + x.act + '" data-v="' + x.v + '" aria-pressed="' + !!x.on + '" aria-label="' + x.label + '"' + (x.off ? ' disabled' : '') + '>' + x.t + '</button>';
+  }).join('') + '</div>';
+}
 function drawTimes() {
-  var d = BK.day, list = d ? BK.open[d] || [] : [], p = pickOn(d), s = bkSvc(), left = s.per_week - BK.picks.length, old = $('#tlist'), keep = old && old.dataset.day === d ? old.scrollTop : -1, who = by(CAT.trainers, BK.trainer).name;
+  var d = BK.day, all = d ? BK.open[d] || [] : [], list = all.filter(function (x) { return !x.soon; }), p = pickOn(d), s = bkSvc(), left = s.per_week - BK.picks.length, t = by(CAT.trainers, BK.trainer), who = t.name, html;
   var clashes = BK.picks.filter(function (x) { return (x.taken || []).length; });
-  $('#times').innerHTML = (list.length && fits(d) ? '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3><div class="tbox"><button class="more up" data-act="tmore" data-n="-1" hidden>Earlier times</button><div class="tlist" id="tlist" data-day="' + d + '" role="group" aria-label="Times" tabindex="0">' + list.map(function (x) {
-    return '<button class="slot' + (x.taken.length || x.soon ? ' gone' : '') + '"' + (x.soon ? ' disabled' : '') + ' data-act="pick" data-date="' + d + '" data-start="' + x.start + '" aria-pressed="' + !!(p && p.start === x.start) + '"><b>' + clock(x.start) + '</b><span>' + (x.soon ? 'Too soon' : takenText(x, weeksOf(s))) + '</span></button>';
-  }).join('') + '</div><button class="more" data-act="tmore" data-n="1" hidden>Later times</button></div>' + (list.some(function (x) { return x.soon; }) ? '<p class="soft" style="margin-top:10px">For a time marked too soon, call ' + esc(who) + ' on <a href="tel:' + tel(by(CAT.trainers, BK.trainer).phone) + '">' + esc(by(CAT.trainers, BK.trainer).phone) + '</a>.</p>' : '') : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>');
+  if (list.length && fits(d)) {
+    if (!BK.clk || BK.clk.d !== d) setClock(d);
+    var c = BK.clk, inHour = function (h) { return list.filter(function (x) { return +x.start.slice(0, 2) === h; }); }, half = function (pm) { return list.some(function (x) { return (+x.start.slice(0, 2) >= 12) === pm; }); }, face = [], cur = c.h != null && c.m != null && list.filter(function (x) { return x.start === pad2(c.h) + ':' + c.m; })[0];
+    if (c.mode === 'h') for (var n = 1; n <= 12; n++) { var h = n % 12 + (c.pm ? 12 : 0), xs = inHour(h), free = xs.some(function (x) { return !x.taken.length; }); face.push({ pos: n, t: n, v: h, act: 'cHour', off: !xs.length, gone: xs.length && !free, on: c.h === h, label: n + (c.pm ? ' pm' : ' am') + (xs.length ? free ? '' : ', taken' : ', not available') }); }
+    else for (var m = 0; m < 60; m += 5) { var y = inHour(c.h).filter(function (x) { return x.start.slice(3) === pad2(m); })[0]; face.push({ pos: m / 5, t: pad2(m), v: pad2(m), act: 'cMin', off: !y, gone: y && y.taken.length, on: c.m === pad2(m), label: clock(pad2(c.h) + ':' + pad2(m)) + (y ? y.taken.length ? ', taken' : ', open' : ', not available') }); }
+    html = '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3><div class="ck"><div class="read"><button data-act="cMode" data-v="h" aria-pressed="' + (c.mode === 'h') + '" aria-label="Change hour">' + (c.h == null ? '--' : c.h % 12 || 12) + '</button><b>:</b><button data-act="cMode" data-v="m" aria-pressed="' + (c.mode === 'm') + '" aria-label="Change minutes"' + (c.h == null ? ' disabled' : '') + '>' + (c.m == null ? '--' : c.m) + '</button><span class="ampm">' + [false, true].map(function (pm) { return '<button data-act="cHalf" data-v="' + (pm ? 1 : 0) + '" aria-pressed="' + (c.pm === pm) + '"' + (half(pm) ? '' : ' disabled') + '>' + (pm ? 'pm' : 'am') + '</button>'; }).join('') + '</span></div>' +
+      dial(face, c.mode === 'h' ? c.h == null ? null : c.h % 12 * 30 : c.m == null ? null : +c.m * 6) + '<p class="say" role="status">' + (cur ? '<b>' + clock(cur.start) + '</b> ' + (cur.taken.length ? 'is ' + takenText(cur, weeksOf(s)).toLowerCase() : 'is open') : c.mode === 'h' ? 'Tap an hour' : 'Now tap the minutes') + '</p></div>' +
+      (all.length > list.length ? '<p class="soft">Some times this day are too soon to book online. Call ' + esc(who) + ' on <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a>.</p>' : '');
+  } else html = '<p class="soft">' + (left ? 'Choose a highlighted day to see the clock.' : 'You have chosen all your times.') + '</p>';
+  $('#times').innerHTML = html;
   $('#tnote').innerHTML = clashes.length ? '<div class="heads"><b>' + clashes.map(function (x) { return niceDate(x.date) + ' at ' + clock(x.start); }).join(' and ') + (clashes.length > 1 ? ' are' : ' is') + ' already taken' + (weeksOf(s) > 1 ? ' in at least one week' : '') + '.</b> You can still ask for ' + (clashes.length > 1 ? 'them' : 'it') + '. ' + esc(who) + ' will tell you if it is possible or suggest another time.</div>' : '';
-  var box = $('#tlist'); if (box) { var sel = $('[aria-pressed=true]', box) || $('.slot:not(.gone)', box); box.scrollTop = keep >= 0 ? keep : sel ? sel.offsetTop - 60 : 0; box.onscroll = moreTimes; moreTimes(); }
   $('#picked').innerHTML = s.per_week > 1 || BK.picks.length ? '<h3>' + (s.per_week > 1 ? BK.picks.length + ' of ' + s.per_week + ' times chosen' : 'Your time') + '</h3>' + (BK.picks.length ? '<ul class="lines">' + BK.picks.map(function (x) { return '<li><span>' + (weeksOf(s) > 1 ? fmt(x.date, { weekday: 'long' }) + 's at ' + clock(x.start) + ', from ' + fmt(x.date, { month: 'short', day: 'numeric' }) : niceDate(x.date) + ' at ' + clock(x.start)) + '</span><button class="text" data-act="unpick" data-date="' + x.date + '" aria-label="Remove ' + niceDate(x.date) + '">Remove</button></li>'; }).join('') + '</ul>' : '') : '';
 }
-/** Shows the Earlier and Later buttons only when there is something to scroll to. */
-function moreTimes() {
-  var b = $('#tlist'); if (!b) return;
-  $('.more.up').hidden = b.scrollTop < 4; $('.more:not(.up)').hidden = b.scrollTop + b.clientHeight > b.scrollHeight - 4;
+function pad2(n) { return ('0' + n).slice(-2); }
+/** Books the clock's time into the list of choices as soon as it is a real one. */
+function clockPick() {
+  var c = BK.clk, at = pad2(c.h) + ':' + c.m, hit = c.h != null && c.m != null && BK.open[c.d].filter(function (x) { return x.start === at && !x.soon; })[0];
+  BK.picks = BK.picks.filter(function (p) { return p.date !== c.d && bkSvc().per_week > 1; });
+  if (hit) BK.picks.push({ date: c.d, start: at, taken: hit.taken });
+  BK.picks.sort(function (a, b) { return a.date < b.date ? -1 : 1; }); showErr(''); drawMonth();
 }
 function sendBooking(btn) {
   var d = BK.d, p = BK.replace ? { token: BK.replace, trainer_id: BK.trainer, picks: BK.picks } : { service_id: BK.svc, trainer_id: BK.trainer, picks: BK.picks, name: d.name, phone: d.phone, email: d.email, athlete: bkSvc().kind === 'basketball' ? d.athlete : '', notes: d.notes, website: d.website };
@@ -1534,16 +1584,15 @@ var ACT = {
   cPrev: function (e) { var c = e.closest('.car'); setPlay(c, false); slideBy(c, -1); }, cNext: function (e) { var c = e.closest('.car'); setPlay(c, false); slideBy(c, 1); }, cPlay: function (e) { var c = e.closest('.car'); setPlay(c, !c.playing); },
   step: function (e) { BK.edit = false; goStep(e.dataset.id); }, prev: function () { goStep(BK.steps[BK.steps.indexOf(BK.step) - 1]); }, next: nextStep, edit: function (e) { BK.edit = true; goStep(e.dataset.id); },
   month: function (e) { var m = nextMonth(BK.month, +e.dataset.n); BK.month = m; loadMonth(); },
-  day: function (e) { BK.day = e.dataset.date; drawMonth(); var b = $('.day[data-date="' + BK.day + '"]'); if (b) b.focus({ preventScroll: true }); if (innerWidth <= 720) $('#times').scrollIntoView({ block: 'start' }); },
-  tmore: function (e) { var b = $('#tlist'); b.scrollBy({ top: e.dataset.n * (b.clientHeight - 56), behavior: calm() ? 'auto' : 'smooth' }); },
-  pick: function (e) {
-    var d = e.dataset.date, s = e.dataset.start, was = pickOn(d);
-    BK.picks = bkSvc().per_week === 1 ? [] : BK.picks.filter(function (p) { return p.date !== d; });
-    if (!was || was.start !== s) BK.picks.push({ date: d, start: s, taken: BK.open[d].filter(function (x) { return x.start === s; })[0].taken });
-    BK.picks.sort(function (a, b) { return a.date < b.date ? -1 : 1; }); showErr(''); drawMonth();
-    var b = $('[data-act=pick][data-start="' + s + '"]'); if (b) b.focus({ preventScroll: true });
+  day: function (e) { BK.day = e.dataset.date; BK.clk = null; drawMonth(); var b = $('.day[data-date="' + BK.day + '"]'); if (b) b.focus({ preventScroll: true }); if (innerWidth <= 720) $('#times').scrollIntoView({ block: 'start' }); },
+  cMode: function (e) { BK.clk.mode = e.dataset.v; drawTimes(); $('[data-act=cMode][data-v=' + e.dataset.v + ']').focus({ preventScroll: true }); },
+  cHalf: function (e) { var c = BK.clk, pm = e.dataset.v === '1'; if (c.pm === pm) return; c.pm = pm; c.h = c.m = null; c.mode = 'h'; clockPick(); },
+  cHour: function (e) {
+    var c = BK.clk, ms = BK.open[c.d].filter(function (x) { return !x.soon && +x.start.slice(0, 2) === +e.dataset.v; }).map(function (x) { return x.start.slice(3); });
+    c.h = +e.dataset.v; if (ms.indexOf(c.m) < 0) c.m = ms.length === 1 ? ms[0] : null; c.mode = 'm'; clockPick(); var b = $('.num[aria-pressed=true]') || $('.num:not([disabled])'); if (b) b.focus({ preventScroll: true });
   },
-  unpick: function (e) { BK.day = e.dataset.date; BK.picks = BK.picks.filter(function (p) { return p.date !== BK.day; }); drawMonth(); },
+  cMin: function (e) { BK.clk.m = e.dataset.v; clockPick(); var b = $('.num[aria-pressed=true]'); if (b) b.focus({ preventScroll: true }); },
+  unpick: function (e) { BK.day = e.dataset.date; BK.clk = null; BK.picks = BK.picks.filter(function (p) { return p.date !== BK.day; }); drawMonth(); },
   send: function (e) { sendBooking(e); }, booking: function () { openBooking(FORM_TOKEN); }, formsHome: formsHome, form: function (e) { openForm(e.dataset.type); },
   accept: function (e) { run(e, 'accept', { token: FORM_TOKEN }).then(function (d) { if (d) { openBooking(FORM_TOKEN); toast('Booked. We have emailed your schedule.'); } else openBooking(FORM_TOKEN); }); },
   retime: function () { book({ service: BOOKING.service.id, trainer: BOOKING.trainer.id, replace: FORM_TOKEN }); },
@@ -1588,10 +1637,10 @@ function keep(v) { try { if (v) sessionStorage.setItem('hpf', v); else sessionSt
 function openAdmin() {
   if (!ADM.session) try { ADM.session = sessionStorage.getItem('hpf') || ''; } catch (e) {}
   if (ADM.session) return loadAdmin(true);
-  show('signin', '<div class="wrap page"><div class="sheet"><h1>Trainer sign in</h1><form id="si" style="max-width:420px"><p>We email you a 6-digit code. There is no password.</p>' + (window.PREVIEW ? '<p class="heads" style="margin:0">In this preview the email is filled in for you. Your code appears under the Inbox button.</p>' : '') + '<div><label for="se">Email</label><input id="se" type="email" required autocomplete="email" value="' + (window.PREVIEW ? 'owner@example.com' : '') + '"></div><div id="cbox" hidden><label for="sc">Code from your email</label><input id="sc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><p class="err" id="ferr" role="alert" hidden></p><div><button class="btn">Email me a code</button></div></form></div></div>');
+  show('signin', '<div class="wrap page"><div class="sheet"><h1>Trainer sign in</h1><form id="si" style="max-width:420px"><p>We email you a 6-digit code. There is no password.</p>' + (window.PREVIEW ? '<p class="heads" style="margin:0">This preview cannot send email, so your code will appear here on the page instead.</p>' : '') + '<div><label for="se">Email</label><input id="se" type="email" required autocomplete="email" ></div><div id="cbox" hidden><label for="sc">Code from your email</label><input id="sc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><p class="err" id="ferr" role="alert" hidden></p><div><button class="btn">Email me a code</button></div></form></div></div>');
   $('#si').onsubmit = function (ev) {
     ev.preventDefault(); ev.stopPropagation(); showErr(''); var b = $('#si button');
-    if ($('#cbox').hidden) run(b, 'adminCode', { email: $('#se').value }, showErr).then(function (d) { if (d) { $('#cbox').hidden = false; $('#se').readOnly = true; b.textContent = 'Sign in'; $('#sc').focus(); toast('If that email is registered, a code is on its way'); } });
+    if ($('#cbox').hidden) run(b, 'adminCode', { email: $('#se').value }, showErr).then(function (d) { if (d) { $('#cbox').hidden = false; $('#se').readOnly = true; b.textContent = 'Sign in'; $('#sc').focus(); if (window.PREVIEW) { $('#sc').value = PREVIEW.code(); $('#si .heads').innerHTML = 'Your preview code is <b>' + esc(PREVIEW.code()) + '</b>. On the real site it arrives by email.'; } else toast('If that email is registered, a code is on its way'); } });
     else run(b, 'adminSignIn', { email: $('#se').value, code: $('#sc').value }, showErr).then(function (d) { if (d) { ADM.session = d.session; keep(d.session); loadAdmin(true); } });
   };
 }
