@@ -80,7 +80,7 @@ main:focus{outline:none;box-shadow:none}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}.duo.mid{align-items:center}
 @media(max-width:820px){.duo{grid-template-columns:1fr;gap:36px}}
 .coach{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.coach h3{font-size:1.6rem}.coach img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.coach h3{font-size:1.6rem}.coach img{width:100%;aspect-ratio:9/10;object-fit:cover;border-radius:10px}
 .results{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
 .results li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
 .results b{font-stretch:112%}@media(max-width:560px){.results li{grid-template-columns:1fr;gap:2px}}
@@ -99,23 +99,34 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 .hp{position:absolute;left:-9999px}
 /* booking */
 .page{padding:48px 0 96px;min-height:70vh}.page h1{font-size:clamp(1.9rem,4vw,2.9rem)}
-.flow{display:grid;grid-template-columns:1fr 330px;gap:48px;margin-top:32px;align-items:start}
-.flow section{padding:26px 0;border-top:1px solid var(--rule)}.flow section:first-child{border:0;padding-top:0}
-.flow section>h2{font-size:1.4rem;margin-bottom:16px}
-.sum{position:sticky;top:92px;background:var(--floor);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.sum h2{font-size:1.25rem}.sum ul{margin:0;padding-left:20px}
-@media(max-width:940px){.flow{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
-.opt{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--rule);border-radius:8px;padding:14px 16px;cursor:pointer;font-weight:400;margin-bottom:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--rule);border-radius:8px;padding:14px 16px;cursor:pointer;font-weight:400}
 .opt:hover{border-color:var(--blue)}.opt:has(input:checked){border-color:var(--blue);background:var(--floor)}
 .opt input{margin-top:3px}.opt b{display:block}.opt .price{margin-left:auto;font-size:1.2rem}
 .weekbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.week>div{display:flex;flex-direction:column;gap:8px}
-.week .d{font-weight:700;text-align:center;line-height:1.25;padding-bottom:4px}.week .d span{display:block;font-weight:400;color:var(--soft)}
-.week .chip{padding:8px 2px;border-radius:6px;font-size:.92rem}.week .none{text-align:center;color:var(--soft);padding-top:9px;font-size:.92rem}
-@media(max-width:720px){.week{grid-template-columns:1fr;gap:0}.week>div{display:grid;grid-template-columns:74px 1fr;border-top:1px solid var(--rule);padding:12px 0;align-items:start}.week .d{text-align:left;padding-top:8px}.week .list{display:flex;flex-wrap:wrap;gap:8px}.week .chip{padding:8px 13px}.week .none{text-align:left;padding-top:10px}}
-.week .list{display:flex;flex-direction:column;gap:8px}@media(max-width:720px){.week .list{flex-direction:row}}
 .busy{opacity:.45;pointer-events:none}
+.wiz{width:min(900px,100% - 40px);padding-top:36px}
+.prog{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:26px 0 34px;padding:0}
+.prog button{width:100%;min-height:52px;display:flex;align-items:center;gap:9px;background:none;border:0;border-top:5px solid var(--rule);padding:10px 0 0;font-family:inherit;font-size:1rem;color:var(--soft);text-align:left}
+.prog button:not([disabled]){cursor:pointer;color:var(--blue)}.prog .past button{border-color:var(--blue)}.prog [aria-current] button{border-color:var(--yellow);color:var(--ink);font-weight:700}
+#step{min-height:300px}#step>h2{font-size:1.6rem;margin-bottom:10px}#step>h2:focus{outline:none;box-shadow:none}#step form{margin-top:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding:16px 0;border-top:1px solid var(--rule);position:sticky;bottom:0;background:#fff;z-index:5}.wnav .btn{min-width:130px}
+#ferr{margin-top:18px}
+.dtp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;margin-top:20px;border:2px solid var(--rule);border-radius:10px;padding:22px}
+.mbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mbar b{font-size:1.1rem}
+.arrow{width:44px;height:44px;border:0;border-radius:50%;background:var(--floor);color:var(--blue);display:grid;place-items:center;cursor:pointer}.arrow:hover{background:#dfe8f9}.arrow[disabled]{opacity:.35;cursor:default}.fwd svg{transform:scaleX(-1)}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;justify-items:center}.wd{font-size:.9rem;color:var(--soft);padding:6px 0}
+.day{width:100%;max-width:50px;aspect-ratio:1;min-height:40px;border-radius:50%;border:2px solid transparent;background:#dfe8f9;color:var(--deep);font-family:inherit;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.day[disabled]{background:none;color:#6d7997;font-weight:400;cursor:default}.day:not([disabled]):hover,.day[aria-pressed=true]{border-color:var(--blue)}.day.today{text-decoration:underline;text-underline-offset:4px}
+.day.on,.day.on[disabled]{background:var(--blue);color:#fff;font-weight:700}.day.rep,.day.rep[disabled]{border:2px dashed var(--blue);color:var(--deep)}
+#times h3{margin:10px 0 4px}#times .soft{margin:12px 0 8px}#picked{margin-top:22px}
+.card{border:2px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:18px}.card dl{margin:0}
+.srow{display:grid;grid-template-columns:150px 1fr auto;gap:4px 20px;padding:18px 24px;border-bottom:1px solid var(--rule)}.srow dt{color:var(--soft)}.srow dd{margin:0;overflow-wrap:anywhere}.srow .text{padding:0 4px;min-height:44px;margin-top:-8px;align-self:start}
+.when{list-style:none;margin:4px 0 0;padding:0;columns:2;column-gap:24px}.total{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:var(--floor);font-weight:700}.total small{font-weight:400}.total .price{font-size:1.9rem}
+@media(max-width:720px){.opts,.dtp{grid-template-columns:minmax(0,1fr)}.dtp{padding:14px;gap:16px}.prog{margin:18px 0 24px}.prog span{display:none}.prog [aria-current] span{display:inline}.prog li{min-width:0}.prog{grid-auto-columns:auto;grid-template-columns:none}.prog li:not([aria-current]){width:34px}.prog [aria-current]{width:auto}.wnav .btn{flex:1;min-width:0}.wnav>span{display:none}.srow{grid-template-columns:1fr auto;padding:16px}.srow dt{grid-column:1}.srow dd{grid-column:1/-1;grid-row:2}.srow .text{grid-column:2;grid-row:1;margin:-10px 0 0}.total{padding:16px}.when{columns:1}}
+.brand img{display:block;width:112px;height:60px;object-fit:cover}.how>img{width:100%;max-height:620px;object-fit:cover;object-position:50% 30%;border-radius:10px}.how .steps{grid-template-columns:1fr;gap:24px}
+.pic{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}.club{display:flex;gap:20px;align-items:center}.club img{flex:none;width:150px;height:auto;border-radius:10px}
+@media(max-width:560px){.club{flex-direction:column;align-items:flex-start}}
 /* status, like colour-coded plates */
 .plate{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:999px;padding:5px 13px 5px 8px;background:var(--floor);font-size:.95rem;white-space:nowrap}
 .plate::before{content:"";width:16px;height:16px;border-radius:50%;border:5px solid currentColor;background:#fff}
@@ -155,13 +166,13 @@ dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-dir
 </head>
 <body>
 <a class="skip" href="#main" data-act="skip">Skip to content</a>
-<p id="note" style="margin:0;max-width:none;background:#fdf0cd;color:#14213d;padding:10px 20px;text-align:center;font-weight:600">Design preview with sample times. Bookings and forms here are not sent or saved. Visit the <a href="https://www.harrisphysicalfitness.com/" target="_blank" rel="noopener">real Harris Physical Fitness site</a> to train with them.</p><header class="top" id="top"></header>
+<header class="top" id="top"></header>
 <main id="main" tabindex="-1"><p class="loading wrap">Loading open times</p></main>
 <footer class="foot" id="foot"></footer>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>#demo{position:fixed;right:16px;bottom:16px;z-index:40}#demo>button{min-height:48px;border-radius:999px;border:2px solid #fff;background:#14213d;color:#fff;font:700 1rem Archivo,sans-serif;padding:10px 20px;cursor:pointer}#mail{position:fixed;right:16px;bottom:76px;width:min(420px,calc(100% - 32px));max-height:70vh;overflow:auto;background:#fff;border:2px solid #14213d;border-radius:10px;padding:20px;z-index:41}#mail article{border-top:1px solid #cdd7ea;padding:14px 0}</style>
-<div id="demo"><button type="button" aria-expanded="false">Preview inbox</button></div><div id="mail" hidden></div>
+<script>window.PREVIEW=true</script><style>@media(max-width:720px){#demo{bottom:92px}#mail{bottom:150px}}</style><div id="demo"><button type="button" aria-expanded="false">Preview inbox</button></div><div id="mail" hidden></div>
 <script>
 (function(){
 /* Stand-ins for Google's services so the real Code.gs runs in a browser or Node. Preview only. */
@@ -320,11 +331,12 @@ function service_(r) {
 }
 function weeks_(svc) { return Math.ceil(svc.sessions / svc.per_week); }
 
-/** Open start times for seven days. A package time is open only if it is free in every week of the package. */
+/** Open start times for a week, or up to 31 days for the month calendar. A package time is open only if it is free in every week of the package. */
 function slots_(p) {
   var svc = findService_(p.service_id), trainer = findTrainer_(p.trainer_id);
   var from = date_(p.from), days = [], ctx = context_(), weeks = weeks_(svc);
-  for (var d = 0; d < 7; d++) {
+  var count = Math.min(31, Math.max(1, Number(p.days) || 7));
+  for (var d = 0; d < count; d++) {
     var date = addDays_(from, d), open = [];
     startTimes_(ctx, trainer.id, svc, date).forEach(function (start) {
       for (var w = 0; w < weeks; w++) {
@@ -947,8 +959,8 @@ function seed_() {
       set('pdf_basketball', pdf + 'e1dcb2_cbe85ca413ca4da2ad1fe506dd3d1097.pdf', 'Link to the full wording.')
     ],
     Trainers: [
-      { id: 'dashawn', name: 'DaShawn', phone: '806-683-3878', bio: 'Master\'s degree in sports and exercise science, Cooper Institute certified, and a former NCAA Division II basketball player. Trains adults and young athletes.', photo_url: '', active: 'yes' },
-      { id: 'dara', name: 'Dara', phone: '806-676-7043', bio: 'ACSM certified personal trainer with ACE certifications in fitness nutrition and sports conditioning. Changed her own health through training after her first son was born.', photo_url: '', active: 'yes' }
+      { id: 'dashawn', name: 'DaShawn', phone: '806-683-3878', bio: 'Master\'s degree in sports and exercise science, Cooper Institute certified, and a former NCAA Division II basketball player. Trains adults and young athletes.', photo_url: 'https://static.wixstatic.com/media/e1dcb2_0426695c450146958b0f848a6c5febee~mv2_d_1708_2566_s_2.jpg/v1/fill/w_900,h_1000,al_t,q_82/photo.jpg', active: 'yes' },
+      { id: 'dara', name: 'Dara', phone: '806-676-7043', bio: 'ACSM certified personal trainer with ACE certifications in fitness nutrition and sports conditioning. Changed her own health through training after her first son was born.', photo_url: 'https://static.wixstatic.com/media/e1dcb2_d04092eac2ae4839879ddbde7d4dd5e1~mv2_d_2423_3832_s_4_2.jpg/v1/fill/w_900,h_1000,al_t,q_82/photo.jpg', active: 'yes' }
     ],
     Locations: [
       { id: 'boat', name: 'Fox Fitness, Boat Club', address: '6336 Cromwell-Marine Creek Rd, Fort Worth, TX 76179', active: 'yes' },
@@ -1113,6 +1125,14 @@ function backToBooking() { return FORM_TOKEN ? '<button class="btn line" data-ac
 </script>
 
 <script>
+/* Photos from the current Harris website. Replace these links if that site is closed. */
+var WIX = 'https://static.wixstatic.com/media/';
+var IMG = {
+  logo: WIX + 'e1dcb2_4849ac033ea44cefa3d5f4983d227f3b~mv2.jpg',
+  run: WIX + 'e1dcb2_088d06e7c00e4e198c5a4175065566ac~mv2.jpg/v1/fit/w_900,h_1300,q_82/run.jpg',
+  coach: WIX + 'e1dcb2_85689f40393a4c1784ac5e7b3d06b943~mv2_d_6016_4016_s_4_2.jpg/v1/fit/w_1200,h_800,q_82/coach.jpg',
+  club: WIX + 'e1dcb2_2f7def4e7fc04c89a8a4d20cd1332a44~mv2.jpg/v1/fit/w_500,h_500,q_85/club.jpg'
+};
 var CAT = null, FORM_TOKEN = '', BK = null, BOOKING = null, VIEW = '';
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -1142,10 +1162,10 @@ function run(btn, action, payload, onErr) {
 
 /* ---------- Frame ---------- */
 function frame() {
-  $('#top').innerHTML = '<div class="wrap"><button class="brand" data-act="home">Harris<br>Physical Fitness</button><nav class="nav" id="nav" aria-label="Main">' +
+  $('#top').innerHTML = '<div class="wrap"><button class="brand" data-act="home"><img src="' + IMG.logo + '" alt="Harris Physical Fitness" width="112" height="60"></button><nav class="nav" id="nav" aria-label="Main">' +
     [['rates', 'Rates'], ['basketball', 'Basketball'], ['trainers', 'Trainers'], ['questions', 'Questions'], ['contact', 'Contact']].map(function (n) { return '<button data-act="sec" data-id="' + n[0] + '">' + n[1] + '</button>'; }).join('') +
     '<button data-act="formsHome">Forms</button></nav><button class="btn small" data-act="book">Book a session</button><button class="menu" data-act="menu" aria-expanded="false" aria-controls="nav">Menu</button></div>';
-  $('#foot').innerHTML = '<div class="wrap"><div><h3>Harris Physical Fitness</h3><p>Personal training and basketball skills in north Fort Worth, Texas.</p></div><div>' + CAT.trainers.map(function (t) { return '<p>' + esc(t.name) + ' <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a></p>'; }).join('') +
+  $('#foot').innerHTML = '<div class="wrap"><div><h3>Harris Physical Fitness</h3><p>Personal training and basketball skills in north Fort Worth, Texas.</p>' + (window.PREVIEW ? '<p style="margin-top:8px">Design preview. Requests made here are not sent.</p>' : '') + '</div><div>' + CAT.trainers.map(function (t) { return '<p>' + esc(t.name) + ' <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a></p>'; }).join('') +
     '</div><div><p><a href="https://www.instagram.com/harrisphysicalfitness/" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://www.facebook.com/Harris-Physical-Fitness-189659434443709/" target="_blank" rel="noopener">Facebook</a></p></div><div><button class="text" data-act="admin" style="padding-top:0">Trainer sign in</button></div></div>';
 }
 function tel(p) { return String(p).replace(/[^\d+]/g, ''); }
@@ -1156,9 +1176,9 @@ function home(section) {
   var gyms = CAT.locations.filter(function (l) { return kindAt(l.id) === 'fitness'; });
   show('home', '<section class="hero">' + COURT + '<div class="wrap"><div><h1>Train with Dara and DaShawn in north Fort Worth</h1><p>One-on-one training, couples sessions and youth basketball skills. Pick a time, and your trainer confirms it by email.</p><div class="row"><button class="btn gold" data-act="book">Book a session</button><button class="btn line" data-act="sec" data-id="rates">See rates</button></div></div>' +
     '<div class="board"><h2>Next open consultations</h2><p class="soft">45 minutes, $55, taken off your first package.</p><label for="hgym">Gym</label><select id="hgym" data-change="board">' + gyms.map(optn).join('') + '</select><div id="board" class="wait"></div></div></div></section>' +
-    '<section class="sec"><div class="wrap"><h2>How booking works</h2><ol class="steps"><li><h3>Pick your times</h3><p>Choose a gym, a package and a trainer. You only see times that are open.</p></li><li><h3>Your trainer approves</h3><p>You get an email with your schedule and a calendar file. The times are then yours.</p></li><li><h3>Fill in forms online</h3><p>Answer and sign on your phone. There is nothing to print.</p></li></ol></div></section>' +
-    '<section class="sec floor" id="rates"><div class="wrap"><h2>Rates by gym</h2><p>Packages have no monthly contract. On packages of 4 or more sessions, each weekend session, or one ending at 12:45 pm or later, adds $5.</p><div class="tabs">' + gyms.map(function (g, i) { return '<button class="tab" data-act="gym" data-id="' + g.id + '" aria-pressed="' + !i + '">' + esc(g.name) + '</button>'; }).join('') + '</div><div id="gymrates">' + rates(gyms[0].id) + '</div></div></section>' +
-    '<section class="sec gold" id="basketball"><div class="wrap duo"><div><h2>Basketball skills training</h2><p style="margin:16px 0">DaShawn teaches fundamentals, footwork and court sense to young athletes, one-on-one or in groups of up to four. The first session covers a skills check and the athlete\'s goals.</p><p>The North Fort Worth Centurions club builds on the same habits: discipline, teamwork and being coachable. Ask about the next skills program.</p><p style="margin-top:24px"><button class="btn" data-act="ask" data-topic="Centurions basketball">Ask about the Centurions</button></p></div><div>' + rates('rec') + '</div></div></section>' +
+    '<section class="sec"><div class="wrap duo mid how"><img src="' + IMG.run + '" alt="Dara and DaShawn running side by side on treadmills" loading="lazy"><div><h2>How booking works</h2><ol class="steps"><li><h3>Pick your times</h3><p>Choose a gym, a package and a trainer. You only see times that are open.</p></li><li><h3>Your trainer approves</h3><p>You get an email with your schedule and a calendar file. The times are then yours.</p></li><li><h3>Fill in forms online</h3><p>Answer and sign on your phone. There is nothing to print.</p></li></ol></div></div></section>' +
+    '<section class="sec floor" id="rates"><div class="wrap"><div class="duo mid"><div><h2>Rates by gym</h2><p style="margin-top:14px;font-size:1.08rem">Packages have no monthly contract. On packages of 4 or more sessions, each weekend session, or one ending at 12:45 pm or later, adds $5.</p></div><img class="pic" src="' + IMG.coach + '" alt="Dara coaching a client through a side plank" loading="lazy"></div><div class="tabs">' + gyms.map(function (g, i) { return '<button class="tab" data-act="gym" data-id="' + g.id + '" aria-pressed="' + !i + '">' + esc(g.name) + '</button>'; }).join('') + '</div><div id="gymrates">' + rates(gyms[0].id) + '</div></div></section>' +
+    '<section class="sec gold" id="basketball"><div class="wrap duo"><div><h2>Basketball skills training</h2><p style="margin:16px 0">DaShawn teaches fundamentals, footwork and court sense to young athletes, one-on-one or in groups of up to four. The first session covers a skills check and the athlete\'s goals.</p><div class="club"><img src="' + IMG.club + '" alt="North Fort Worth Centurions Basketball Club logo" width="150" height="143" loading="lazy"><p>The North Fort Worth Centurions club builds on the same habits: discipline, teamwork and being coachable. Ask about the next skills program.</p></div><p style="margin-top:24px"><button class="btn" data-act="ask" data-topic="Centurions basketball">Ask about the Centurions</button></p></div><div>' + rates('rec') + '</div></div></section>' +
     '<section class="sec" id="trainers"><div class="wrap"><h2>Your trainers</h2><div class="duo" style="margin-top:32px">' + CAT.trainers.map(function (t) { return '<div class="coach">' + (t.photo_url ? '<img src="' + esc(t.photo_url) + '" alt="' + esc(t.name) + '">' : '') + '<h3>' + esc(t.name) + ' Harris</h3><p>' + esc(t.bio) + '</p><button class="btn line" data-act="book" data-trainer="' + esc(t.id) + '">Book with ' + esc(t.name) + '</button></div>'; }).join('') + '</div>' +
     '<h2 style="margin-top:72px">What clients have done</h2><ul class="results"><li><b>Weight</b><span>Lost 39.4 pounds and 14.5 inches.</span></li><li><b>Body fat</b><span>Cut body fat from 31.8% to 22.4% in about two years, while gaining lean mass.</span></li><li><b>Waist</b><span>Lost 21.8 pounds and 3.5 inches from his waist in almost a year.</span></li><li><b>Mobility</b><span>Regained strength and mobility after four knee surgeries.</span></li></ul><p class="soft" style="margin-top:14px">Results vary from person to person, and we make no promises about weight loss.</p></div></section>' +
     '<section class="sec floor" id="questions"><div class="wrap"><h2>Common questions</h2><div style="margin-top:28px">' + FAQ.map(function (q) { return '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div></div></section>' +
@@ -1202,65 +1222,137 @@ var FAQ = [
   ['What should I bring?', 'Water, a hand towel and, if you have one, a heart rate monitor.']
 ];
 
-/* ---------- Booking ---------- */
+/* ---------- Booking, one step at a time ---------- */
+var STEPS = { gym: 'Gym', package: 'Package', time: 'Date and time', details: 'Your details', review: 'Summary' };
 function book(o) {
   o = o || {};
   var svc = o.service ? by(CAT.services, o.service) : null;
-  BK = { loc: svc ? svc.location_id : '', svc: svc ? svc.id : '', trainer: o.trainer || '', week: monday(o.date || plus(CAT.today, 1)), picks: o.date ? [{ date: o.date, start: o.start }] : [], replace: o.replace || null };
-  if (BK.trainer && !svc) BK.want = BK.trainer;
-  show('book', '<div class="wrap page"><h1>' + (BK.replace ? 'Choose new times' : 'Book your training') + '</h1><div class="flow"><div>' +
-    (BK.replace ? '' : '<section><h2>Where do you want to train?</h2><div id="b-loc"></div></section><section id="s-svc"><h2>What would you like?</h2><div id="b-svc"></div></section>') +
-    '<section id="s-trainer"><h2>Who with?</h2><div id="b-trainer" class="tabs" style="margin:0"></div></section><section id="s-time"><h2 id="t-head">When?</h2><div id="b-time"></div></section>' +
-    (BK.replace ? '' : '<section id="s-who"><h2>Your details</h2><form id="who" class="grid2" novalidate><div><label for="bn">Full name</label><input id="bn" required maxlength="120" autocomplete="name"></div><div><label for="bp">Phone</label><input id="bp" type="tel" required autocomplete="tel"></div><div><label for="be">Email</label><input id="be" type="email" required autocomplete="email"></div><div id="ath"><label for="ba">Athlete\'s full name</label><input id="ba" maxlength="120"></div><div class="full"><label for="bo">Note for your trainer <small>optional</small></label><textarea id="bo" maxlength="1000"></textarea></div><input class="hp" id="bw" tabindex="-1" autocomplete="off" aria-hidden="true"></form></section>') +
-    '</div><aside class="sum" id="sum" aria-label="Your booking"></aside></div></div>');
-  drawBook();
+  BK = {
+    loc: svc ? svc.location_id : '', svc: svc ? svc.id : '', trainer: o.trainer || '', want: o.trainer || '', replace: o.replace || null, edit: false,
+    month: (o.date || CAT.today).slice(0, 8) + '01', day: o.date || '', picks: o.date ? [{ date: o.date, start: o.start }] : [], open: {}, d: { name: '', phone: '', email: '', athlete: '', notes: '', website: '' }
+  };
+  BK.steps = BK.replace ? ['time', 'review'] : Object.keys(STEPS);
+  fixTrainer();
+  BK.step = BK.replace ? 'time' : o.date ? 'details' : svc ? 'time' : 'gym';
+  show('book', '<div class="wrap page wiz"><h1>' + (BK.replace ? 'Choose new times' : 'Book your training') + '</h1><ol class="prog" id="prog"></ol><section id="step" aria-live="off"></section><p class="err" id="ferr" role="alert" hidden></p><div class="wnav" id="wnav"></div></div>');
+  drawStep();
 }
-function drawBook() {
-  if (!BK.replace) {
-    $('#b-loc').innerHTML = CAT.locations.map(function (l) { return '<label class="opt"><input type="radio" name="loc" value="' + esc(l.id) + '" data-change="loc"' + (l.id === BK.loc ? ' checked' : '') + '><span><b>' + esc(l.name) + '</b>' + (kindAt(l.id) === 'basketball' ? 'Basketball skills' : 'Personal training') + '. ' + esc(l.address) + '</span></label>'; }).join('');
-    $('#s-svc').hidden = !BK.loc;
-    if (BK.loc) $('#b-svc').innerHTML = CAT.services.filter(function (s) { return s.location_id === BK.loc; }).map(function (s) { return '<label class="opt"><input type="radio" name="svc" value="' + esc(s.id) + '" data-change="svc"' + (s.id === BK.svc ? ' checked' : '') + '><span><b>' + esc(s.name) + '</b>' + esc(s.detail) + '</span><span class="price">' + money(s.price) + '</span></label>'; }).join('');
+function bkSvc() { return BK.svc ? by(CAT.services, BK.svc) : null; }
+function fixTrainer() { var s = bkSvc(); if (!s) return; var ts = trainersAt(s.location_id); if (!by(ts, BK.trainer)) BK.trainer = (by(ts, BK.want) || ts[0] || {}).id || ''; }
+/** What is still missing in a step, or '' when it is complete. */
+function missing(step) {
+  var s = bkSvc(), d = BK.d;
+  if (step === 'gym') return BK.loc ? '' : 'Choose a gym to continue.';
+  if (step === 'package') return s ? '' : 'Choose a package to continue.';
+  if (step === 'time') { var n = s ? s.per_week - BK.picks.length : 1; return n > 0 ? 'Choose ' + n + (BK.picks.length ? ' more' : '') + (n === 1 ? ' time' : ' times') + ' to continue.' : ''; }
+  if (step === 'details') {
+    if (!d.name.trim()) return 'Enter your full name.';
+    if (d.phone.replace(/\D/g, '').length < 7) return 'Enter a phone number we can reach you on.';
+    if (!/^\S+@\S+\.\S+$/.test(d.email.trim())) return 'Enter a valid email address.';
+    if (s && s.kind === 'basketball' && !d.athlete.trim()) return "Enter the athlete's full name.";
   }
-  var svc = BK.svc && by(CAT.services, BK.svc), ts = svc ? trainersAt(svc.location_id) : [];
-  if (svc && !by(ts, BK.trainer)) BK.trainer = (by(ts, BK.want) || ts[0] || {}).id || '';
-  $('#s-trainer').hidden = !svc || ts.length < 2; $('#s-time').hidden = !svc;
-  $('#b-trainer').innerHTML = ts.map(function (t) { return '<button class="tab" data-act="trainer" data-id="' + esc(t.id) + '" aria-pressed="' + (t.id === BK.trainer) + '">' + esc(t.name) + '</button>'; }).join('');
-  if ($('#s-who')) { $('#s-who').hidden = !svc; $('#ath').hidden = !svc || svc.kind !== 'basketball'; $('#ba').required = !$('#ath').hidden; }
-  if (svc) { $('#t-head').textContent = svc.per_week > 1 ? 'Choose ' + svc.per_week + ' times in one week' : 'Choose a time'; loadWeek(); }
-  drawSum();
+  return '';
 }
-function loadWeek() {
-  var key = BK.svc + BK.trainer + BK.week, svc = by(CAT.services, BK.svc), box = $('#b-time'), weeks = Math.ceil(svc.sessions / svc.per_week);
-  BK.key = key;
-  if (!BK.trainer) { box.innerHTML = '<p>No trainer has hours at this gym right now. Choose another gym, or send us a message.</p>'; return; }
-  if (box.firstChild) box.classList.add('busy'); else box.innerHTML = '<p class="soft">Checking times</p>';
-  server('slots', { service_id: BK.svc, trainer_id: BK.trainer, from: BK.week }).then(function (d) {
-    if (BK.key !== key || !$('#b-time')) return;
-    var any = d.days.some(function (x) { return x.slots.length; });
-    box.classList.remove('busy');
-    box.innerHTML = (weeks > 1 ? '<p style="margin-bottom:14px">Your times repeat each week for ' + weeks + ' weeks. Only times free in all ' + weeks + ' weeks are shown.</p>' : '') +
-      '<div class="weekbar"><button class="btn small line" data-act="week" data-n="-7"' + (BK.week <= monday(CAT.today) ? ' disabled' : '') + '>Earlier</button><b>' + fmt(BK.week, { month: 'short', day: 'numeric' }) + ' to ' + fmt(plus(BK.week, 6), { month: 'short', day: 'numeric' }) + '</b><button class="btn small line" data-act="week" data-n="7"' + (plus(BK.week, 7) > plus(CAT.today, CAT.horizon) ? ' disabled' : '') + '>Later</button></div>' +
-      (any ? '<div class="week">' + d.days.map(function (x) { return '<div><div class="d">' + fmt(x.date, { weekday: 'short' }) + '<span>' + fmt(x.date, { month: 'short', day: 'numeric' }) + '</span></div>' + (x.slots.length ? '<div class="list">' + x.slots.map(function (s) { return '<button class="chip" data-act="pick" data-date="' + x.date + '" data-start="' + s + '" aria-pressed="' + picked(x.date, s) + '" aria-label="' + niceDate(x.date) + ' at ' + clock(s) + '">' + clock(s) + '</button>'; }).join('') + '</div>' : '<div class="none">None</div>') + '</div>'; }).join('') + '</div>' : '<p>Nothing is open this week. Try a later week' + (trainersAt(svc.location_id).length > 1 ? ' or the other trainer' : '') + '.</p>');
-  }, function (e) { box.classList.remove('busy'); box.innerHTML = '<p class="err">' + esc(e.error) + '</p>'; });
+function goStep(step) { BK.step = step; drawStep(); window.scrollTo(0, 0); var h = $('#step h2'); if (h) h.focus({ preventScroll: true }); }
+function nextStep() {
+  var m = missing(BK.step);
+  if (m) { showErr(m); var bad = BK.step === 'details' && $$('#step input[required]').filter(function (i) { return !i.value.trim() || !i.checkValidity(); })[0]; if (bad) bad.focus(); return; }
+  var i = BK.steps.indexOf(BK.step);
+  if (BK.edit) { var gap = BK.steps.filter(function (s) { return missing(s); })[0]; if (!gap) BK.edit = false; return goStep(gap || 'review'); }
+  goStep(BK.steps[i + 1]);
 }
-function picked(d, s) { return BK.picks.some(function (p) { return p.date === d && p.start === s; }); }
+function drawStep() {
+  var at = BK.steps.indexOf(BK.step), last = BK.step === 'review', reach = true;
+  $('#prog').innerHTML = BK.steps.map(function (s, i) {
+    var can = reach && i !== at; if (missing(s)) reach = false;
+    return '<li class="' + (i < at ? 'past' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><button data-act="step" data-id="' + s + '"' + (can && i < at ? '' : ' disabled') + '><b>' + (i + 1) + '</b><span>' + STEPS[s] + '</span></button></li>';
+  }).join('');
+  $('#step').innerHTML = STEP[BK.step](); $('#step h2').tabIndex = -1; showErr('');
+  $('#wnav').innerHTML = (at > 0 && !BK.edit ? '<button class="btn line" data-act="prev">Previous</button>' : '<span></span>') +
+    (last ? '<button class="btn" data-act="send">' + (BK.replace ? 'Request new times' : 'Request booking') + '</button>' : '<button class="btn" data-act="next">' + (BK.edit ? 'Save and continue' : 'Next') + '</button>');
+  if (BK.step === 'time') loadMonth();
+}
+var STEP = {
+  gym: function () {
+    return '<h2>Where do you want to train?</h2><div class="opts">' + CAT.locations.map(function (l) { return '<label class="opt"><input type="radio" name="loc" value="' + esc(l.id) + '" data-change="loc"' + (l.id === BK.loc ? ' checked' : '') + '><span><b>' + esc(l.name) + '</b>' + (kindAt(l.id) === 'basketball' ? 'Basketball skills' : 'Personal training') + '<br><span class="soft">' + esc(l.address) + '</span></span></label>'; }).join('') + '</div>';
+  },
+  package: function () {
+    return '<h2>What would you like?</h2><p class="soft">At ' + esc(by(CAT.locations, BK.loc).name) + '</p><div class="opts">' + CAT.services.filter(function (s) { return s.location_id === BK.loc; }).map(function (s) { return '<label class="opt"><input type="radio" name="svc" value="' + esc(s.id) + '" data-change="svc"' + (s.id === BK.svc ? ' checked' : '') + '><span><b>' + esc(s.name) + '</b><span class="soft">' + esc(s.detail) + '</span></span><span class="price">' + money(s.price) + '</span></label>'; }).join('') + '</div>';
+  },
+  time: function () {
+    var s = bkSvc(), ts = trainersAt(s.location_id), w = weeksOf(s);
+    return '<h2>' + (s.per_week > 1 ? 'Choose ' + s.per_week + ' days and times' : 'Choose a day and time') + '</h2>' + (w > 1 ? '<p>' + (s.per_week > 1 ? 'Pick them within the same 7 days. They repeat' : 'It repeats') + ' weekly for ' + w + ' weeks, and you only see times free in every week.</p>' : '') +
+      (ts.length > 1 ? '<div class="tabs" role="group" aria-label="Trainer">' + ts.map(function (t) { return '<button class="tab" data-act="trainer" data-id="' + esc(t.id) + '" aria-pressed="' + (t.id === BK.trainer) + '">With ' + esc(t.name) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="dtp"><div id="cal"></div><div id="times"></div></div><div id="picked"></div>';
+  },
+  details: function () {
+    function f(k, label, attr, full) { return '<div' + (full ? ' class="full"' : '') + '><label for="b-' + k + '">' + label + '</label><input id="b-' + k + '" data-bk="' + k + '" value="' + esc(BK.d[k]) + '" ' + attr + '></div>'; }
+    return '<h2>Your details</h2><form class="grid2" id="who" novalidate>' + f('name', 'Full name', 'required maxlength="120" autocomplete="name"') + f('phone', 'Phone', 'type="tel" required autocomplete="tel"') + f('email', 'Email', 'type="email" required autocomplete="email"', bkSvc().kind !== 'basketball') +
+      (bkSvc().kind === 'basketball' ? f('athlete', "Athlete's full name", 'required maxlength="120"') : '') + '<div class="full"><label for="b-notes">Note for your trainer <small>optional</small></label><textarea id="b-notes" data-bk="notes" maxlength="1000">' + esc(BK.d.notes) + '</textarea></div><input class="hp" data-bk="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form>';
+  },
+  review: function () {
+    var s = bkSvc(), l = by(CAT.locations, s.location_id), t = by(CAT.trainers, BK.trainer), list = allSessions(s), extra = extraFor(s, list), d = BK.d;
+    function row(label, body, step) { return '<div class="srow"><dt>' + label + '</dt><dd>' + body + '</dd>' + (BK.steps.indexOf(step) >= 0 ? '<button class="text" data-act="edit" data-id="' + step + '" aria-label="Edit ' + label.toLowerCase() + '">Edit</button>' : '') + '</div>'; }
+    return '<h2>Check your booking</h2><div class="card"><dl>' + row('Gym', '<b>' + esc(l.name) + '</b><br>' + esc(l.address), 'gym') + row('Package', '<b>' + esc(s.name) + '</b><br>' + s.minutes + ' minutes' + (s.sessions > 1 ? ' each' : ''), 'package') +
+      row('Trainer and times', '<b>With ' + esc(t.name) + '</b><ul class="when">' + list.map(function (x) { return '<li>' + niceDate(x.date) + ', ' + clock(x.start) + '</li>'; }).join('') + '</ul>', 'time') +
+      (BK.replace ? '' : row('Your details', '<b>' + esc(d.name) + '</b><br>' + esc(d.phone) + '<br>' + esc(d.email) + (s.kind === 'basketball' ? '<br>Athlete: ' + esc(d.athlete) : '') + (d.notes.trim() ? '<br>Note: ' + esc(d.notes) : ''), 'details')) +
+      '</dl><div class="total"><span>Total' + (extra ? '<br><small>Includes ' + money(extra) + ' for later or weekend times</small>' : '') + '</span><span class="price">' + money(s.price + extra) + '</span></div></div><p class="soft" style="margin-top:14px">No payment now. Your trainer approves the times first, then you pay before your first session.' + (window.PREVIEW ? ' This is a preview, so no real request is sent.' : '') + '</p>';
+  }
+};
+function weeksOf(s) { return Math.ceil(s.sessions / s.per_week); }
+function extraFor(s, list) { return list.filter(function (x) { return s.late_extra && (dt(x.date).getUTCDay() % 6 === 0 || (s.late_after && x.end >= s.late_after)); }).length * s.late_extra; }
 function allSessions(svc) {
-  var out = [], weeks = Math.ceil(svc.sessions / svc.per_week);
+  var out = [], weeks = weeksOf(svc);
   BK.picks.forEach(function (p) { for (var w = 0; w < weeks; w++) { var e = +p.start.slice(0, 2) * 60 + +p.start.slice(3) + svc.minutes; out.push({ date: plus(p.date, 7 * w), start: p.start, end: ('0' + Math.floor(e / 60)).slice(-2) + ':' + ('0' + e % 60).slice(-2) }); } });
   return out.sort(function (a, b) { return a.date + a.start < b.date + b.start ? -1 : 1; });
 }
-function drawSum() {
-  var svc = BK.svc && by(CAT.services, BK.svc), s = $('#sum');
-  if (!svc) { s.innerHTML = '<h2>Your booking</h2><p>Choose a gym and package to see open times.</p>'; return; }
-  var list = allSessions(svc), extra = list.filter(function (x) { var d = dt(x.date).getUTCDay(); return svc.late_extra && (d % 6 === 0 || (svc.late_after && x.end >= svc.late_after)); }).length * svc.late_extra, left = svc.per_week - BK.picks.length, t = by(CAT.trainers, BK.trainer);
-  s.innerHTML = '<h2>Your booking</h2><p><b>' + esc(svc.name) + '</b><br>' + esc(by(CAT.locations, svc.location_id).name) + (t ? ', with ' + esc(t.name) : '') + '<br>' + svc.minutes + ' minutes' + (svc.sessions > 1 ? ' each' : '') + '</p>' +
-    (list.length ? '<ul>' + list.map(function (x) { return '<li>' + niceDate(x.date) + ', ' + clock(x.start) + '</li>'; }).join('') + '</ul>' : '') +
-    '<p><span class="price">' + money(svc.price + extra) + '</span>' + (extra ? '<br>Includes ' + money(extra) + ' for later or weekend times' : '') + '</p><p class="err" id="ferr" role="alert" hidden></p><button class="btn" data-act="send"' + (left ? ' disabled' : '') + '>' + (left ? 'Choose ' + left + (left === 1 ? ' time' : ' times') : BK.replace ? 'Request new times' : 'Request booking') + '</button><p class="soft">No payment now. Your trainer approves the times first.</p>';
+function nextMonth(m, n) { var d = dt(m); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 8) + '01'; }
+function pickOn(d) { return BK.picks.filter(function (p) { return p.date === d; })[0]; }
+/** Can this date still be chosen alongside the times already picked? */
+function fits(d) {
+  var s = bkSvc();
+  if (s.per_week === 1 || pickOn(d)) return true;
+  if (BK.picks.length >= s.per_week) return false;
+  return BK.picks.every(function (p) { return Math.abs(dt(p.date) - dt(d)) <= 6 * 864e5; });
+}
+function loadMonth() {
+  var key = BK.svc + BK.trainer + BK.month;
+  BK.key = key;
+  if (!BK.trainer) { $('#cal').innerHTML = '<p>No trainer has hours at this gym right now. Go back and choose another gym, or send us a message.</p>'; return; }
+  if (BK.open.key === key) return drawMonth();
+  if ($('#cal').firstChild) $('#cal').classList.add('busy'); else $('#cal').innerHTML = '<p class="soft">Checking dates</p>';
+  server('slots', { service_id: BK.svc, trainer_id: BK.trainer, from: BK.month, days: 31 }).then(function (d) {
+    if (BK.key !== key || !$('#cal')) return;
+    var o = { key: key }; d.days.forEach(function (x) { if (x.date.slice(0, 7) === BK.month.slice(0, 7)) o[x.date] = x.slots; }); BK.open = o;
+    var good = Object.keys(o).filter(function (x) { return x !== 'key' && o[x].length && fits(x); }).sort();
+    if (!(o[BK.day] || []).length) BK.day = good[0] || '';
+    $('#cal').classList.remove('busy'); drawMonth();
+  }, function (e) { if (!$('#cal')) return; $('#cal').classList.remove('busy'); $('#cal').innerHTML = '<p class="err">' + esc(e.error) + '</p>'; });
+}
+function drawMonth() {
+  var m = BK.month, pad0 = dt(m).getUTCDay(), end = plus(nextMonth(m, 1), -1), s = bkSvc(), reps = allSessions(s).map(function (x) { return x.date; }), cells = '';
+  for (var i = 0; i < pad0; i++) cells += '<span></span>';
+  for (var d = m; d <= end; d = plus(d, 1)) {
+    var n = (BK.open[d] || []).length, p = pickOn(d), ok = n && fits(d);
+    cells += '<button class="day' + (p ? ' on' : reps.indexOf(d) >= 0 ? ' rep' : '') + (d === CAT.today ? ' today' : '') + '" data-act="day" data-date="' + d + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (d === BK.day) + '" aria-label="' + niceDate(d) + (p ? ', chosen' : n ? ', ' + n + ' times open' : ', nothing open') + '">' + (+d.slice(8)) + '</button>';
+  }
+  var any = Object.keys(BK.open).some(function (k) { return k !== 'key' && BK.open[k].length; }), more = nextMonth(m, 1) <= plus(CAT.today, CAT.horizon);
+  $('#cal').innerHTML = '<div class="mbar"><button class="arrow" data-act="month" data-n="-1" aria-label="Previous month"' + (m <= CAT.today ? ' disabled' : '') + '>' + ARROW + '</button><b aria-live="polite">' + fmt(m, { month: 'long', year: 'numeric' }) + '</b><button class="arrow fwd" data-act="month" data-n="1" aria-label="Next month"' + (more ? '' : ' disabled') + '>' + ARROW + '</button></div><div class="mgrid">' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (x) { return '<span class="wd">' + x + '</span>'; }).join('') + cells + '</div>' +
+    (any ? '' : '<p style="margin-top:12px">Nothing is open this month.' + (more ? ' Try the next month.' : '') + '</p>');
+  drawTimes();
+}
+var ARROW = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>';
+function drawTimes() {
+  var d = BK.day, list = d ? BK.open[d] || [] : [], p = pickOn(d), s = bkSvc(), left = s.per_week - BK.picks.length;
+  $('#times').innerHTML = list.length && fits(d) ? '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3>' + [['Morning', '00:00', '12:00'], ['Afternoon', '12:00', '17:00'], ['Evening', '17:00', '24:00']].map(function (g) {
+    var t = list.filter(function (x) { return x >= g[1] && x < g[2]; });
+    return t.length ? '<p class="soft">' + g[0] + '</p><div class="chips">' + t.map(function (x) { return '<button class="chip" data-act="pick" data-date="' + d + '" data-start="' + x + '" aria-pressed="' + !!(p && p.start === x) + '">' + clock(x) + '</button>'; }).join('') + '</div>' : '';
+  }).join('') : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>';
+  $('#picked').innerHTML = s.per_week > 1 || BK.picks.length ? '<h3>' + (s.per_week > 1 ? BK.picks.length + ' of ' + s.per_week + ' times chosen' : 'Your time') + '</h3>' + (BK.picks.length ? '<ul class="lines">' + BK.picks.map(function (x) { return '<li><span>' + (weeksOf(s) > 1 ? fmt(x.date, { weekday: 'long' }) + 's at ' + clock(x.start) + ', from ' + fmt(x.date, { month: 'short', day: 'numeric' }) : niceDate(x.date) + ' at ' + clock(x.start)) + '</span><button class="text" data-act="unpick" data-date="' + x.date + '" aria-label="Remove ' + niceDate(x.date) + '">Remove</button></li>'; }).join('') + '</ul>' : '') : '';
 }
 function sendBooking(btn) {
-  if (!BK.replace) { if (!checkPart($('#who'))) return; }
-  var p = BK.replace ? { token: BK.replace, trainer_id: BK.trainer, picks: BK.picks } : { service_id: BK.svc, trainer_id: BK.trainer, picks: BK.picks, name: $('#bn').value, phone: $('#bp').value, email: $('#be').value, athlete: $('#ath').hidden ? '' : $('#ba').value, notes: $('#bo').value, website: $('#bw').value };
-  run(btn, BK.replace ? 'reschedule' : 'request', p, function (m) { showErr(m); if (/no longer open/.test(m)) { BK.picks = []; loadWeek(); drawSum(); showErr(m); } }).then(function (d) { if (d && d.token) openBooking(d.token); });
+  var d = BK.d, p = BK.replace ? { token: BK.replace, trainer_id: BK.trainer, picks: BK.picks } : { service_id: BK.svc, trainer_id: BK.trainer, picks: BK.picks, name: d.name, phone: d.phone, email: d.email, athlete: bkSvc().kind === 'basketball' ? d.athlete : '', notes: d.notes, website: d.website };
+  run(btn, BK.replace ? 'reschedule' : 'request', p, function (m) { if (/no longer open/.test(m)) { BK.picks = []; BK.open = {}; BK.day = ''; BK.edit = true; goStep('time'); } showErr(m); }).then(function (r) { if (r && r.token) openBooking(r.token); });
 }
 
 /* ---------- One customer's booking ---------- */
@@ -1313,14 +1405,18 @@ var ACT = {
   home: function () { home(); }, sec: function (e) { $('#nav').classList.remove('open'); if (VIEW === 'home') $('#' + e.dataset.id).scrollIntoView(); else home(e.dataset.id); },
   book: function (e) { book({ service: e.dataset.service, trainer: e.dataset.trainer }); }, quick: function (e) { book({ service: e.dataset.service, trainer: e.dataset.trainer, date: e.dataset.date, start: e.dataset.start }); },
   gym: function (e) { $$('#rates .tab').forEach(function (t) { t.setAttribute('aria-pressed', t === e); }); $('#gymrates').innerHTML = rates(e.dataset.id); },
-  trainer: function (e) { BK.trainer = BK.want = e.dataset.id; BK.picks = []; drawBook(); },
-  week: function (e) { BK.week = plus(BK.week, +e.dataset.n); BK.picks = []; loadWeek(); drawSum(); },
+  trainer: function (e) { if (BK.trainer === e.dataset.id) return; BK.trainer = BK.want = e.dataset.id; BK.picks = []; BK.day = ''; drawStep(); },
+  step: function (e) { BK.edit = false; goStep(e.dataset.id); }, prev: function () { goStep(BK.steps[BK.steps.indexOf(BK.step) - 1]); }, next: nextStep, edit: function (e) { BK.edit = true; goStep(e.dataset.id); },
+  month: function (e) { var m = nextMonth(BK.month, +e.dataset.n); BK.month = m; loadMonth(); },
+  day: function (e) { BK.day = e.dataset.date; drawMonth(); var b = $('.day[data-date="' + BK.day + '"]'); if (b) b.focus({ preventScroll: true }); if (innerWidth < 720) $('#times').scrollIntoView({ block: 'center' }); },
   pick: function (e) {
-    var svc = by(CAT.services, BK.svc), d = e.dataset.date, s = e.dataset.start, was = picked(d, s);
-    BK.picks = BK.picks.filter(function (p) { return p.date !== d; });
-    if (!was) { if (BK.picks.length >= svc.per_week) { if (svc.per_week > 1) { toast('You have chosen all ' + svc.per_week + ' times. Remove one to change it.'); } else BK.picks = []; } if (BK.picks.length < svc.per_week) BK.picks.push({ date: d, start: s }); }
-    $$('[data-act=pick]').forEach(function (b) { b.setAttribute('aria-pressed', picked(b.dataset.date, b.dataset.start)); }); drawSum();
+    var d = e.dataset.date, s = e.dataset.start, was = pickOn(d);
+    BK.picks = bkSvc().per_week === 1 ? [] : BK.picks.filter(function (p) { return p.date !== d; });
+    if (!was || was.start !== s) BK.picks.push({ date: d, start: s });
+    BK.picks.sort(function (a, b) { return a.date < b.date ? -1 : 1; }); showErr(''); drawMonth();
+    var b = $('[data-act=pick][data-start="' + s + '"]'); if (b) b.focus({ preventScroll: true });
   },
+  unpick: function (e) { BK.day = e.dataset.date; BK.picks = BK.picks.filter(function (p) { return p.date !== BK.day; }); drawMonth(); },
   send: function (e) { sendBooking(e); }, booking: function () { openBooking(FORM_TOKEN); }, formsHome: formsHome, form: function (e) { openForm(e.dataset.type); },
   retime: function () { book({ service: BOOKING.service.id, trainer: BOOKING.trainer.id, replace: FORM_TOKEN }); },
   withdraw: function () { ask('<h2>Withdraw this request?</h2><p>Your trainer will no longer see it.</p><div class="row"><button type="submit" class="btn red">Withdraw request</button><button type="button" class="btn line" data-act="closeDlg">Keep it</button></div>', function (b, err) { run(b, 'withdraw', { token: FORM_TOKEN }, err).then(function (d) { if (d) { closeDlg(); openBooking(FORM_TOKEN); } }); }); },
@@ -1330,13 +1426,14 @@ var ACT = {
   admin: function () { openAdmin(); }
 };
 var CHANGE = {
-  board: board, loc: function (e) { BK.loc = e.value; BK.svc = ''; BK.picks = []; drawBook(); $('#b-loc input:checked').focus(); },
-  svc: function (e) { BK.svc = e.value; BK.picks = []; drawBook(); $('#b-svc input:checked').focus(); }
+  board: board, loc: function (e) { if (BK.loc !== e.value) { BK.svc = ''; BK.picks = []; BK.day = ''; } BK.loc = e.value; showErr(''); },
+  svc: function (e) { if (BK.svc !== e.value) { BK.picks = []; BK.day = ''; } BK.svc = e.value; fixTrainer(); showErr(''); }
 };
 document.addEventListener('click', function (ev) { var e = ev.target.closest('[data-act]'); if (e && ACT[e.dataset.act]) ACT[e.dataset.act](e, ev); });
 document.addEventListener('change', function (ev) { var k = ev.target.dataset.change; if (k && CHANGE[k]) CHANGE[k](ev.target); });
+document.addEventListener('input', function (ev) { var k = ev.target.dataset.bk; if (k && BK) { BK.d[k] = ev.target.value; showErr(''); } });
 document.addEventListener('submit', function (ev) {
-  var f = ev.target; if (f.method === 'dialog') return; ev.preventDefault();
+  var f = ev.target; if (f.id === 'who') { ev.preventDefault(); return nextStep(); } if (f.method === 'dialog') return; ev.preventDefault();
   if (f.id === 'form') sendForm(f);
   if (f.id === 'ask') run($('button', f), 'enquiry', { name: $('#an').value, email: $('#ae').value, phone: $('#ap').value, topic: $('#at').value, message: $('#am').value, website: $('#aw').value }).then(function (d) { if (d) { f.outerHTML = '<div><h3>Message sent</h3><p style="margin-top:10px">We will reply by email within 2 to 3 days.</p></div>'; } });
 });
