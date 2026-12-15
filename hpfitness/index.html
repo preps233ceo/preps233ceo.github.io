@@ -48,21 +48,21 @@ main:focus{outline:none;box-shadow:none}
 /* hero */
 .hero{background:var(--brand);color:#fff;position:relative;overflow:hidden}
 .hero svg.court{position:absolute;inset:0;width:100%;height:100%;stroke:#b23a39;fill:none;stroke-width:5}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:76px 0 84px}
-.hero p{font-size:1.18rem;margin:22px 0 30px;max-width:46ch}
+.hero .wrap{position:relative;padding:60px 0 44px}.lead{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 56px;align-items:end;margin-bottom:36px}
+.hero p{font-size:1.18rem;margin:0 0 24px;max-width:46ch}
 .hero .btn.line{color:#fff;border-color:#fff}.hero .btn.line:hover{background:var(--deep);border-color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:8px 13px;border:2px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:.97rem;font-family:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
 .chip:hover{border-color:var(--brand)}.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px;padding:44px 0 52px}}
+@media(max-width:900px){.hero .wrap{padding:40px 0 32px}.lead{grid-template-columns:1fr;margin-bottom:28px}}
 /* sections */
 .sec{padding:84px 0}.sec.floor{background:var(--floor)}.sec.red{background:var(--brand);color:#fff}.sec.red .rates,.sec.red .rates p{color:var(--ink)}.sec.red .rate p{color:var(--soft)}
 .sec>.wrap>h2+p{margin-top:14px;font-size:1.08rem}
 @media(max-width:700px){.sec{padding:56px 0}}
-.steps{list-style:none;counter-reset:s;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.steps li{counter-increment:s;border:2px solid var(--rule);border-radius:10px;padding:26px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:1.2rem;margin-bottom:18px}.steps p{margin-top:8px}
-@media(max-width:760px){.steps{grid-template-columns:1fr;gap:24px}}
+.steps{list-style:none;counter-reset:s;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps li{counter-increment:s;border:2px solid var(--rule);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:34px 1fr;column-gap:14px}
+.steps li::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800}.steps h3{font-size:1.08rem;align-self:center}.steps p{margin-top:3px;font-size:.98rem;line-height:1.4}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:12px}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px}
 .tab{min-height:46px;padding:8px 16px;border:2px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font-weight:600;font-size:1rem;font-family:inherit;cursor:pointer}
 .tab[aria-pressed=true],.tab[aria-selected=true]{border-color:var(--brand);background:var(--brand);color:#fff}
@@ -73,11 +73,16 @@ main:focus{outline:none;box-shadow:none}
 @media(max-width:600px){.rate{grid-template-columns:1fr auto;padding:18px}.rate>div{grid-column:1/-1}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}.duo.mid{align-items:center}
 @media(max-width:820px){.duo{grid-template-columns:1fr;gap:36px}}
-.coach{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.coach h3{font-size:1.6rem}.coach img{width:100%;aspect-ratio:9/10;object-fit:cover;border-radius:10px}
-.results{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
-.results li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
-.results b{font-stretch:112%}@media(max-width:560px){.results li{grid-template-columns:1fr;gap:2px}}
+.coach{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center}.coach h3{font-size:1.9rem}.coach p{margin:14px 0 24px;font-size:1.08rem}
+.coach img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:10px;display:block}
+@media(max-width:700px){.coach{grid-template-columns:1fr;gap:20px}}
+/* carousels */
+.car{margin-top:28px}.track{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}.track::-webkit-scrollbar{display:none}
+.track li{scroll-snap-align:start;min-width:0}.one .track{grid-auto-columns:100%}.three .track{grid-auto-columns:calc((100% - 36px)/3)}.gal .track{grid-auto-columns:calc((100% - 36px)/3)}
+.gal{margin:0}.gal img{width:100%;height:330px;object-fit:cover;border-radius:10px;display:block}
+.cbar{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.gal .arrow,.floor .arrow{background:#fff}@media(max-width:720px){.cbar{justify-content:flex-start}.wnav .heads{font-size:.94rem;padding:10px 14px}}
+.tile{height:100%;background:#fff;border:2px solid var(--rule);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}.tile p{color:var(--soft)}.tfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+@media(max-width:900px){.three .track,.gal .track{grid-auto-columns:calc((100% - 18px)/2)}.gal img{height:270px}}@media(max-width:600px){.three .track,.gal .track{grid-auto-columns:86%}}
 details{border-bottom:1px solid var(--rule)}details:first-of-type{border-top:1px solid var(--rule)}
 summary{padding:18px 0;font-weight:700;font-size:1.08rem;cursor:pointer}details p{padding-bottom:20px}
 .foot{background:var(--deep);color:#fff;padding:48px 0}.foot a,.foot .text{color:#fff}
@@ -104,7 +109,7 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 .prog button:not([disabled]){cursor:pointer;color:var(--brand)}.prog .past button{border-color:var(--brand)}.prog [aria-current] button{border-color:var(--mark);color:var(--ink);font-weight:700}
 #step{min-height:300px}#step>h2{font-size:1.6rem;margin-bottom:10px}#step>h2:focus{outline:none;box-shadow:none}#step form{margin-top:20px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding:16px 0;border-top:1px solid var(--rule);position:sticky;bottom:0;background:#fff;z-index:5}.wnav .btn{min-width:130px}
+.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding:16px 0;border-top:1px solid var(--rule);position:sticky;bottom:0;background:#fff;z-index:5}.wnav{flex-wrap:wrap}.wnav #tnote{flex:0 0 100%}.wnav #tnote:empty{display:none}.wnav .heads{margin:0;line-height:1.4}.wnav .btn{min-width:130px}
 #ferr{margin-top:18px}
 .dtp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;margin-top:20px;border:2px solid var(--rule);border-radius:10px;padding:22px}
 .mbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mbar b{font-size:1.1rem}
@@ -113,19 +118,23 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 .day{width:100%;max-width:50px;aspect-ratio:1;min-height:40px;border-radius:50%;border:2px solid transparent;background:#f6dfde;color:var(--deep);font-family:inherit;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
 .day[disabled]{background:none;color:#7d6b6a;font-weight:400;cursor:default}.day:not([disabled]):hover,.day[aria-pressed=true]{border-color:var(--brand)}.day.today{text-decoration:underline;text-underline-offset:4px}
 .day.on,.day.on[disabled]{background:var(--brand);color:#fff;font-weight:700}.day.rep,.day.rep[disabled]{border:2px dashed var(--brand);color:var(--deep)}
-#times h3{margin:10px 0 4px}#times .soft{margin:12px 0 8px}#picked{margin-top:22px}
+#times h3{margin:10px 0 4px}#times .soft{margin:2px 0 10px}#picked{margin-top:22px}
+.tlist{max-height:292px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--rule);border-radius:8px;position:relative;scrollbar-width:thin}
+.slot{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 16px;border:0;border-bottom:1px solid var(--rule);background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;cursor:pointer;font-variant-numeric:tabular-nums}.slot:last-child{border:0}.slot:hover{background:var(--floor)}.slot span{color:var(--green);font-size:.95rem}.slot.gone b{font-weight:400;color:var(--soft)}.slot.gone span{color:var(--soft)}
+.slot[aria-pressed=true]{background:var(--brand)}.slot[aria-pressed=true] b,.slot[aria-pressed=true] span{color:#fff;font-weight:700}.slot:focus-visible{outline-offset:-4px}
+.day.full{background:#fff;border-color:var(--rule);color:var(--soft);font-weight:400}.heads{background:var(--yellow-bg);color:#5f4000;border-radius:8px;padding:14px 18px;margin-top:16px}
+.asg{border-top:1px solid var(--rule);padding-top:14px}.asg .grid2{gap:12px}@media(max-width:620px){.asg .grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.asg input{padding:10px 8px!important;min-width:0}}.state{display:block;margin:8px 0;font-weight:600}.state.ok{color:var(--green)}.free{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px}.free .chip{flex:none}
 .card{border:2px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:18px}.card dl{margin:0}
 .srow{display:grid;grid-template-columns:150px 1fr auto;gap:4px 20px;padding:18px 24px;border-bottom:1px solid var(--rule)}.srow dt{color:var(--soft)}.srow dd{margin:0;overflow-wrap:anywhere}.srow .text{padding:0 4px;min-height:44px;margin-top:-8px;align-self:start}
 .when{list-style:none;margin:4px 0 0;padding:0;columns:2;column-gap:24px}.total{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:var(--floor);font-weight:700}.total small{font-weight:400}.total .price{font-size:1.9rem}
 @media(max-width:720px){.opts,.dtp{grid-template-columns:minmax(0,1fr)}.dtp{padding:14px;gap:16px}.prog{margin:18px 0 24px}.prog span{display:none}.prog [aria-current] span{display:inline}.prog li{min-width:0}.prog{grid-auto-columns:auto;grid-template-columns:none}.prog li:not([aria-current]){width:34px}.prog [aria-current]{width:auto}.wnav .btn{flex:1;min-width:0}.wnav>span{display:none}.srow{grid-template-columns:1fr auto;padding:16px}.srow dt{grid-column:1}.srow dd{grid-column:1/-1;grid-row:2}.srow .text{grid-column:2;grid-row:1;margin:-10px 0 0}.total{padding:16px}.when{columns:1}}
-.brand img{display:block;width:112px;height:60px;object-fit:cover}.hero .shot{width:100%;height:480px;object-fit:cover;object-position:50% 28%;border-radius:10px;border:6px solid #fff;display:block}@media(max-width:900px){.hero .shot{height:340px}}
-.pic{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}.club{display:flex;gap:20px;align-items:center}.club img{flex:none;width:150px;height:auto;border-radius:10px}
+.brand img{display:block;width:112px;height:60px;object-fit:cover}.club{display:flex;gap:20px;align-items:center}.club img{flex:none;width:150px;height:auto;border-radius:10px}
 @media(max-width:560px){.club{flex-direction:column;align-items:flex-start}}
 /* status, like colour-coded plates */
 .plate{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:999px;padding:5px 13px 5px 8px;background:var(--floor);font-size:.95rem;white-space:nowrap}
 .plate::before{content:"";width:16px;height:16px;border-radius:50%;border:5px solid currentColor;background:#fff}
-.plate.pending,.plate.waiting,.plate.missing{background:var(--yellow-bg);color:#7a5200}.plate.approved,.plate.done,.plate.complete{background:var(--green-bg);color:var(--green)}
-.plate.declined,.plate.clash,.plate.cancelled,.plate.flag{background:var(--red-bg);color:var(--red)}.plate.withdrawn{color:var(--soft)}
+.plate.pending,.plate.proposed,.plate.waiting,.plate.missing{background:var(--yellow-bg);color:#7a5200}.plate.approved,.plate.done,.plate.complete{background:var(--green-bg);color:var(--green)}
+.plate.declined,.plate.cancelled,.plate.flag{background:var(--red-bg);color:var(--red)}.plate.withdrawn{color:var(--soft)}
 .lines{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
 .lines li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule)}
 .lines li>span:first-child{flex:1 1 180px}
@@ -148,7 +157,7 @@ textarea{min-height:104px;resize:vertical}input[type=radio],input[type=checkbox]
 .taken{color:var(--red);font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}.cal>div{background:var(--floor);border-radius:8px;padding:10px;min-height:180px}
 .cal h3{font-size:1rem;margin-bottom:8px}.cal .now{background:#f6dfde}
-.ev{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:8px;margin-top:6px;font-weight:400;font-size:.92rem;line-height:1.3;font-family:inherit;color:var(--ink);background:var(--green-bg);cursor:pointer;overflow-wrap:anywhere}.ev b{display:block}.ev.pending{background:var(--yellow-bg)}.ev.block{background:#fff;border:2px dashed #9a8483}
+.ev{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:8px;margin-top:6px;font-weight:400;font-size:.92rem;line-height:1.3;font-family:inherit;color:var(--ink);background:var(--green-bg);cursor:pointer;overflow-wrap:anywhere}.ev b{display:block}.ev.pending{background:var(--yellow-bg)}.ev.held{background:#fff;border:2px solid #c99a2e}.ev.block{background:#fff;border:2px dashed #9a8483}
 @media(max-width:860px){.cal{grid-template-columns:1fr}.cal>div{min-height:0}}
 dialog{border:0;border-radius:10px;padding:28px;width:min(620px,calc(100% - 32px));max-height:88vh;color:var(--ink)}dialog::backdrop{background:rgba(40,10,10,.6)}
 dialog h2:focus{outline:none;box-shadow:none}dialog .stack{display:flex;flex-direction:column;gap:18px}dialog dt{font-weight:600;margin-top:12px}dialog dd{margin:2px 0 0;white-space:pre-line}dialog .yes{color:var(--red);font-weight:700}
@@ -271,11 +280,11 @@ function include(name) { return HtmlService.createHtmlOutputFromFile(name).getCo
 
 var PUBLIC_ACTIONS = {
   catalog: catalog_, slots: slots_, request: submitRequest_, booking: booking_, withdraw: withdraw_,
-  reschedule: reschedule_, form: submitForm_, doctorLink: doctorLink_, doctorForm: doctorForm_,
+  reschedule: reschedule_, accept: accept_, form: submitForm_, doctorLink: doctorLink_, doctorForm: doctorForm_,
   doctorSubmit: doctorSubmit_, enquiry: enquiry_, adminCode: adminCode_, adminSignIn: adminSignIn_
 };
 var ADMIN_ACTIONS = {
-  adminData: adminData_, decide: decide_, cancelSession: cancelSession_, addBlock: addBlock_, removeBlock: removeBlock_,
+  adminData: adminData_, decide: decide_, assign: assign_, cancelSession: cancelSession_, addBlock: addBlock_, removeBlock: removeBlock_,
   addHours: addHours_, removeHours: removeHours_, formDetail: formDetail_, adminSignOut: adminSignOut_
 };
 
@@ -325,20 +334,21 @@ function service_(r) {
 }
 function weeks_(svc) { return Math.ceil(svc.sessions / svc.per_week); }
 
-/** Open start times for a week, or up to 31 days for the month calendar. A package time is open only if it is free in every week of the package. */
+/**
+ * Every start time in the trainer's hours, for a week or up to 31 days.
+ * `taken` lists the dates on which that time is already booked or blocked. Customers may still ask for it.
+ */
 function slots_(p) {
   var svc = findService_(p.service_id), trainer = findTrainer_(p.trainer_id);
   var from = date_(p.from), days = [], ctx = context_(), weeks = weeks_(svc);
   var count = Math.min(31, Math.max(1, Number(p.days) || 7));
   for (var d = 0; d < count; d++) {
-    var date = addDays_(from, d), open = [];
+    var date = addDays_(from, d), list = [];
     startTimes_(ctx, trainer.id, svc, date).forEach(function (start) {
-      for (var w = 0; w < weeks; w++) {
-        if (!bookable_(ctx, trainer.id, svc, addDays_(date, 7 * w), start, w === 0)) return;
-      }
-      open.push(start);
+      if (!offered_(ctx, trainer.id, svc, date, start)) return;
+      list.push({ start: start, taken: takenDates_(ctx, trainer.id, svc, date, start, weeks) });
     });
-    days.push({ date: date, slots: open });
+    days.push({ date: date, slots: list });
   }
   return { days: days };
 }
@@ -347,8 +357,8 @@ function context_() {
   var s = settings_();
   return {
     hours: rows_('Hours'), blocks: rows_('Blocks'),
-    booked: rows_('Sessions').filter(function (x) { return x.status === 'approved'; }),
-    step: Number(s.minutes_between_starts) || 60, notice: Number(s.min_notice_hours) || 0,
+    booked: rows_('Sessions').filter(function (x) { return x.status === 'approved' || x.status === 'held'; }),
+    step: Number(s.minutes_between_starts) || 30, notice: Number(s.min_notice_hours) || 0,
     horizon: addDays_(today_(), Number(s.booking_window_days) || 60),
     now: Utilities.formatDate(new Date(), tz_(), 'yyyy-MM-dd HH:mm')
   };
@@ -361,17 +371,18 @@ function startTimes_(ctx, trainerId, svc, date) {
   });
   return Object.keys(seen).sort();
 }
-function bookable_(ctx, trainerId, svc, date, start, checkNotice) {
-  if (startTimes_(ctx, trainerId, svc, date).indexOf(start) < 0) return false;
-  if (checkNotice) {
-    if (date > ctx.horizon) return false;
-    if (hoursBetween_(ctx.now, date + ' ' + start) < ctx.notice) return false;
-  }
-  return !busy_(ctx, trainerId, date, start, time_(mins_(start) + svc.minutes));
+/** Is this a time customers can ask for: inside the trainer's hours, far enough ahead, not too far? */
+function offered_(ctx, trainerId, svc, date, start) {
+  return startTimes_(ctx, trainerId, svc, date).indexOf(start) >= 0 && date <= ctx.horizon && hoursBetween_(ctx.now, date + ' ' + start) >= ctx.notice;
+}
+function takenDates_(ctx, trainerId, svc, date, start, weeks) {
+  var out = [], end = time_(mins_(start) + svc.minutes);
+  for (var w = 0; w < weeks; w++) { var d = addDays_(date, 7 * w); if (busy_(ctx, trainerId, d, start, end)) out.push(d); }
+  return out;
 }
 /** A trainer is one person, so a booking at one gym blocks the same time at every gym. */
-function busy_(ctx, trainerId, date, start, end) {
-  function hit(x) { return x.trainer_id === trainerId && x.date === date && x.start < end && x.end > start; }
+function busy_(ctx, trainerId, date, start, end, ownRequest) {
+  function hit(x) { return !(ownRequest && x.request_id === ownRequest) && x.trainer_id === trainerId && x.date === date && x.start < end && x.end > start; }
   return ctx.booked.some(hit) || ctx.blocks.some(hit);
 }
 
@@ -400,13 +411,13 @@ function submitRequest_(p) {
       'Review request', link_('admin', ''));
     mail_(req.email, 'We have your booking request',
       ['Hi ' + esc_(first_(req.name)) + ', thanks for choosing Harris Physical Fitness. ' + esc_(trainer.name) + ' will check these times and reply by email.',
-        list_(sessions), 'While you wait, fill in your forms online so your first session can start on time.'],
+        list_(sessions), sessions.some(function (s) { return s.taken; }) ? 'Some of these times are already taken. ' + esc_(trainer.name) + ' will tell you if they are still possible or suggest another time.' : '', 'While you wait, fill in your forms online so your first session can start on time.'],
       'See my booking and forms', link_('booking', req.token));
     return { token: req.token };
   });
 }
 
-/** Turns the chosen first-week times into every session in the package, checking each one is free. */
+/** Turns the chosen first-week times into every session in the package, marking any that are already taken. */
 function plan_(svc, trainer, picks) {
   picks = Array.isArray(picks) ? picks.slice(0, 10) : [];
   if (picks.length !== svc.per_week) throw new UserError_('Choose ' + svc.per_week + (svc.per_week === 1 ? ' time.' : ' times, each on a different day.'));
@@ -415,10 +426,10 @@ function plan_(svc, trainer, picks) {
     var date = date_(k && k.date), start = String(k && k.start || '');
     if (used[date]) throw new UserError_('Choose each time on a different day.');
     used[date] = 1;
+    if (!offered_(ctx, trainer.id, svc, date, start)) throw new UserError_(nice_(date) + ' at ' + clock_(start) + ' cannot be booked online. Choose another time.');
     for (var w = 0; w < weeks; w++) {
-      var d = addDays_(date, 7 * w);
-      if (!bookable_(ctx, trainer.id, svc, d, start, w === 0)) throw new UserError_(nice_(date) + ' at ' + clock_(start) + ' is no longer open. Choose another time.');
-      out.push({ date: d, start: start, end: time_(mins_(start) + svc.minutes) });
+      var d = addDays_(date, 7 * w), end = time_(mins_(start) + svc.minutes);
+      out.push({ date: d, start: start, end: end, taken: busy_(ctx, trainer.id, d, start, end) });
     }
   });
   var dates = Object.keys(used).sort();
@@ -443,20 +454,35 @@ function saveSessions_(req, svc, sessions) {
 
 function booking_(p) {
   var req = byToken_(p.token), svc = findService_(req.service_id, true), trainer = byId_('Trainers', req.trainer_id);
-  var forms = formState_(req, rows_('Forms'), svc);
+  var forms = formState_(req, rows_('Forms'), svc), ctx = context_();
   return {
     status: req.status, name: req.name, email: req.email, phone: req.phone, athlete: req.athlete, total: req.total, note: req.decision_note,
     service: svc, trainer: pick_(trainer, ['id', 'name', 'phone']), location: pick_(place_(svc), ['name', 'address']),
-    sessions: sessionsOf_(req.id).map(function (s) { return pick_(s, ['date', 'start', 'end', 'status']); }), forms: forms
+    sessions: sessionsOf_(req.id).map(function (s) {
+      var o = pick_(s, ['date', 'start', 'end', 'status']);
+      o.taken = req.status === 'pending' && busy_(ctx, req.trainer_id, s.date, s.start, s.end, req.id);
+      return o;
+    }), forms: forms
   };
 }
 
 function withdraw_(p) {
   return locked_(function () {
     var req = byToken_(p.token);
-    if (req.status !== 'pending' && req.status !== 'clash') throw new UserError_('This booking is already ' + req.status + '. Call or text your trainer to change it.');
+    if (req.status !== 'pending' && req.status !== 'proposed') throw new UserError_('This booking is already ' + req.status + '. Call or text your trainer to change it.');
     setStatus_(req, 'withdrawn', '');
     mailAdmins_(req.name + ' withdrew a booking request', [esc_(req.name) + ' no longer needs the times they asked for.'], 'Open dashboard', link_('admin', ''));
+    return true;
+  });
+}
+
+/** The customer agrees to the times the trainer assigned. */
+function accept_(p) {
+  return locked_(function () {
+    var req = byToken_(p.token);
+    if (req.status !== 'proposed') throw new UserError_('These times have changed. Refresh the page to see the latest.');
+    confirm_(req, '');
+    mailAdmins_(req.name + ' accepted the new times', [esc_(req.name) + ' accepted the times you assigned. They are now booked.', list_(sessionsOf_(req.id))], 'Open dashboard', link_('admin', ''));
     return true;
   });
 }
@@ -464,7 +490,7 @@ function withdraw_(p) {
 function reschedule_(p) {
   return locked_(function () {
     var req = byToken_(p.token);
-    if (req.status !== 'pending' && req.status !== 'clash') throw new UserError_('Call or text your trainer to change this booking.');
+    if (req.status !== 'pending' && req.status !== 'proposed') throw new UserError_('Call or text your trainer to change this booking.');
     var svc = findService_(req.service_id), trainer = findTrainer_(p.trainer_id || req.trainer_id);
     var sessions = plan_(svc, trainer, p.picks);
     sessionsOf_(req.id).forEach(function (s) { update_('Sessions', s, { status: 'replaced' }); });
@@ -572,18 +598,18 @@ function adminData_() {
   var bySession = {};
   sessions.forEach(function (s) { if (s.status !== 'replaced') (bySession[s.request_id] = bySession[s.request_id] || []).push(s); });
   return {
-    today: today_(),
+    today: today_(), step: ctx.step,
     requests: rows_('Requests').reverse().slice(0, 300).map(function (r) {
       var svc = findService_(r.service_id, true), mine = bySession[r.id] || [];
       return {
         id: r.id, created: r.created, status: r.status, name: r.name, email: r.email, phone: r.phone, athlete: r.athlete, notes: r.notes, total: r.total,
-        note: r.decision_note, service: svc.name, kind: svc.kind, location: place_(svc).name, trainer_id: r.trainer_id, forms: formState_(r, forms, svc),
+        note: r.decision_note, service: svc.name, minutes: svc.minutes, location_id: svc.location_id, kind: svc.kind, location: place_(svc).name, trainer_id: r.trainer_id, forms: formState_(r, forms, svc),
         sessions: mine.map(function (s) {
-          return { id: s.id, date: s.date, start: s.start, end: s.end, status: s.status, taken: r.status === 'pending' && busy_(ctx, r.trainer_id, s.date, s.start, s.end) };
+          return { id: s.id, date: s.date, start: s.start, end: s.end, status: s.status, taken: r.status === 'pending' && busy_(ctx, r.trainer_id, s.date, s.start, s.end, r.id) };
         })
       };
     }),
-    calendar: sessions.filter(function (s) { return s.date >= from && (s.status === 'approved' || s.status === 'pending'); })
+    calendar: sessions.filter(function (s) { return s.date >= from && (s.status === 'approved' || s.status === 'pending' || s.status === 'held'); })
       .map(function (s) { return pick_(s, ['id', 'request_id', 'trainer_id', 'location_id', 'date', 'start', 'end', 'status']); }),
     hours: rows_('Hours').map(clean_), blocks: rows_('Blocks').filter(function (b) { return b.date >= from; }).map(clean_),
     forms: forms.reverse().slice(0, 300).map(function (f) { return pick_(f, ['id', 'created', 'type', 'status', 'name', 'email', 'flagged']); })
@@ -593,40 +619,77 @@ function adminData_() {
 function decide_(p) {
   return locked_(function () {
     var req = byId_('Requests', p.id), note = text_(p.note, 500);
-    if (req.status !== 'pending') throw new UserError_('This request is already ' + req.status + '.');
-    var svc = findService_(req.service_id, true), trainer = byId_('Trainers', req.trainer_id), sessions = sessionsOf_(req.id);
+    if (req.status !== 'pending' && req.status !== 'proposed') throw new UserError_('This request is already ' + req.status + '.');
+    var trainer = byId_('Trainers', req.trainer_id), sessions = sessionsOf_(req.id);
     if (!p.approve) {
       setStatus_(req, 'declined', note);
       mail_(req.email, 'About your booking request', ['Hi ' + esc_(first_(req.name)) + ', ' + esc_(trainer.name) + " can't take these times:", list_(sessions), note ? '"' + esc_(note) + '"' : '', 'You can ask for other times whenever it suits you.'], 'Choose other times', link_('book', ''));
-      return { clashes: 0 };
+      return { others: 0 };
     }
     var ctx = context_();
-    var taken = sessions.filter(function (s) { return busy_(ctx, req.trainer_id, s.date, s.start, s.end); });
-    if (taken.length) throw new UserError_(nice_(taken[0].date) + ' at ' + clock_(taken[0].start) + ' is already taken or blocked. Decline this request or free that time first.');
-    sessions = setStatus_(req, 'approved', note); // use the fresh rows from here on
-    addToCalendar_(req, svc, sessions);
-    var missing = formState_(req, rows_('Forms'), svc).filter(function (f) { return f.state !== 'done'; });
-    mail_(req.email, 'Booked: your sessions with ' + trainer.name,
-      ['Hi ' + esc_(first_(req.name)) + ', ' + esc_(trainer.name) + ' approved your booking at ' + esc_(place_(svc).name) + ', ' + esc_(place_(svc).address) + '.',
-        list_(sessions), 'Total: $' + req.total + ', due before your first session.', note ? '"' + esc_(note) + '"' : '',
-        missing.length ? 'You still have ' + missing.length + (missing.length === 1 ? ' form' : ' forms') + ' to complete.' : '',
-        'To cancel or move a session, call or text ' + esc_(trainer.name) + ' on ' + esc_(trainer.phone) + ' at least 12 hours before it starts.'],
-      'See my booking and forms', link_('booking', req.token), '', ics_(req, svc, trainer, sessions));
-    return { clashes: releaseClashes_(req, sessions) };
+    var taken = sessions.filter(function (s) { return busy_(ctx, req.trainer_id, s.date, s.start, s.end, req.id); });
+    // A trainer may knowingly take two bookings at once, but never by accident.
+    if (taken.length && !p.force) throw new UserError_(nice_(taken[0].date) + ' at ' + clock_(taken[0].start) + ' is already taken or blocked. Refresh to see it, then assign a different time or approve it anyway.');
+    return { others: confirm_(req, note) };
   });
 }
 
-/** Anyone else still waiting on a time that was just approved is asked to pick another. */
-function releaseClashes_(req, sessions) {
-  var all = rows_('Sessions'), hit = {};
-  all.forEach(function (s) {
-    if (s.status !== 'pending' || s.trainer_id !== req.trainer_id) return;
+/** Books every session in a request. Returns how many other waiting requests now overlap. */
+function confirm_(req, note) {
+  var svc = findService_(req.service_id, true), trainer = byId_('Trainers', req.trainer_id);
+  var sessions = setStatus_(req, 'approved', note); // use the fresh rows from here on
+  addToCalendar_(req, svc, sessions);
+  var missing = formState_(req, rows_('Forms'), svc).filter(function (f) { return f.state !== 'done'; });
+  mail_(req.email, 'Booked: your sessions with ' + trainer.name,
+    ['Hi ' + esc_(first_(req.name)) + ', your booking with ' + esc_(trainer.name) + ' is confirmed at ' + esc_(place_(svc).name) + ', ' + esc_(place_(svc).address) + '.',
+      list_(sessions), 'Total: $' + req.total + ', due before your first session.', note ? '"' + esc_(note) + '"' : '',
+      missing.length ? 'You still have ' + missing.length + (missing.length === 1 ? ' form' : ' forms') + ' to complete.' : '',
+      'To cancel or move a session, call or text ' + esc_(trainer.name) + ' on ' + esc_(trainer.phone) + ' at least 12 hours before it starts.'],
+    'See my booking and forms', link_('booking', req.token), '', ics_(req, svc, trainer, sessions));
+  return tellOverlaps_(req, sessions, trainer);
+}
+
+/**
+ * The trainer moves one or more sessions. The new times are held for the client until they accept,
+ * or booked at once when the trainer says the client has already agreed.
+ */
+function assign_(p) {
+  return locked_(function () {
+    var req = byId_('Requests', p.id), note = text_(p.note, 500), now = now_();
+    if (req.status !== 'pending' && req.status !== 'proposed') throw new UserError_('This request is already ' + req.status + '.');
+    var svc = findService_(req.service_id, true), trainer = byId_('Trainers', req.trainer_id), sessions = sessionsOf_(req.id), ctx = context_(), mine = {};
+    (Array.isArray(p.times) ? p.times : []).forEach(function (t) { if (t) mine[t.id] = t; });
+    var next = sessions.map(function (s) {
+      var t = mine[s.id] || s, date = date_(t.date), start = clockIn_(t.start), endMin = mins_(start) + svc.minutes;
+      if (endMin > 1439) throw new UserError_('A session must finish before midnight.');
+      if (date + ' ' + start <= now) throw new UserError_(nice_(date) + ' at ' + clock_(start) + ' is in the past.');
+      var end = time_(endMin);
+      if (busy_(ctx, req.trainer_id, date, start, end, req.id)) throw new UserError_(nice_(date) + ' at ' + clock_(start) + ' is already taken or blocked. Choose another time.');
+      return { date: date, start: start, end: end };
+    });
+    next.forEach(function (a, i) {
+      if (next.some(function (b, j) { return j < i && a.date === b.date && a.start < b.end && a.end > b.start; })) throw new UserError_('Two of these sessions overlap on ' + nice_(a.date) + '.');
+    });
+    sessions.forEach(function (s, i) { update_('Sessions', s, { date: next[i].date, start: next[i].start, end: next[i].end }); });
+    if (p.agreed) return { booked: true, others: confirm_(req, note) };
+    sessions = setStatus_(req, 'proposed', note, 'held');
+    mail_(req.email, trainer.name + ' has suggested ' + (sessions.length > 1 ? 'new times' : 'a new time'),
+      ['Hi ' + esc_(first_(req.name)) + ', ' + esc_(trainer.name) + " can't do everything you asked for, but can offer:", list_(sessions), note ? '"' + esc_(note) + '"' : '',
+        'We are holding this for you. Accept it, or choose something else. The price stays at $' + req.total + '.'], 'Accept or change', link_('booking', req.token));
+    return { booked: false, others: tellOverlaps_(req, sessions, trainer) };
+  });
+}
+
+/** Tells others still waiting on a time that has just gone. Their request stays open for the trainer to decide. */
+function tellOverlaps_(req, sessions, trainer) {
+  var hit = {};
+  rows_('Sessions').forEach(function (s) {
+    if (s.status !== 'pending' || s.trainer_id !== req.trainer_id || s.request_id === req.id) return;
     if (sessions.some(function (a) { return a.date === s.date && a.start < s.end && a.end > s.start; })) hit[s.request_id] = 1;
   });
   Object.keys(hit).forEach(function (rid) {
     var other = byId_('Requests', rid);
-    setStatus_(other, 'clash', 'One of these times was booked by someone else first.');
-    mail_(other.email, 'Please choose another time', ['Hi ' + esc_(first_(other.name)) + ', one of the times you asked for has just been booked by someone else. Your details and forms are saved, so you only need to pick a new time.'], 'Choose a new time', link_('booking', other.token));
+    mail_(other.email, 'One of your times has been taken', ['Hi ' + esc_(first_(other.name)) + ', someone else has just booked a time you asked for. ' + esc_(trainer.name) + ' still has your request and will tell you if it is possible or suggest another time.', 'You can also choose a different time yourself.'], 'See my booking', link_('booking', other.token));
   });
   return Object.keys(hit).length;
 }
@@ -649,7 +712,7 @@ function addBlock_(p) {
     var t = findTrainer_(p.trainer_id), date = date_(p.date), start = clockIn_(p.start), end = clockIn_(p.end);
     if (end <= start) throw new UserError_('The end time must be after the start time.');
     var ctx = context_(); ctx.blocks = [];
-    if (busy_(ctx, t.id, date, start, end)) throw new UserError_('There is an approved session in that time. Cancel it first.');
+    if (busy_(ctx, t.id, date, start, end)) throw new UserError_('There is a booked or held session in that time. Cancel it first.');
     insert_('Blocks', [{ id: id_('B'), trainer_id: t.id, date: date, start: start, end: end, reason: text_(p.reason, 120) }]);
     return true;
   });
@@ -740,7 +803,7 @@ function mail_(to, subject, lines, button, url, replyTo, attachment) {
   try { MailApp.sendEmail(opt); } catch (err) { console.error('Email to ' + to + ': ' + err); }
 }
 function list_(sessions) {
-  return sessions.map(function (s) { return nice_(s.date) + ', ' + clock_(s.start) + ' to ' + clock_(s.end); }).join('<br>');
+  return sessions.map(function (s) { return nice_(s.date) + ', ' + clock_(s.start) + ' to ' + clock_(s.end) + (s.taken ? ' <b>(already taken)</b>' : ''); }).join('<br>');
 }
 function link_(view, token) {
   return (settings_().site_url || ScriptApp.getService().getUrl()) + '?view=' + view + (token ? '&t=' + token : '');
@@ -759,10 +822,10 @@ function formState_(req, forms, svc) {
   if (mine.some(function (f) { return f.flagged; }) || state('physician') !== 'missing') types.push('physician');
   return types.map(function (t) { return { type: t, state: state(t) }; });
 }
-function setStatus_(req, status, note) {
+function setStatus_(req, status, note, sessionStatus) {
   update_('Requests', req, { status: status, decided: now_(), decision_note: note });
   var list = sessionsOf_(req.id);
-  list.forEach(function (s) { update_('Sessions', s, { status: status }); });
+  list.forEach(function (s) { update_('Sessions', s, { status: sessionStatus || status }); });
   return list;
 }
 function sessionsOf_(rid) { return rows_('Sessions').filter(function (s) { return s.request_id === rid && s.status !== 'replaced'; }); }
@@ -941,7 +1004,7 @@ function seed_() {
       set('admin_emails', Session.getEffectiveUser().getEmail(), 'Who can open the dashboard and gets new request emails. Separate with commas.'),
       set('min_notice_hours', '24', 'How far ahead a customer must book.'),
       set('booking_window_days', '60', 'How many days ahead the first session can be.'),
-      set('minutes_between_starts', '60', 'Gap between start times, counted from the start of each block of hours.'),
+      set('minutes_between_starts', '30', 'Gap between start times, counted from the start of each block of hours.'),
       set('add_to_calendar', 'yes', 'yes or no. Puts approved sessions in Google Calendar.'),
       set('calendar_id', '', 'Leave empty for your main calendar, or paste a calendar ID.'),
       set('site_url', '', 'Leave empty, or paste the web app address ending in /exec if email links open the wrong page.'),
@@ -1125,6 +1188,8 @@ var IMG = {
   logo: WIX + 'e1dcb2_4849ac033ea44cefa3d5f4983d227f3b~mv2.jpg',
   run: WIX + 'e1dcb2_088d06e7c00e4e198c5a4175065566ac~mv2.jpg/v1/fit/w_900,h_1300,q_82/run.jpg',
   coach: WIX + 'e1dcb2_85689f40393a4c1784ac5e7b3d06b943~mv2_d_6016_4016_s_4_2.jpg/v1/fit/w_1200,h_800,q_82/coach.jpg',
+  tank: WIX + 'e1dcb2_8c101e53c148420d98568d165bdadea4~mv2_d_1224_1632_s_2.jpg/v1/fit/w_900,h_1200,q_80/gym.jpg',
+  arch: WIX + 'e1dcb2_d1c6fabdcf174a86bc93ce65ca9de2e2~mv2.jpg/v1/fit/w_900,h_1200,q_80/dara.jpg',
   club: WIX + 'e1dcb2_2f7def4e7fc04c89a8a4d20cd1332a44~mv2.jpg/v1/fit/w_500,h_500,q_85/club.jpg'
 };
 var CAT = null, FORM_TOKEN = '', BK = null, BOOKING = null, VIEW = '';
@@ -1168,20 +1233,56 @@ function show(view, html) { VIEW = view; $('#nav').classList.remove('open'); $('
 /* ---------- Home ---------- */
 function home(section) {
   var gyms = CAT.locations.filter(function (l) { return kindAt(l.id) === 'fitness'; });
-  show('home', '<section class="hero">' + COURT + '<div class="wrap"><div><h1>Train with Dara and DaShawn in north Fort Worth</h1><p>One-on-one training, couples sessions and youth basketball skills. Pick a time, and your trainer confirms it by email.</p><div class="row"><button class="btn white" data-act="book">Book a session</button><button class="btn line" data-act="sec" data-id="rates">See rates</button></div></div>' +
-    '<img class="shot" src="' + IMG.run + '" alt="Dara and DaShawn running side by side on treadmills"></div></section>' +
-    '<section class="sec"><div class="wrap"><h2>How booking works</h2><ol class="steps"><li><h3>Pick your times</h3><p>Choose a gym, a package and a trainer. You only see times that are open.</p></li><li><h3>Your trainer approves</h3><p>You get an email with your schedule and a calendar file. The times are then yours.</p></li><li><h3>Fill in forms online</h3><p>Answer and sign on your phone. There is nothing to print.</p></li></ol></div></section>' +
-    '<section class="sec floor" id="rates"><div class="wrap"><div class="duo mid"><div><h2>Rates by gym</h2><p style="margin-top:14px;font-size:1.08rem">Packages have no monthly contract. On packages of 4 or more sessions, each weekend session, or one ending at 12:45 pm or later, adds $5.</p></div><img class="pic" src="' + IMG.coach + '" alt="Dara coaching a client through a side plank" loading="lazy"></div><div class="tabs">' + gyms.map(function (g, i) { return '<button class="tab" data-act="gym" data-id="' + g.id + '" aria-pressed="' + !i + '">' + esc(g.name) + '</button>'; }).join('') + '</div><div id="gymrates">' + rates(gyms[0].id) + '</div></div></section>' +
+  var shots = [[IMG.run, 'Dara and DaShawn running side by side on treadmills', '50% 25%'], [IMG.coach, 'Dara coaching a client through a side plank', '50% 50%']].concat(CAT.trainers.filter(function (t) { return t.photo_url; }).map(function (t) { return [t.photo_url, t.name + ' at the gym', '50% 15%']; }), [[IMG.tank, 'Dara in the training room', '50% 12%'], [IMG.arch, 'Dara outdoors in training clothes', '50% 45%']]);
+  show('home', '<section class="hero">' + COURT + '<div class="wrap"><div class="lead"><h1>Train with Dara and DaShawn in north Fort Worth</h1><div><p>One-on-one training, couples sessions and youth basketball skills. Pick a time, and your trainer confirms it by email.</p><div class="row"><button class="btn white" data-act="book">Book a session</button><button class="btn line" data-act="sec" data-id="rates">See rates</button></div></div></div>' +
+    car('Photo gallery', 'gal', shots.map(function (x) { return '<img src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '" style="object-position:' + x[2] + '">'; })) + '</div></section>' +
+    '<section class="sec"><div class="wrap"><h2>How booking works</h2><ol class="steps"><li><h3>Pick your times</h3><p>Choose a gym, a package and a trainer. If a time is taken, you can still ask for it.</p></li><li><h3>Your trainer approves</h3><p>You get an email with your schedule and a calendar file. The times are then yours.</p></li><li><h3>Fill in forms online</h3><p>Answer and sign on your phone. There is nothing to print.</p></li></ol></div></section>' +
+    '<section class="sec floor" id="rates"><div class="wrap"><h2>Rates by gym</h2><p>Packages have no monthly contract. On packages of 4 or more sessions, each weekend session, or one ending at 12:45 pm or later, adds $5.</p><div class="tabs">' + gyms.map(function (g, i) { return '<button class="tab" data-act="gym" data-id="' + g.id + '" aria-pressed="' + !i + '">' + esc(g.name) + '</button>'; }).join('') + '</div><div id="gymrates">' + rateCards(gyms[0].id) + '</div></div></section>' +
     '<section class="sec red" id="basketball"><div class="wrap duo"><div><h2>Basketball skills training</h2><p style="margin:16px 0">DaShawn teaches fundamentals, footwork and court sense to young athletes, one-on-one or in groups of up to four. The first session covers a skills check and the athlete\'s goals.</p><div class="club"><img src="' + IMG.club + '" alt="North Fort Worth Centurions Basketball Club logo" width="150" height="143" loading="lazy"><p>The North Fort Worth Centurions club builds on the same habits: discipline, teamwork and being coachable. Ask about the next skills program.</p></div><p style="margin-top:24px"><button class="btn white" data-act="ask" data-topic="Centurions basketball">Ask about the Centurions</button></p></div><div>' + rates('rec') + '</div></div></section>' +
-    '<section class="sec" id="trainers"><div class="wrap"><h2>Your trainers</h2><div class="duo" style="margin-top:32px">' + CAT.trainers.map(function (t) { return '<div class="coach">' + (t.photo_url ? '<img src="' + esc(t.photo_url) + '" alt="' + esc(t.name) + '">' : '') + '<h3>' + esc(t.name) + ' Harris</h3><p>' + esc(t.bio) + '</p><button class="btn line" data-act="book" data-trainer="' + esc(t.id) + '">Book with ' + esc(t.name) + '</button></div>'; }).join('') + '</div>' +
-    '<h2 style="margin-top:72px">What clients have done</h2><ul class="results"><li><b>Weight</b><span>Lost 39.4 pounds and 14.5 inches.</span></li><li><b>Body fat</b><span>Cut body fat from 31.8% to 22.4% in about two years, while gaining lean mass.</span></li><li><b>Waist</b><span>Lost 21.8 pounds and 3.5 inches from his waist in almost a year.</span></li><li><b>Mobility</b><span>Regained strength and mobility after four knee surgeries.</span></li></ul><p class="soft" style="margin-top:14px">Results vary from person to person, and we make no promises about weight loss.</p></div></section>' +
+    '<section class="sec" id="trainers"><div class="wrap"><h2>Your trainers</h2>' + car('Your trainers', 'one', CAT.trainers.map(function (t) { return '<div class="coach">' + (t.photo_url ? '<img src="' + esc(t.photo_url) + '" alt="' + esc(t.name) + '">' : '') + '<div><h3>' + esc(t.name) + ' Harris</h3><p>' + esc(t.bio) + '</p><button class="btn" data-act="book" data-trainer="' + esc(t.id) + '">Book with ' + esc(t.name) + '</button></div></div>'; })) +
+    '<h2 style="margin-top:72px">What clients have done</h2>' + car('Client results', 'three', [['39.4 pounds lost', 'And 14.5 inches off body measurements.'], ['31.8% to 22.4% body fat', 'In about two years, while gaining lean mass.'], ['3.5 inches off the waist', 'And 21.8 pounds lost in almost a year.'], ['Moving well again', 'Strength and mobility back after four knee surgeries.']].map(function (x) { return '<div class="tile"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; })) + '<p class="soft" style="margin-top:14px">Results vary from person to person, and we make no promises about weight loss.</p></div></section>' +
     '<section class="sec floor" id="questions"><div class="wrap"><h2>Common questions</h2><div style="margin-top:28px">' + FAQ.map(function (q) { return '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div></div></section>' +
     '<section class="sec" id="contact"><div class="wrap duo"><div><h2>Ask us anything</h2><p style="margin:16px 0 20px">We reply within 2 to 3 days. For something sooner, call or text.</p>' + CAT.trainers.map(function (t) { return '<p>' + esc(t.name) + ': <a href="tel:' + tel(t.phone) + '">' + esc(t.phone) + '</a></p>'; }).join('') + '<p style="margin-top:20px">We can also train you at home or in a park near zip code 76131. Write to us for a quote.</p></div>' +
     '<form id="ask" class="grid2"><div><label for="an">Full name</label><input id="an" required maxlength="120" autocomplete="name"></div><div><label for="ae">Email</label><input id="ae" type="email" required autocomplete="email"></div><div><label for="ap">Phone <small>optional</small></label><input id="ap" type="tel" autocomplete="tel"></div><div><label for="at">About</label><select id="at"><option>Personal training</option><option>Centurions basketball</option><option>Training at home or in a park</option><option>Small group or boot camp</option><option>Something else</option></select></div><div class="full"><label for="am">Message</label><textarea id="am" required maxlength="2000"></textarea></div><input class="hp" id="aw" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full"><button class="btn">Send message</button></div></form></div></section>');
+  startCars();
   if (section) $('#' + section).scrollIntoView();
 }
 function optn(x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>'; }
 function kindAt(loc) { var s = CAT.services.filter(function (s) { return s.location_id === loc; })[0]; return s ? s.kind : ''; }
+function rateCards(loc) {
+  return car('Rates', 'three', CAT.services.filter(function (s) { return s.location_id === loc; }).map(function (s) {
+    return '<div class="tile"><h3>' + esc(s.name) + '</h3><p>' + esc(s.detail) + '</p><div class="tfoot"><span class="price">' + money(s.price) + '</span><button class="btn small" data-act="book" data-service="' + esc(s.id) + '" aria-label="Book ' + esc(s.name) + '">Book</button></div></div>';
+  })) + '<p style="margin-top:14px">' + esc(by(CAT.locations, loc).address) + '</p>';
+}
+
+/* ---------- Carousels: slide by themselves, stop when someone takes over ---------- */
+var ICON = { prev: 'M12.5 4 6.5 10l6 6', next: 'M7.5 4l6 6-6 6', pause: 'M7 4.5v11M13 4.5v11', play: 'M6.5 4v12l9-6z' };
+function icon(n) { return '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[n] + '"/></svg>'; }
+function car(label, cls, slides) {
+  return '<div class="car ' + cls + '" role="region" aria-roledescription="carousel" aria-label="' + esc(label) + '"><ul class="track" tabindex="0" aria-label="' + esc(label) + '">' + slides.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><div class="cbar"><button class="arrow" data-act="cPrev" aria-label="Previous">' + icon('prev') + '</button><button class="arrow" data-act="cPlay" aria-label="Pause sliding">' + icon('pause') + '</button><button class="arrow" data-act="cNext" aria-label="Next">' + icon('next') + '</button></div></div>';
+}
+function slideBy(c, n) {
+  var t = $('.track', c), li = $$('li', t), max = t.scrollWidth - t.clientWidth, w = li.length > 1 ? li[1].offsetLeft - li[0].offsetLeft : t.clientWidth;
+  var to = (Math.round(t.scrollLeft / w) + n) * w;
+  if (n > 0 && t.scrollLeft >= max - 4) to = 0; else if (n < 0 && t.scrollLeft <= 4) to = max;
+  t.scrollTo({ left: Math.min(max, Math.max(0, to)), behavior: calm() ? 'auto' : 'smooth' });
+}
+function calm() { return window.matchMedia('(prefers-reduced-motion:reduce)').matches; }
+function setPlay(c, on) { c.playing = on; var b = $('[data-act=cPlay]', c); b.innerHTML = icon(on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Pause sliding' : 'Start sliding'); }
+function startCars(root) {
+  $$('.car', root).forEach(function (c, i) {
+    var t = $('.track', c), hold = false;
+    setPlay(c, !calm());
+    c.onmouseenter = function () { hold = true; }; c.onmouseleave = function () { hold = false; };
+    c.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) hold = true; }); c.addEventListener('focusout', function () { hold = false; });
+    t.addEventListener('touchstart', function () { setPlay(c, false); }, { passive: true }); t.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) setPlay(c, false); }, { passive: true });
+    var timer = setInterval(function () {
+      if (!document.contains(c)) return clearInterval(timer);
+      $('.cbar', c).hidden = t.scrollWidth <= t.clientWidth + 4;
+      if (c.playing && !hold && !document.hidden) slideBy(c, 1);
+    }, 4500 + i * 600);
+  });
+}
 function rates(loc) {
   var l = by(CAT.locations, loc);
   return '<div class="rates">' + CAT.services.filter(function (s) { return s.location_id === loc; }).map(function (s) {
@@ -1247,7 +1348,7 @@ function drawStep() {
     return '<li class="' + (i < at ? 'past' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><button data-act="step" data-id="' + s + '"' + (can && i < at ? '' : ' disabled') + '><b>' + (i + 1) + '</b><span>' + STEPS[s] + '</span></button></li>';
   }).join('');
   $('#step').innerHTML = STEP[BK.step](); $('#step h2').tabIndex = -1; showErr('');
-  $('#wnav').innerHTML = (at > 0 && !BK.edit ? '<button class="btn line" data-act="prev">Previous</button>' : '<span></span>') +
+  $('#wnav').innerHTML = (BK.step === 'time' ? '<div id="tnote" role="status"></div>' : '') + (at > 0 && !BK.edit ? '<button class="btn line" data-act="prev">Previous</button>' : '<span></span>') +
     (last ? '<button class="btn" data-act="send">' + (BK.replace ? 'Request new times' : 'Request booking') + '</button>' : '<button class="btn" data-act="next">' + (BK.edit ? 'Save and continue' : 'Next') + '</button>');
   if (BK.step === 'time') loadMonth();
 }
@@ -1260,7 +1361,7 @@ var STEP = {
   },
   time: function () {
     var s = bkSvc(), ts = trainersAt(s.location_id), w = weeksOf(s);
-    return '<h2>' + (s.per_week > 1 ? 'Choose ' + s.per_week + ' days and times' : 'Choose a day and time') + '</h2>' + (w > 1 ? '<p>' + (s.per_week > 1 ? 'Pick them within the same 7 days. They repeat' : 'It repeats') + ' weekly for ' + w + ' weeks, and you only see times free in every week.</p>' : '') +
+    return '<h2>' + (s.per_week > 1 ? 'Choose ' + s.per_week + ' days and times' : 'Choose a day and time') + '</h2>' + (w > 1 ? '<p>' + (s.per_week > 1 ? 'Pick them within the same 7 days. They repeat' : 'It repeats') + ' weekly for ' + w + ' weeks.</p>' : '') +
       (ts.length > 1 ? '<div class="tabs" role="group" aria-label="Trainer">' + ts.map(function (t) { return '<button class="tab" data-act="trainer" data-id="' + esc(t.id) + '" aria-pressed="' + (t.id === BK.trainer) + '">With ' + esc(t.name) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="dtp"><div id="cal"></div><div id="times"></div></div><div id="picked"></div>';
   },
@@ -1273,16 +1374,16 @@ var STEP = {
     var s = bkSvc(), l = by(CAT.locations, s.location_id), t = by(CAT.trainers, BK.trainer), list = allSessions(s), extra = extraFor(s, list), d = BK.d;
     function row(label, body, step) { return '<div class="srow"><dt>' + label + '</dt><dd>' + body + '</dd>' + (BK.steps.indexOf(step) >= 0 ? '<button class="text" data-act="edit" data-id="' + step + '" aria-label="Edit ' + label.toLowerCase() + '">Edit</button>' : '') + '</div>'; }
     return '<h2>Check your booking</h2><div class="card"><dl>' + row('Gym', '<b>' + esc(l.name) + '</b><br>' + esc(l.address), 'gym') + row('Package', '<b>' + esc(s.name) + '</b><br>' + s.minutes + ' minutes' + (s.sessions > 1 ? ' each' : ''), 'package') +
-      row('Trainer and times', '<b>With ' + esc(t.name) + '</b><ul class="when">' + list.map(function (x) { return '<li>' + niceDate(x.date) + ', ' + clock(x.start) + '</li>'; }).join('') + '</ul>', 'time') +
+      row('Trainer and times', '<b>With ' + esc(t.name) + '</b><ul class="when">' + list.map(function (x) { return '<li>' + niceDate(x.date) + ', ' + clock(x.start) + (x.taken ? ' <span class="taken">taken</span>' : '') + '</li>'; }).join('') + '</ul>', 'time') +
       (BK.replace ? '' : row('Your details', '<b>' + esc(d.name) + '</b><br>' + esc(d.phone) + '<br>' + esc(d.email) + (s.kind === 'basketball' ? '<br>Athlete: ' + esc(d.athlete) : '') + (d.notes.trim() ? '<br>Note: ' + esc(d.notes) : ''), 'details')) +
-      '</dl><div class="total"><span>Total' + (extra ? '<br><small>Includes ' + money(extra) + ' for later or weekend times</small>' : '') + '</span><span class="price">' + money(s.price + extra) + '</span></div></div><p class="soft" style="margin-top:14px">No payment now. Your trainer approves the times first, then you pay before your first session.' + (window.PREVIEW ? ' This is a preview, so no real request is sent.' : '') + '</p>';
+      '</dl><div class="total"><span>Total' + (extra ? '<br><small>Includes ' + money(extra) + ' for later or weekend times</small>' : '') + '</span><span class="price">' + money(s.price + extra) + '</span></div></div>' + (list.some(function (x) { return x.taken; }) ? '<div class="heads">Some of these times are already taken. You can still send the request, and ' + esc(t.name) + ' will tell you if they are possible or suggest another time.</div>' : '') + '<p class="soft" style="margin-top:14px">No payment now. Your trainer approves the times first, then you pay before your first session.' + (window.PREVIEW ? ' This is a preview, so no real request is sent.' : '') + '</p>';
   }
 };
 function weeksOf(s) { return Math.ceil(s.sessions / s.per_week); }
 function extraFor(s, list) { return list.filter(function (x) { return s.late_extra && (dt(x.date).getUTCDay() % 6 === 0 || (s.late_after && x.end >= s.late_after)); }).length * s.late_extra; }
 function allSessions(svc) {
   var out = [], weeks = weeksOf(svc);
-  BK.picks.forEach(function (p) { for (var w = 0; w < weeks; w++) { var e = +p.start.slice(0, 2) * 60 + +p.start.slice(3) + svc.minutes; out.push({ date: plus(p.date, 7 * w), start: p.start, end: ('0' + Math.floor(e / 60)).slice(-2) + ':' + ('0' + e % 60).slice(-2) }); } });
+  BK.picks.forEach(function (p) { for (var w = 0; w < weeks; w++) { var e = +p.start.slice(0, 2) * 60 + +p.start.slice(3) + svc.minutes; out.push({ date: plus(p.date, 7 * w), taken: (p.taken || []).indexOf(plus(p.date, 7 * w)) >= 0, start: p.start, end: ('0' + Math.floor(e / 60)).slice(-2) + ':' + ('0' + e % 60).slice(-2) }); } });
   return out.sort(function (a, b) { return a.date + a.start < b.date + b.start ? -1 : 1; });
 }
 function nextMonth(m, n) { var d = dt(m); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 8) + '01'; }
@@ -1303,7 +1404,7 @@ function loadMonth() {
   server('slots', { service_id: BK.svc, trainer_id: BK.trainer, from: BK.month, days: 31 }).then(function (d) {
     if (BK.key !== key || !$('#cal')) return;
     var o = { key: key }; d.days.forEach(function (x) { if (x.date.slice(0, 7) === BK.month.slice(0, 7)) o[x.date] = x.slots; }); BK.open = o;
-    var good = Object.keys(o).filter(function (x) { return x !== 'key' && o[x].length && fits(x); }).sort();
+    var good = Object.keys(o).filter(function (x) { return x !== 'key' && fits(x) && o[x].some(function (z) { return !z.taken.length; }); }).sort();
     if (!(o[BK.day] || []).length) BK.day = good[0] || '';
     $('#cal').classList.remove('busy'); drawMonth();
   }, function (e) { if (!$('#cal')) return; $('#cal').classList.remove('busy'); $('#cal').innerHTML = '<p class="err">' + esc(e.error) + '</p>'; });
@@ -1312,33 +1413,36 @@ function drawMonth() {
   var m = BK.month, pad0 = dt(m).getUTCDay(), end = plus(nextMonth(m, 1), -1), s = bkSvc(), reps = allSessions(s).map(function (x) { return x.date; }), cells = '';
   for (var i = 0; i < pad0; i++) cells += '<span></span>';
   for (var d = m; d <= end; d = plus(d, 1)) {
-    var n = (BK.open[d] || []).length, p = pickOn(d), ok = n && fits(d);
-    cells += '<button class="day' + (p ? ' on' : reps.indexOf(d) >= 0 ? ' rep' : '') + (d === CAT.today ? ' today' : '') + '" data-act="day" data-date="' + d + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (d === BK.day) + '" aria-label="' + niceDate(d) + (p ? ', chosen' : n ? ', ' + n + ' times open' : ', nothing open') + '">' + (+d.slice(8)) + '</button>';
+    var slots = BK.open[d] || [], n = slots.filter(function (x) { return !x.taken.length; }).length, p = pickOn(d), ok = slots.length && fits(d);
+    cells += '<button class="day' + (slots.length && !n ? ' full' : '') + (p ? ' on' : reps.indexOf(d) >= 0 ? ' rep' : '') + (d === CAT.today ? ' today' : '') + '" data-act="day" data-date="' + d + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (d === BK.day) + '" aria-label="' + niceDate(d) + (p ? ', chosen' : n ? ', ' + n + ' times open' : slots.length ? ', all times taken' : ', no training') + '">' + (+d.slice(8)) + '</button>';
   }
   var any = Object.keys(BK.open).some(function (k) { return k !== 'key' && BK.open[k].length; }), more = nextMonth(m, 1) <= plus(CAT.today, CAT.horizon);
   $('#cal').innerHTML = '<div class="mbar"><button class="arrow" data-act="month" data-n="-1" aria-label="Previous month"' + (m <= CAT.today ? ' disabled' : '') + '>' + ARROW + '</button><b aria-live="polite">' + fmt(m, { month: 'long', year: 'numeric' }) + '</b><button class="arrow fwd" data-act="month" data-n="1" aria-label="Next month"' + (more ? '' : ' disabled') + '>' + ARROW + '</button></div><div class="mgrid">' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (x) { return '<span class="wd">' + x + '</span>'; }).join('') + cells + '</div>' +
-    (any ? '' : '<p style="margin-top:12px">Nothing is open this month.' + (more ? ' Try the next month.' : '') + '</p>');
+    (any ? '' : '<p style="margin-top:12px">There is no training this month.' + (more ? ' Try the next month.' : '') + '</p>');
   drawTimes();
 }
 var ARROW = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>';
+function takenText(x, weeks) { return !x.taken.length ? 'Open' : weeks > 1 && x.taken.length < weeks ? 'Taken ' + x.taken.length + ' of ' + weeks + ' weeks' : 'Taken'; }
 function drawTimes() {
-  var d = BK.day, list = d ? BK.open[d] || [] : [], p = pickOn(d), s = bkSvc(), left = s.per_week - BK.picks.length;
-  $('#times').innerHTML = list.length && fits(d) ? '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3>' + [['Morning', '00:00', '12:00'], ['Afternoon', '12:00', '17:00'], ['Evening', '17:00', '24:00']].map(function (g) {
-    var t = list.filter(function (x) { return x >= g[1] && x < g[2]; });
-    return t.length ? '<p class="soft">' + g[0] + '</p><div class="chips">' + t.map(function (x) { return '<button class="chip" data-act="pick" data-date="' + d + '" data-start="' + x + '" aria-pressed="' + !!(p && p.start === x) + '">' + clock(x) + '</button>'; }).join('') + '</div>' : '';
-  }).join('') : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>';
+  var d = BK.day, list = d ? BK.open[d] || [] : [], p = pickOn(d), s = bkSvc(), left = s.per_week - BK.picks.length, old = $('#tlist'), keep = old && old.dataset.day === d ? old.scrollTop : -1, who = by(CAT.trainers, BK.trainer).name;
+  var clashes = BK.picks.filter(function (x) { return (x.taken || []).length; });
+  $('#times').innerHTML = (list.length && fits(d) ? '<h3>' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3><p class="soft">Scroll for more times</p><div class="tlist" id="tlist" data-day="' + d + '" role="group" aria-label="Times" tabindex="0">' + list.map(function (x) {
+    return '<button class="slot' + (x.taken.length ? ' gone' : '') + '" data-act="pick" data-date="' + d + '" data-start="' + x.start + '" aria-pressed="' + !!(p && p.start === x.start) + '"><b>' + clock(x.start) + '</b><span>' + takenText(x, weeksOf(s)) + '</span></button>';
+  }).join('') + '</div>' : '<p class="soft">' + (left ? 'Choose a highlighted day to see its times.' : 'You have chosen all your times.') + '</p>');
+  $('#tnote').innerHTML = clashes.length ? '<div class="heads"><b>' + clashes.map(function (x) { return niceDate(x.date) + ' at ' + clock(x.start); }).join(' and ') + (clashes.length > 1 ? ' are' : ' is') + ' already taken' + (weeksOf(s) > 1 ? ' in at least one week' : '') + '.</b> You can still ask for ' + (clashes.length > 1 ? 'them' : 'it') + '. ' + esc(who) + ' will tell you if it is possible or suggest another time.</div>' : '';
+  var box = $('#tlist'); if (box) { var sel = $('[aria-pressed=true]', box) || $('.slot:not(.gone)', box); box.scrollTop = keep >= 0 ? keep : sel ? sel.offsetTop - 60 : 0; }
   $('#picked').innerHTML = s.per_week > 1 || BK.picks.length ? '<h3>' + (s.per_week > 1 ? BK.picks.length + ' of ' + s.per_week + ' times chosen' : 'Your time') + '</h3>' + (BK.picks.length ? '<ul class="lines">' + BK.picks.map(function (x) { return '<li><span>' + (weeksOf(s) > 1 ? fmt(x.date, { weekday: 'long' }) + 's at ' + clock(x.start) + ', from ' + fmt(x.date, { month: 'short', day: 'numeric' }) : niceDate(x.date) + ' at ' + clock(x.start)) + '</span><button class="text" data-act="unpick" data-date="' + x.date + '" aria-label="Remove ' + niceDate(x.date) + '">Remove</button></li>'; }).join('') + '</ul>' : '') : '';
 }
 function sendBooking(btn) {
   var d = BK.d, p = BK.replace ? { token: BK.replace, trainer_id: BK.trainer, picks: BK.picks } : { service_id: BK.svc, trainer_id: BK.trainer, picks: BK.picks, name: d.name, phone: d.phone, email: d.email, athlete: bkSvc().kind === 'basketball' ? d.athlete : '', notes: d.notes, website: d.website };
-  run(btn, BK.replace ? 'reschedule' : 'request', p, function (m) { if (/no longer open/.test(m)) { BK.picks = []; BK.open = {}; BK.day = ''; BK.edit = true; goStep('time'); } showErr(m); }).then(function (r) { if (r && r.token) openBooking(r.token); });
+  run(btn, BK.replace ? 'reschedule' : 'request', p, function (m) { if (/cannot be booked/.test(m)) { BK.picks = []; BK.open = {}; BK.day = ''; BK.edit = true; goStep('time'); } showErr(m); }).then(function (r) { if (r && r.token) openBooking(r.token); });
 }
 
 /* ---------- One customer's booking ---------- */
 var STATUS = {
   pending: ['Waiting for approval', 'Your trainer will check these times and email you. Fill in your forms while you wait.'],
   approved: ['Booked', 'These times are yours. We will remind you by email the day before each session.'],
-  clash: ['Choose a new time', 'Someone else was booked into one of these times first. Your details and forms are saved.'],
+  proposed: ['New time suggested', 'Your trainer can offer the times below and is holding them for you. Accept them, or choose something else.'],
   declined: ['Not available', 'Your trainer could not take these times. You can ask for others.'],
   withdrawn: ['Withdrawn', 'You took back this request.'], cancelled: ['Cancelled', 'These sessions have been cancelled.']
 };
@@ -1347,10 +1451,10 @@ function openBooking(token) {
   show('booking', '<p class="loading wrap">Loading your booking</p>');
   server('booking', { token: token }).then(function (b) {
     BOOKING = b;
-    var st = STATUS[b.status], open = b.status === 'pending' || b.status === 'clash', live = open || b.status === 'approved', todo = b.forms.filter(function (f) { return f.state !== 'done'; }).length;
-    show('booking', '<div class="wrap page"><span class="plate ' + b.status + '">' + st[0] + '</span><h1 style="margin-top:16px">' + esc(b.service.name) + ' with ' + esc(b.trainer.name) + '</h1><p style="margin-top:12px;font-size:1.08rem">' + st[1] + (b.note && b.status !== 'clash' ? '<br>Message from your trainer: ' + esc(b.note) : '') + '</p><div class="duo" style="margin-top:40px"><div><h2 style="font-size:1.4rem">Your times</h2><ul class="lines">' +
-      b.sessions.map(function (s) { return '<li><span>' + niceDate(s.date) + ', ' + clock(s.start) + ' to ' + clock(s.end) + '</span>' + (s.status === 'cancelled' && b.status !== 'cancelled' ? '<span class="plate cancelled">Cancelled</span>' : '') + '</li>'; }).join('') + '</ul><p style="margin:16px 0">' + esc(b.location.name) + '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.location.address) + '" target="_blank" rel="noopener">' + esc(b.location.address) + '</a><br>Total: ' + money(b.total) + '</p><div class="row">' +
-      (open ? '<button class="btn" data-act="retime">Choose ' + (b.status === 'clash' ? 'a new time' : 'different times') + '</button><button class="btn line" data-act="withdraw">Withdraw request</button>' : '') + (b.status === 'declined' ? '<button class="btn" data-act="book" data-service="' + esc(b.service.id) + '">Ask for other times</button>' : '') +
+    var st = STATUS[b.status], open = b.status === 'pending' || b.status === 'proposed', taken = b.sessions.some(function (s) { return s.taken; }), live = open || b.status === 'approved', todo = b.forms.filter(function (f) { return f.state !== 'done'; }).length;
+    show('booking', '<div class="wrap page"><span class="plate ' + b.status + '">' + st[0] + '</span><h1 style="margin-top:16px">' + esc(b.service.name) + ' with ' + esc(b.trainer.name) + '</h1><p style="margin-top:12px;font-size:1.08rem">' + st[1] + (taken ? '<br>Some of your times are already taken. ' + esc(b.trainer.name) + ' will tell you if they are still possible or suggest another time.' : '') + (b.note ? '<br>Message from your trainer: ' + esc(b.note) : '') + '</p><div class="duo" style="margin-top:40px"><div><h2 style="font-size:1.4rem">Your times</h2><ul class="lines">' +
+      b.sessions.map(function (s) { return '<li><span>' + niceDate(s.date) + ', ' + clock(s.start) + ' to ' + clock(s.end) + '</span>' + (s.taken ? '<span class="plate flag">Taken</span>' : '') + (s.status === 'cancelled' && b.status !== 'cancelled' ? '<span class="plate cancelled">Cancelled</span>' : '') + '</li>'; }).join('') + '</ul><p style="margin:16px 0">' + esc(b.location.name) + '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.location.address) + '" target="_blank" rel="noopener">' + esc(b.location.address) + '</a><br>Total: ' + money(b.total) + '</p><div class="row">' +
+      (b.status === 'proposed' ? '<button class="btn" data-act="accept">Accept ' + (b.sessions.length > 1 ? 'these times' : 'this time') + '</button>' : '') + (open ? '<button class="btn' + (b.status === 'proposed' ? ' line' : '') + '" data-act="retime">Choose different times</button><button class="btn line" data-act="withdraw">Withdraw request</button>' : '') + (b.status === 'declined' ? '<button class="btn" data-act="book" data-service="' + esc(b.service.id) + '">Ask for other times</button>' : '') +
       (b.status === 'approved' ? '<p>To cancel or move a session, <a href="tel:' + tel(b.trainer.phone) + '">call</a> or <a href="sms:' + tel(b.trainer.phone) + '">text</a> ' + esc(b.trainer.name) + ' on ' + esc(b.trainer.phone) + ' at least 12 hours before.</p>' : '') + '</div></div>' +
       (live ? '<div><h2 style="font-size:1.4rem">' + (todo ? todo + (todo === 1 ? ' form' : ' forms') + ' to complete' : 'All forms complete') + '</h2><ul class="lines">' + b.forms.map(function (f) { return '<li><span><b>' + FORM_NAMES[f.type] + '</b><br>' + FORM_ABOUT[f.type] + '</span>' + (f.state === 'done' ? '<span class="plate done">Done</span>' : '<button class="btn small" data-act="form" data-type="' + f.type + '">' + (f.type === 'physician' ? 'Get link' : 'Fill in') + '</button>') + '</li>'; }).join('') + '</ul></div>' : '') + '</div></div>');
   }, function (e) { show('booking', '<div class="wrap page"><h1>We can\'t find that booking</h1><p style="margin:16px 0 24px">' + esc(e.error) + '</p><button class="btn" data-act="book">Book a session</button></div>'); });
@@ -1383,20 +1487,22 @@ var ACT = {
   skip: function (e, ev) { ev.preventDefault(); $('#main').focus(); }, menu: function (e) { e.setAttribute('aria-expanded', $('#nav').classList.toggle('open')); },
   home: function () { home(); }, sec: function (e) { $('#nav').classList.remove('open'); if (VIEW === 'home') $('#' + e.dataset.id).scrollIntoView(); else home(e.dataset.id); },
   book: function (e) { book({ service: e.dataset.service, trainer: e.dataset.trainer }); },
-  gym: function (e) { $$('#rates .tab').forEach(function (t) { t.setAttribute('aria-pressed', t === e); }); $('#gymrates').innerHTML = rates(e.dataset.id); },
+  gym: function (e) { $$('#rates .tab').forEach(function (t) { t.setAttribute('aria-pressed', t === e); }); $('#gymrates').innerHTML = rateCards(e.dataset.id); startCars($('#gymrates')); },
   trainer: function (e) { if (BK.trainer === e.dataset.id) return; BK.trainer = BK.want = e.dataset.id; BK.picks = []; BK.day = ''; drawStep(); },
+  cPrev: function (e) { var c = e.closest('.car'); setPlay(c, false); slideBy(c, -1); }, cNext: function (e) { var c = e.closest('.car'); setPlay(c, false); slideBy(c, 1); }, cPlay: function (e) { var c = e.closest('.car'); setPlay(c, !c.playing); },
   step: function (e) { BK.edit = false; goStep(e.dataset.id); }, prev: function () { goStep(BK.steps[BK.steps.indexOf(BK.step) - 1]); }, next: nextStep, edit: function (e) { BK.edit = true; goStep(e.dataset.id); },
   month: function (e) { var m = nextMonth(BK.month, +e.dataset.n); BK.month = m; loadMonth(); },
   day: function (e) { BK.day = e.dataset.date; drawMonth(); var b = $('.day[data-date="' + BK.day + '"]'); if (b) b.focus({ preventScroll: true }); if (innerWidth < 720) $('#times').scrollIntoView({ block: 'center' }); },
   pick: function (e) {
     var d = e.dataset.date, s = e.dataset.start, was = pickOn(d);
     BK.picks = bkSvc().per_week === 1 ? [] : BK.picks.filter(function (p) { return p.date !== d; });
-    if (!was || was.start !== s) BK.picks.push({ date: d, start: s });
+    if (!was || was.start !== s) BK.picks.push({ date: d, start: s, taken: BK.open[d].filter(function (x) { return x.start === s; })[0].taken });
     BK.picks.sort(function (a, b) { return a.date < b.date ? -1 : 1; }); showErr(''); drawMonth();
     var b = $('[data-act=pick][data-start="' + s + '"]'); if (b) b.focus({ preventScroll: true });
   },
   unpick: function (e) { BK.day = e.dataset.date; BK.picks = BK.picks.filter(function (p) { return p.date !== BK.day; }); drawMonth(); },
   send: function (e) { sendBooking(e); }, booking: function () { openBooking(FORM_TOKEN); }, formsHome: formsHome, form: function (e) { openForm(e.dataset.type); },
+  accept: function (e) { run(e, 'accept', { token: FORM_TOKEN }).then(function (d) { if (d) { openBooking(FORM_TOKEN); toast('Booked. We have emailed your schedule.'); } else openBooking(FORM_TOKEN); }); },
   retime: function () { book({ service: BOOKING.service.id, trainer: BOOKING.trainer.id, replace: FORM_TOKEN }); },
   withdraw: function () { ask('<h2>Withdraw this request?</h2><p>Your trainer will no longer see it.</p><div class="row"><button type="submit" class="btn red">Withdraw request</button><button type="button" class="btn line" data-act="closeDlg">Keep it</button></div>', function (b, err) { run(b, 'withdraw', { token: FORM_TOKEN }, err).then(function (d) { if (d) { closeDlg(); openBooking(FORM_TOKEN); } }); }); },
   partBack: function () { movePart(-1); }, padClear: padClear, padType: padType, closeDlg: closeDlg,
@@ -1463,10 +1569,10 @@ var ADMTAB = {
   requests: function (d) {
     var f = ADM.filter, list = d.requests.filter(function (r) { return f === 'all' || r.status === f; });
     if (f === 'pending') list = list.slice().reverse();
-    return '<label for="af" style="max-width:260px">Show<select id="af" data-change="aFilter">' + [['pending', 'Waiting for you'], ['approved', 'Approved'], ['all', 'Everything']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === f ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' + (list.map(reqCard).join('') || '<p style="margin-top:28px">' + (f === 'pending' ? 'No requests are waiting. New ones appear here and in your email.' : 'Nothing here yet.') + '</p>');
+    return '<label for="af" style="max-width:260px">Show<select id="af" data-change="aFilter">' + [['pending', 'Waiting for you'], ['proposed', 'Waiting for the client'], ['approved', 'Approved'], ['all', 'Everything']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === f ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' + (list.map(reqCard).join('') || '<p style="margin-top:28px">' + (f === 'pending' ? 'No requests are waiting. New ones appear here and in your email.' : 'Nothing here yet.') + '</p>');
   },
   calendar: function (d) {
-    var out = '<div class="weekbar"><button class="btn small line" data-act="aWeek" data-n="-7">Earlier</button><b>' + niceDate(ADM.week) + ' to ' + niceDate(plus(ADM.week, 6)) + '</b><button class="btn small line" data-act="aWeek" data-n="7">Later</button></div><div class="row"><button class="btn small" data-act="aBlock">Block out time</button><span class="plate approved">Approved</span><span class="plate pending">Waiting</span></div><div class="cal">';
+    var out = '<div class="weekbar"><button class="btn small line" data-act="aWeek" data-n="-7">Earlier</button><b>' + niceDate(ADM.week) + ' to ' + niceDate(plus(ADM.week, 6)) + '</b><button class="btn small line" data-act="aWeek" data-n="7">Later</button></div><div class="row"><button class="btn small" data-act="aBlock">Block out time</button><span class="plate approved">Approved</span><span class="plate pending">Waiting for you</span><span class="plate proposed">Held for client</span></div><div class="cal">';
     for (var i = 0; i < 7; i++) {
       var day = plus(ADM.week, i);
       var ev = d.calendar.filter(function (s) { return s.date === day; }).concat(d.blocks.filter(function (b) { return b.date === day; })).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
@@ -1491,23 +1597,56 @@ function reqCard(r) {
   var clash = r.sessions.some(function (s) { return s.taken; }), miss = r.forms.filter(function (f) { return f.state !== 'done'; });
   return '<article class="req ' + r.status + '"><div><h3>' + esc(r.name) + '</h3><span class="plate ' + r.status + '">' + (r.status === 'pending' ? 'Waiting for you' : STATUS[r.status][0]) + '</span><p style="margin-top:10px"><b>' + esc(r.service) + '</b>, ' + money(r.total) + '<br>' + esc(tName(r.trainer_id)) + ' at ' + esc(r.location) + (r.athlete ? '<br>Athlete: ' + esc(r.athlete) : '') + '</p><p style="margin-top:8px"><a href="tel:' + tel(r.phone) + '">' + esc(r.phone) + '</a><br><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></p>' + (r.notes ? '<p style="margin-top:8px">Note: ' + esc(r.notes) + '</p>' : '') + '</div>' +
     '<div><b>Times</b><ul>' + r.sessions.map(function (s) { return '<li>' + niceDate(s.date) + ', ' + clock(s.start) + (s.taken ? ' <span class="taken">taken</span>' : s.status === 'cancelled' ? ' (cancelled)' : '') + '</li>'; }).join('') + '</ul><p style="margin-top:12px">' + (miss.length ? 'Forms still missing: ' + miss.map(function (f) { return FORM_NAMES[f.type].toLowerCase(); }).join(', ') : 'All forms complete') + '</p></div>' +
-    (r.status === 'pending' ? '<div class="do"><button class="btn" data-act="aYes" data-id="' + esc(r.id) + '"' + (clash ? ' disabled' : '') + '>Approve</button><button class="btn line" data-act="aNo" data-id="' + esc(r.id) + '">Decline</button></div>' : '') + '</article>';
+    (r.status === 'pending' || r.status === 'proposed' ? '<div class="do">' + (r.status === 'proposed' ? '<button class="btn" data-act="aYes" data-id="' + esc(r.id) + '">Client agreed, book it</button>' : clash ? '<button class="btn" data-act="aAssign" data-id="' + esc(r.id) + '">Assign a different time</button><button class="btn line" data-act="aForce" data-id="' + esc(r.id) + '">Approve anyway</button>' : '<button class="btn" data-act="aYes" data-id="' + esc(r.id) + '">Approve</button>') +
+      (clash ? '' : '<button class="btn line" data-act="aAssign" data-id="' + esc(r.id) + '">Assign a different time</button>') + '<button class="btn line" data-act="aNo" data-id="' + esc(r.id) + '">Decline</button></div>' : '') + '</article>';
 }
 function sel(label, name, list) { return '<div><label>' + label + '<select name="' + name + '">' + list.map(optn).join('') + '</select></label></div>'; }
 function tm(label, name) { return '<div><label>' + label + '<input type="time" name="' + name + '" required></label></div>'; }
 function vals(f) { var o = {}; new FormData(f).forEach(function (v, k) { o[k] = v; }); return o; }
 function done(msg) { return function (d) { if (!d) return; closeIf(); loadAdmin().then(function () { toast(msg); }); }; }
+function others(d) { return d.others ? ' ' + d.others + (d.others === 1 ? ' other request now overlaps' : ' other requests now overlap') + ' and needs your reply.' : ''; }
+function toMin(t) { return +t.slice(0, 2) * 60 + +t.slice(3); }
+function toTime(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+/** What is already in the trainer's day at this time, ignoring the request being changed. */
+function inTheWay(r, date, start) {
+  var a = toMin(start), b = a + r.minutes, hit = function (x) { return x.trainer_id === r.trainer_id && x.date === date && x.status !== 'pending' && x.request_id !== r.id && toMin(x.start) < b && toMin(x.end) > a; };
+  var s = ADM.data.calendar.filter(hit)[0], k = ADM.data.blocks.filter(hit)[0];
+  if (s) { var o = by(ADM.data.requests, s.request_id); return (o ? o.athlete || o.name : 'Another client') + ' is booked then'; }
+  return k ? 'You blocked this time' : '';
+}
+function freeTimes(r, date) {
+  var wd = dt(date).getUTCDay(), out = {};
+  ADM.data.hours.forEach(function (h) { if (h.trainer_id !== r.trainer_id || h.location_id !== r.location_id || +h.weekday !== wd) return; for (var m = toMin(h.start); m + r.minutes <= toMin(h.end); m += ADM.data.step) if (!inTheWay(r, date, toTime(m))) out[toTime(m)] = 1; });
+  return Object.keys(out).sort();
+}
+function drawFree(row, r) {
+  var d = $('[type=date]', row).value, t = $('[type=time]', row).value, w = d && t ? inTheWay(r, d, t) : '', f = d ? freeTimes(r, d) : [], st = $('.state', row);
+  st.textContent = !d || !t ? 'Choose a date and time' : w || 'Free'; st.className = 'state ' + (w || !d || !t ? 'taken' : 'ok');
+  $('.free', row).innerHTML = d ? f.map(function (x) { return '<button type="button" class="chip" data-act="aFree" data-start="' + x + '" aria-pressed="' + (x === t) + '">' + clock(x) + '</button>'; }).join('') || '<span class="soft">No free times in your hours that day. You can still type one.</span>' : '';
+}
 var CANCEL = '<button type="button" class="btn line" data-act="closeDlg">Close</button>';
 
 Object.assign(ACT, {
   aTab: function (e) { ADM.tab = e.dataset.id; drawAdmin(); }, aWeek: function (e) { ADM.week = plus(ADM.week, +e.dataset.n); drawAdmin(); },
   aRefresh: function () { loadAdmin().then(function () { toast('Up to date'); }); },
   aOut: function (e) { adm(e, 'adminSignOut').then(function () { ADM.session = ''; ADM.data = null; keep(''); home(); }); },
-  aYes: function (e) { adm(e, 'decide', { id: e.dataset.id, approve: true }).then(function (d) { if (!d) return loadAdmin(); refreshCat(); loadAdmin().then(function () { toast('Approved. The times are blocked and the client has been emailed.' + (d.clashes ? ' ' + d.clashes + ' other ' + (d.clashes === 1 ? 'client was' : 'clients were') + ' asked to choose a new time.' : '')); }); }); },
+  aYes: function (e) { adm(e, 'decide', { id: e.dataset.id, approve: true }).then(function (d) { if (!d) return loadAdmin(); done('Approved. The times are blocked and the client has been emailed.' + others(d))(d); }); },
+  aForce: function (e) { var r = by(ADM.data.requests, e.dataset.id); ask('<h2>Approve a taken time?</h2><p>You will have two bookings at once:</p><ul style="margin:0">' + r.sessions.filter(function (s) { return s.taken; }).map(function (s) { return '<li>' + niceDate(s.date) + ', ' + clock(s.start) + ': ' + esc(inTheWay(r, s.date, s.start)) + '</li>'; }).join('') + '</ul><div class="row"><button type="submit" class="btn">Approve anyway</button>' + CANCEL + '</div>', function (b, err) { adm(b, 'decide', { id: r.id, approve: true, force: true }, err).then(function (d) { if (d) done('Approved. The client has been emailed.')(d); }); }); },
+  aAssign: function (e) {
+    var r = by(ADM.data.requests, e.dataset.id);
+    ask('<h2>Assign a different time</h2><p>' + esc(r.name) + ', ' + esc(r.service) + ' with ' + esc(tName(r.trainer_id)) + '. Change only the sessions you need to. The price stays at ' + money(r.total) + '.</p>' + r.sessions.map(function (s, i) {
+      return '<div class="asg" data-sid="' + esc(s.id) + '"><div class="grid2"><div><label for="ad' + i + '">' + (r.sessions.length > 1 ? 'Session ' + (i + 1) + ' date' : 'Date') + '</label><input type="date" id="ad' + i + '" min="' + ADM.data.today + '" value="' + s.date + '" required></div><div><label for="at' + i + '">Start time</label><input type="time" id="at' + i + '" value="' + s.start + '" required></div></div><span class="state"></span><div class="free"></div></div>';
+    }).join('') + '<div><label for="dn">Message to the client <small>optional</small></label><textarea id="dn" maxlength="500"></textarea></div><label class="check"><input type="checkbox" id="agreed"><span>The client has already agreed. Book it now.</span></label><div class="row"><button type="submit" class="btn">Send to client</button>' + CANCEL + '</div>', function (b, err) {
+      adm(b, 'assign', { id: r.id, note: $('#dn').value, agreed: $('#agreed').checked, times: $$('.asg').map(function (x) { return { id: x.dataset.sid, date: $('[type=date]', x).value, start: $('[type=time]', x).value }; }) }, err).then(function (d) { if (d) done((d.booked ? 'Booked. The client has been emailed.' : 'Sent. The time is held until the client replies.') + others(d))(d); });
+    });
+    $$('.asg').forEach(function (x) { drawFree(x, r); x.oninput = function () { drawFree(x, r); }; });
+    $('#agreed').onchange = function () { $('#dlg [type=submit]').textContent = this.checked ? 'Book it now' : 'Send to client'; };
+  },
+  aFree: function (e) { var x = e.closest('.asg'), t = $('[type=time]', x), f = $('.free', x).scrollLeft; t.value = e.dataset.start; x.oninput(); $('.free', x).scrollLeft = f; },
   aNo: function (e) { var id = e.dataset.id; ask('<h2>Decline this request</h2><div><label for="dn">Message to the client <small>optional</small></label><textarea id="dn" maxlength="500"></textarea></div><div class="row"><button type="submit" class="btn red">Decline request</button>' + CANCEL + '</div>', function (b, err) { adm(b, 'decide', { id: id, approve: false, note: $('#dn').value }, err).then(done('Declined. The client has been emailed.')); }); },
   aSession: function (e) {
     var s = by(ADM.data.calendar, e.dataset.id), r = by(ADM.data.requests, s.request_id), ok = s.status === 'approved';
-    ask('<h2>' + esc(r.athlete || r.name) + '</h2><p>' + esc(r.service) + '<br>' + niceDate(s.date) + ', ' + clock(s.start) + ' to ' + clock(s.end) + '<br>' + esc(tName(s.trainer_id)) + ' at ' + esc(lName(s.location_id)) + '<br>' + esc(r.name) + ' <a href="tel:' + tel(r.phone) + '">' + esc(r.phone) + '</a></p>' + (ok ? '<div><label for="dn">Message to the client <small>optional</small></label><textarea id="dn" maxlength="500"></textarea></div><div class="row"><button type="submit" class="btn red">Cancel this session</button>' + CANCEL + '</div>' : '<p>Approve or decline this from the Requests tab.</p><div>' + CANCEL + '</div>'),
+    ask('<h2>' + esc(r.athlete || r.name) + '</h2><p>' + esc(r.service) + '<br>' + niceDate(s.date) + ', ' + clock(s.start) + ' to ' + clock(s.end) + '<br>' + esc(tName(s.trainer_id)) + ' at ' + esc(lName(s.location_id)) + '<br>' + esc(r.name) + ' <a href="tel:' + tel(r.phone) + '">' + esc(r.phone) + '</a></p>' + (ok ? '<div><label for="dn">Message to the client <small>optional</small></label><textarea id="dn" maxlength="500"></textarea></div><div class="row"><button type="submit" class="btn red">Cancel this session</button>' + CANCEL + '</div>' : '<p>' + (s.status === 'held' ? 'This time is held until the client accepts it.' : 'Reply to this from the Requests tab.') + '</p><div>' + CANCEL + '</div>'),
       function (b, err) { adm(b, 'cancelSession', { id: s.id, note: $('#dn').value }, err).then(done('Session cancelled. The time is open again and the client has been emailed.')); });
   },
   aBlock: function () { ask('<h2>Block out time</h2>' + sel('Trainer', 'trainer_id', CAT.trainers) + '<div><label>Date<input type="date" name="date" required min="' + ADM.data.today + '"></label></div><div class="grid2">' + tm('From', 'start') + tm('Until', 'end') + '</div><div><label>Reason <small>only trainers see this</small><input name="reason" maxlength="120"></label></div><div class="row"><button type="submit" class="btn">Block out time</button>' + CANCEL + '</div>', function (b, err) { adm(b, 'addBlock', vals($('#dlg form')), err).then(done('Time blocked out')); }); },
