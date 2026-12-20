@@ -72,9 +72,10 @@
   let adminFilter = "owing";
   const reminderText = (m, y) => {
     const owe = Math.max(0, DUES - paidIn(m, y));
-    return `Hello ${m.name}, this is a friendly reminder from ${A.short} (${A.name}). ` +
-      (paidIn(m, y) > 0 ? `You have paid GH₵ ${money(paidIn(m, y))} of your ${y} dues, so GH₵ ${money(owe)} is left. ` : `Your ${y} annual dues of GH₵ ${money(DUES)} are due${A.duesDeadline ? " by " + A.duesDeadline : ""}. `) +
-      `Please pay the Treasurer. You can check the dues list at https://preps233.com/konlera/#finance. Thank you!`;
+    const hello = m.pid ? "Hello neighbour" : `Hello ${m.name}`;
+    return `${hello}, this is a friendly reminder from ${A.short} (${A.name}). ` +
+      (paidIn(m, y) > 0 ? `You have paid GH₵ ${money(paidIn(m, y))} of your ${y} annual dues, so GH₵ ${money(owe)} is still unpaid. ` : `Your ${y} annual dues of GH₵ ${money(DUES)} are still unpaid. `) +
+      `You can pay part or full to the Treasurer. You can also check the dues list at https://preps233.com/konlera/#finance. Thank you!`;
   };
   const groupText = (y) => {
     const owing = MEMBERS.filter((m) => statusOf(m, y) !== "paid").length;
