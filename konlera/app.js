@@ -1,0 +1,146 @@
+(function () {
+  const A = ASSOCIATION, DUES = A.duesAmount;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n) => Number(n || 0).toLocaleString("en-GH", { maximumFractionDigits: 2 });
+  const yearOf = (d) => Number(String(d).slice(0, 4));
+  const fmtDate = (d) => { const t = new Date(d); return isNaN(t) ? esc(d) : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+
+  const thisYear = new Date().getFullYear();
+  const defaultYear = Math.max(thisYear, A.duesStartYear);
+  const years = []; for (let y = A.duesStartYear; y <= defaultYear; y++) years.push(y);
+
+  const paidIn = (m, y) => Number((m.paid || {})[y] || 0);
+  const statusOf = (m, y) => { const p = paidIn(m, y); return p >= DUES ? "paid" : p > 0 ? "part" : "unpaid"; };
+  const statusLabel = { paid: "Paid", part: "Part paid", unpaid: "Not paid" };
+  const duesStarted = (y) => thisYear >= y;
+
+  function yearSummary(y) {
+    const expected = MEMBERS.length * DUES;
+    const collected = MEMBERS.reduce((s, m) => s + paidIn(m, y), 0);
+    const paidCount = MEMBERS.filter((m) => statusOf(m, y) === "paid").length;
+    const partCount = MEMBERS.filter((m) => statusOf(m, y) === "part").length;
+    const spent = EXPENSES.filter((e) => yearOf(e.date) === y).reduce((s, e) => s + Number(e.amount), 0);
+    const other = OTHER_INCOME.filter((e) => yearOf(e.date) === y).reduce((s, e) => s + Number(e.amount), 0);
+    return { expected, collected, outstanding: Math.max(0, expected - collected), paidCount, partCount, unpaidCount: MEMBERS.length - paidCount - partCount, spent, other };
+  }
+  function balanceToDate() {
+    const dues = MEMBERS.reduce((s, m) => s + Object.values(m.paid || {}).reduce((a, b) => a + Number(b), 0), 0);
+    const other = OTHER_INCOME.reduce((s, e) => s + Number(e.amount), 0);
+    const spent = EXPENSES.reduce((s, e) => s + Number(e.amount), 0);
+    return { income: dues + other, spent, balance: dues + other - spent };
+  }
+  const spentOn = (name) => EXPENSES.filter((e) => e.project === name).reduce((s, e) => s + Number(e.amount), 0);
+  const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
+  const bar = (pct) => `<div class="bar"><i style="width:${Math.min(100, Math.max(0, pct)).toFixed(1)}%"></i></div>`;
+
+  // Static bits
+  $("sample").hidden = !SAMPLE_DATA;
+  $("duesAmt").textContent = money(DUES);
+  $("duesNote").textContent = `Starting ${A.duesStartYear}. Every member pays GH₵ ${money(DUES)} each year` + (A.duesDeadline ? `, due by ${A.duesDeadline}.` : ".");
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = defaultYear));
+  $("foot").innerHTML = `${esc(A.name)} (${esc(A.short)}) · ${esc(A.location)}` + (A.contact ? ` · ${esc(A.contact)}` : "") + ` · Last updated ${esc(A.lastUpdated)}`;
+
+  // Dashboard
+  function renderOverview() {
+    const y = defaultYear, s = yearSummary(y), b = balanceToDate();
+    const active = PROJECTS.filter((p) => p.status === "Ongoing").length;
+    $("stats").innerHTML =
+      stat("Members", MEMBERS.length, `${EXECUTIVES.length} executives`) +
+      stat(`Dues collected ${y}`, "GH₵ " + money(s.collected), `of GH₵ ${money(s.expected)} expected`) +
+      stat("Money spent to date", "GH₵ " + money(b.spent), `on ${new Set(EXPENSES.map((e) => e.project)).size} project(s)`) +
+      stat("Balance in hand", "GH₵ " + money(b.balance), "income less spending") +
+      stat("Projects", PROJECTS.length, `${active} ongoing`);
+    $("ovProjects").innerHTML = PROJECTS.length ? PROJECTS.map((p) =>
+      `<div class="row"><span><b>${esc(p.name)}</b></span><span class="pill p-${esc(p.status)}">${esc(p.status)}</span></div>`).join("")
+      : `<p class="s">No projects yet.</p>`;
+    const pct = s.expected ? (s.collected / s.expected) * 100 : 0;
+    $("ovDues").innerHTML = (duesStarted(y) ? "" : `<p class="s" style="margin:0 0 6px;color:var(--muted)">Dues collection starts in January ${y}.</p>`) +
+      `<div style="font:800 24px Bricolage Grotesque,Figtree,sans-serif">${pct.toFixed(0)}% collected</div>${bar(pct)}
+       <div class="legend"><span><b>${s.paidCount}</b> paid</span><span><b>${s.partCount}</b> part paid</span><span><b>${s.unpaidCount}</b> not paid</span></div>`;
+  }
+
+  // Members
+  function renderMembers() {
+    const q = $("memSearch").value.trim().toLowerCase();
+    const list = MEMBERS.map((m, i) => ({ m, i })).filter(({ m }) => !q || (m.name + " " + (m.house || "")).toLowerCase().includes(q));
+    $("memCount").textContent = `(${MEMBERS.length})`;
+    $("memBody").innerHTML = list.length ? list.map(({ m, i }) => {
+      const st = statusOf(m, defaultYear);
+      return `<tr><td>${i + 1}</td><td>${esc(m.name)}</td><td>${esc(m.house)}</td><td><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
+    }).join("") : `<tr><td class="empty" colspan="4">No member matches “${esc(q)}”.</td></tr>`;
+  }
+  $("memSearch").addEventListener("input", renderMembers);
+
+  // Executives
+  function renderExecs() {
+    const initials = (n) => String(n).split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+    $("execGrid").innerHTML = EXECUTIVES.map((e) =>
+      `<div class="exec"><div class="av">${esc(initials(e.name))}</div><div><div class="role">${esc(e.role)}</div><div class="nm">${esc(e.name)}</div>${e.phone ? `<div class="s">${esc(e.phone)}</div>` : ""}</div></div>`).join("");
+  }
+
+  // Projects
+  function renderProjects() {
+    $("projGrid").innerHTML = PROJECTS.map((p) => {
+      const sp = spentOn(p.name), pct = p.budget ? (sp / p.budget) * 100 : 0;
+      return `<div class="proj"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>${esc(p.name)}</h3><span class="pill p-${esc(p.status)}">${esc(p.status)}</span></div>
+        <p>${esc(p.description)}</p>${bar(pct)}
+        <div class="meta"><span>Spent GH₵ ${money(sp)}</span><span>Budget GH₵ ${money(p.budget)}</span></div>
+        ${p.start ? `<div class="meta" style="margin-top:4px"><span>Start: ${esc(p.start)}</span></div>` : ""}</div>`;
+    }).join("");
+  }
+
+  // Finance
+  let filter = "all";
+  $("yearSel").innerHTML = years.map((y) => `<option ${y === defaultYear ? "selected" : ""}>${y}</option>`).join("");
+  $("yearSel").addEventListener("change", renderFinance);
+  $("payFilter").addEventListener("click", (e) => {
+    const f = e.target.dataset.f; if (!f) return;
+    filter = f;
+    document.querySelectorAll("#payFilter button").forEach((b) => b.classList.toggle("on", b.dataset.f === f));
+    renderFinance();
+  });
+
+  function renderFinance() {
+    const y = Number($("yearSel").value), s = yearSummary(y), b = balanceToDate();
+    $("finStats").innerHTML =
+      stat(`Expected dues ${y}`, "GH₵ " + money(s.expected), `${MEMBERS.length} members × GH₵ ${money(DUES)}`) +
+      stat(`Collected ${y}`, "GH₵ " + money(s.collected), `${s.paidCount} paid in full, ${s.partCount} part paid`) +
+      stat(`Still owing ${y}`, "GH₵ " + money(s.outstanding), `${s.unpaidCount + s.partCount} member(s)`) +
+      stat(`Amount used ${y}`, "GH₵ " + money(s.spent), s.other ? `Other income GH₵ ${money(s.other)}` : "") +
+      stat("Amount remaining", "GH₵ " + money(b.balance), `Total received GH₵ ${money(b.income)}, used GH₵ ${money(b.spent)}`);
+
+    const rows = MEMBERS.filter((m) => filter === "all" || statusOf(m, y) === filter);
+    $("payBody").innerHTML = rows.length ? rows.map((m) => {
+      const p = paidIn(m, y), st = statusOf(m, y);
+      return `<tr><td>${esc(m.name)}</td><td>${esc(m.house)}</td><td class="r">${money(p)}</td><td class="r">${money(Math.max(0, DUES - p))}</td><td><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
+    }).join("") : `<tr><td class="empty" colspan="5">No members in this list.</td></tr>`;
+
+    const names = [...new Set([...PROJECTS.map((p) => p.name), ...EXPENSES.map((e) => e.project)])];
+    $("useBody").innerHTML = names.map((n) => {
+      const p = PROJECTS.find((x) => x.name === n) || {}, sp = spentOn(n), pct = p.budget ? (sp / p.budget) * 100 : 0;
+      return `<tr><td>${esc(n)}</td><td class="r">${p.budget ? money(p.budget) : "–"}</td><td class="r">${money(sp)}</td><td>${p.budget ? bar(pct) : ""}</td></tr>`;
+    }).join("") || `<tr><td class="empty" colspan="4">No projects yet.</td></tr>`;
+
+    const ex = EXPENSES.filter((e) => yearOf(e.date) === y).sort((a, b) => String(a.date).localeCompare(b.date));
+    $("expBody").innerHTML = ex.length ? ex.map((e) =>
+      `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.project)}</td><td>${esc(e.description)}</td><td class="r">${money(e.amount)}</td></tr>`).join("") +
+      `<tr><td colspan="3"><b>Total</b></td><td class="r"><b>${money(s.spent)}</b></td></tr>`
+      : `<tr><td class="empty" colspan="4">No spending recorded for ${y}.</td></tr>`;
+
+    const oi = OTHER_INCOME.filter((e) => yearOf(e.date) === y);
+    $("otherIncome").innerHTML = oi.length ? `<h3>Other income</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Source</th><th class="r">Amount (GH₵)</th></tr></thead><tbody>` +
+      oi.map((e) => `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.source)}</td><td class="r">${money(e.amount)}</td></tr>`).join("") + `</tbody></table></div>` : "";
+  }
+
+  // Tabs
+  const views = ["overview", "members", "executives", "projects", "finance"];
+  function show() {
+    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+    views.forEach((id) => ($(id).hidden = id !== v));
+    document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+  }
+  window.addEventListener("hashchange", () => { show(); window.scrollTo({ top: 0 }); });
+
+  renderOverview(); renderMembers(); renderExecs(); renderProjects(); renderFinance(); show();
+})();
