@@ -126,6 +126,7 @@ const MEMBERS = [
   { name: "Unnamed member 15",     house: "", paid: {}, pid: 15 },
   { name: "Unnamed member 16",     house: "", paid: {}, pid: 16 },
   { name: "Unnamed member 17",     house: "", paid: {}, pid: 17 },
+  { name: "Unnamed member 18",     house: "", paid: {}, pid: 18 },
 ];
 
 const PROJECTS = [
