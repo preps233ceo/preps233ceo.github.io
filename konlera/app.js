@@ -34,6 +34,11 @@
   const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
   const bar = (pct) => `<div class="bar"><i style="width:${Math.min(100, Math.max(0, pct)).toFixed(1)}%"></i></div>`;
 
+  // Phone layout: ?layout=a|b|c overrides the default in data.js
+  const lay = (new URLSearchParams(location.search).get("layout") || (typeof PHONE_LAYOUT !== "undefined" ? PHONE_LAYOUT : "")).toLowerCase();
+  if (["a", "b", "c"].includes(lay)) document.body.classList.add("layout-" + lay);
+  $("menuBtn").addEventListener("click", () => { const o = document.body.classList.toggle("menu-open"); $("menuBtn").setAttribute("aria-expanded", o); });
+
   // Static bits
   $("sample").hidden = !SAMPLE_DATA;
   $("duesAmt").textContent = money(DUES);
@@ -67,7 +72,7 @@
     $("memCount").textContent = `(${MEMBERS.length})`;
     $("memBody").innerHTML = list.length ? list.map(({ m, i }) => {
       const st = statusOf(m, defaultYear);
-      return `<tr><td>${i + 1}</td><td>${esc(m.name)}</td><td>${esc(m.house)}</td><td><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
+      return `<tr><td data-l="#">${i + 1}</td><td data-l="Name" class="nm-cell">${esc(m.name)}</td><td data-l="House">${esc(m.house)}</td><td data-l="Dues"><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
     }).join("") : `<tr><td class="empty" colspan="4">No member matches “${esc(q)}”.</td></tr>`;
   }
   $("memSearch").addEventListener("input", renderMembers);
@@ -113,19 +118,19 @@
     const rows = MEMBERS.filter((m) => filter === "all" || statusOf(m, y) === filter);
     $("payBody").innerHTML = rows.length ? rows.map((m) => {
       const p = paidIn(m, y), st = statusOf(m, y);
-      return `<tr><td>${esc(m.name)}</td><td>${esc(m.house)}</td><td class="r">${money(p)}</td><td class="r">${money(Math.max(0, DUES - p))}</td><td><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
+      return `<tr><td data-l="Name" class="nm-cell">${esc(m.name)}</td><td data-l="House">${esc(m.house)}</td><td data-l="Paid" class="r">${money(p)}</td><td data-l="Owing" class="r">${money(Math.max(0, DUES - p))}</td><td data-l="Status"><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
     }).join("") : `<tr><td class="empty" colspan="5">No members in this list.</td></tr>`;
 
     const names = [...new Set([...PROJECTS.map((p) => p.name), ...EXPENSES.map((e) => e.project)])];
     $("useBody").innerHTML = names.map((n) => {
       const p = PROJECTS.find((x) => x.name === n) || {}, sp = spentOn(n), pct = p.budget ? (sp / p.budget) * 100 : 0;
-      return `<tr><td>${esc(n)}</td><td class="r">${p.budget ? money(p.budget) : "–"}</td><td class="r">${money(sp)}</td><td>${p.budget ? bar(pct) : ""}</td></tr>`;
+      return `<tr><td data-l="Project" class="nm-cell">${esc(n)}</td><td data-l="Budget" class="r">${p.budget ? money(p.budget) : "–"}</td><td data-l="Spent" class="r">${money(sp)}</td><td data-l="Used">${p.budget ? bar(pct) : ""}</td></tr>`;
     }).join("") || `<tr><td class="empty" colspan="4">No projects yet.</td></tr>`;
 
     const ex = EXPENSES.filter((e) => yearOf(e.date) === y).sort((a, b) => String(a.date).localeCompare(b.date));
     $("expBody").innerHTML = ex.length ? ex.map((e) =>
-      `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.project)}</td><td>${esc(e.description)}</td><td class="r">${money(e.amount)}</td></tr>`).join("") +
-      `<tr><td colspan="3"><b>Total</b></td><td class="r"><b>${money(s.spent)}</b></td></tr>`
+      `<tr><td data-l="Date">${fmtDate(e.date)}</td><td data-l="Project" class="nm-cell">${esc(e.project)}</td><td data-l="Description">${esc(e.description)}</td><td data-l="Amount" class="r">${money(e.amount)}</td></tr>`).join("") +
+      `<tr class="tot"><td colspan="3" data-l=""><b>Total</b></td><td data-l="Total" class="r"><b>${money(s.spent)}</b></td></tr>`
       : `<tr><td class="empty" colspan="4">No spending recorded for ${y}.</td></tr>`;
 
     const oi = OTHER_INCOME.filter((e) => yearOf(e.date) === y);
@@ -137,7 +142,8 @@
   const views = ["overview", "members", "executives", "projects", "finance"];
   function show() {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
-    views.forEach((id) => ($(id).hidden = id !== v));
+    views.forEach((id) => ($("v-" + id).hidden = id !== v));
+    document.body.classList.remove("menu-open");
     document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
   }
   window.addEventListener("hashchange", () => { show(); window.scrollTo({ top: 0 }); });

@@ -10,16 +10,17 @@
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#overview"><span class="logo">K</span><span>KONLERA</span></a>
+      <button id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
       <nav id="tabs">
-        <a href="#overview">Dashboard</a>
-        <a href="#members">Members</a>
-        <a href="#executives">Executives</a>
-        <a href="#projects">Projects</a>
-        <a href="#finance">Finance</a>
+        <a href="#overview"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg><span>Dashboard</span></a>
+        <a href="#members"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg><span>Members</span></a>
+        <a href="#executives"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg><span>Executives</span></a>
+        <a href="#projects"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h16V8h-8z"/></svg><span>Projects</span></a>
+        <a href="#finance"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zm9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span>Finance</span></a>
       </nav>
     </div>
     <div class="hero">
-      <h1>Kotoku New Legon<br>Residents Association</h1>
+      <h1>Kotoku New Legon <br>Residents Association</h1>
       <p>Working together for a safe, clean and well-kept community.</p>
     </div>
   </div>
@@ -29,7 +30,7 @@
 
 <main class="wrap">
 
-  <section id="overview" class="view">
+  <section id="v-overview" class="view">
     <div class="dues-banner">
       <div>
         <div class="eyebrow">Annual dues</div>
@@ -53,7 +54,7 @@
     </div>
   </section>
 
-  <section id="members" class="view" hidden>
+  <section id="v-members" class="view" hidden>
     <h2>Members <span class="count" id="memCount"></span></h2>
     <input class="search" id="memSearch" type="search" placeholder="Search by name or house">
     <div class="table-wrap"><table>
@@ -62,17 +63,17 @@
     </table></div>
   </section>
 
-  <section id="executives" class="view" hidden>
+  <section id="v-executives" class="view" hidden>
     <h2>Executives</h2>
     <div class="exec-grid" id="execGrid"></div>
   </section>
 
-  <section id="projects" class="view" hidden>
+  <section id="v-projects" class="view" hidden>
     <h2>Projects</h2>
     <div class="proj-grid" id="projGrid"></div>
   </section>
 
-  <section id="finance" class="view" hidden>
+  <section id="v-finance" class="view" hidden>
     <div class="fin-head">
       <h2>Finance update</h2>
       <label>Year <select id="yearSel"></select></label>
