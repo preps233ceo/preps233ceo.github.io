@@ -14,6 +14,9 @@
 
 const SAMPLE_DATA = true;
 
+// Phone layout: "a" bottom tabs (chosen), "b" menu button, "c" scrolling tabs.
+const PHONE_LAYOUT = "a";
+
 const ASSOCIATION = {
   name: "Kotoku New Legon Residents Association",
   short: "KONLERA",
