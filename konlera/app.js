@@ -48,7 +48,7 @@
     const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
     const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(E.salt), iterations: E.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(E.iv) }, key, unb64(E.data));
-    const map = {}; JSON.parse(new TextDecoder().decode(plain)).forEach((r) => (map[r.pid ? "pid:" + r.pid : "name:" + r.name] = r));
+    const map = {}; JSON.parse(new TextDecoder().decode(plain)).forEach((r) => (r.config ? (map.config = r) : (map[r.pid ? "pid:" + r.pid : "name:" + r.name] = r)));
     return map;
   }
   const privOf = (m) => (PRIVATE && PRIVATE[m.pid ? "pid:" + m.pid : "name:" + m.name]) || {};
@@ -75,7 +75,7 @@
     const hello = m.pid ? "Hello neighbour" : `Hello ${m.name}`;
     return `${hello}, this is a friendly reminder from ${A.short} (${A.name}). ` +
       (paidIn(m, y) > 0 ? `You have paid GH₵ ${money(paidIn(m, y))} of your ${y} annual dues, so GH₵ ${money(owe)} is still unpaid. ` : `Your ${y} annual dues of GH₵ ${money(DUES)} are still unpaid. `) +
-      `You can pay part or full to the Treasurer. You can also check the dues list at https://preps233.com/konlera/#finance. Thank you!`;
+      `You can pay part or full to ${(PRIVATE && PRIVATE.config && PRIVATE.config.payTo) || "the Treasurer"}. You can also check the dues list at https://preps233.com/konlera/#finance. Thank you!`;
   };
   const groupText = (y) => {
     const owing = MEMBERS.filter((m) => statusOf(m, y) !== "paid").length;

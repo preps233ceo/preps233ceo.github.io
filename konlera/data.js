@@ -32,7 +32,7 @@ const ASSOCIATION = {
 const EXECUTIVES = [
   { role: "Chairperson",            name: "Sample Executive 1" },
   { role: "Vice Chairperson",       name: "Sample Executive 2" },
-  { role: "Secretary",              name: "Sample Executive 3" },
+  { role: "Secretary",              name: "Anita" },
   { role: "Assistant Secretary",    name: "Sample Executive 4" },
   { role: "Treasurer",              name: "Sample Executive 5" },
   { role: "Organiser",              name: "Sample Executive 6" },
