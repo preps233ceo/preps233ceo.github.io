@@ -2,7 +2,7 @@ name: KONLERA dues reminders (SMS)
 
 on:
   schedule:
-    - cron: "0 9 * * 1"   # every Monday, 9:00 AM Ghana time
+    - cron: "0 9 * * 1"   # Mondays 9:00 AM Ghana time; the script only sends on even-numbered weeks (every 2 weeks)
   workflow_dispatch:
     inputs:
       mode:
@@ -33,4 +33,5 @@ jobs:
           # Weekly runs only send real SMS once the repository variable KONLERA_SMS_LIVE is "true".
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (vars.KONLERA_SMS_LIVE == 'true' && 'send' || 'preview') }}
           SENDER: ${{ vars.KONLERA_SMS_SENDER || 'KONLERA' }}
+          SCHEDULED: ${{ github.event_name == 'schedule' }}
         run: node konlera/tools/send-reminders.mjs

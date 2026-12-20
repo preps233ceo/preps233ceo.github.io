@@ -38,6 +38,12 @@ if (year < A.duesStartYear && process.env.FORCE !== "true") {
   console.log(`Dues start in ${A.duesStartYear}; it is ${year}. No reminders sent. (Set FORCE=true to override.)`);
   process.exit(0);
 }
+if (process.env.SCHEDULED === "true") {
+  // Scheduled runs fire every Monday; send only every second week (even ISO week numbers).
+  const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const week = Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
+  if (week % 2 === 1) { console.log(`Week ${week}: off week (reminders go every 2 weeks). Nothing sent.`); process.exit(0); }
+}
 const y = Math.max(year, A.duesStartYear), DUES = A.duesAmount;
 const paidIn = (m) => Number((m.paid || {})[y] || 0);
 const fmt = (n) => Number(n).toLocaleString("en-GH");
