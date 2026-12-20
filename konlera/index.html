@@ -107,8 +107,28 @@
     <div id="otherIncome"></div>
   </section>
 
+  <section id="v-admin" class="view" hidden>
+    <h2>Admin</h2>
+    <div id="adminLocked" class="panel" style="max-width:440px">
+      <p style="margin-top:0">Admins can unlock the contact numbers of members who show only a phone number in the WhatsApp group.</p>
+      <form id="adminForm">
+        <input class="search" id="adminPass" type="password" autocomplete="current-password" placeholder="Admin passphrase" required>
+        <button class="btn" type="submit" id="adminBtn" style="border:0;cursor:pointer;font:inherit;font-weight:800">Unlock</button>
+        <p id="adminErr" style="color:var(--red);margin:10px 0 0" hidden></p>
+      </form>
+    </div>
+    <div id="adminOpen" hidden>
+      <p>Unlocked on this device until you close the tab. <button id="adminLock" class="linkbtn">Lock now</button></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Listed as</th><th>Phone</th><th>WhatsApp shows</th><th>Dues <span class="yr"></span></th></tr></thead>
+        <tbody id="adminBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
 </main>
-<footer><div class="wrap"><p id="foot"></p></div></footer>
+<footer><div class="wrap"><p id="foot"></p><p><a href="#admin" id="adminLink">Admin</a></p></div></footer>
 <script src="data.js"></script>
+<script src="private.js"></script>
 <script src="app.js"></script>
 </body></html>

@@ -40,6 +40,44 @@
   if (["a", "b", "c"].includes(lay)) document.body.classList.add("layout-" + lay);
   $("menuBtn").addEventListener("click", () => { const o = document.body.classList.toggle("menu-open"); $("menuBtn").setAttribute("aria-expanded", o); });
 
+  // Admin unlock: phone numbers are encrypted in private.js and decrypted only in the browser.
+  let PRIVATE = null; // { pid: {phone, whatsapp_name} }
+  const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  async function decryptPrivate(pass) {
+    const E = PRIVATE_ENC, enc = new TextEncoder();
+    const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(E.salt), iterations: E.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(E.iv) }, key, unb64(E.data));
+    const map = {}; JSON.parse(new TextDecoder().decode(plain)).forEach((r) => (map[r.pid] = r));
+    return map;
+  }
+  const phoneOf = (m) => (PRIVATE && m.pid && PRIVATE[m.pid] ? PRIVATE[m.pid].phone : "");
+  async function unlock(pass, quiet) {
+    try {
+      PRIVATE = await decryptPrivate(pass);
+      sessionStorage.setItem("konleraAdmin", pass);
+      renderAll();
+    } catch (e) {
+      PRIVATE = null; sessionStorage.removeItem("konleraAdmin");
+      if (!quiet) { $("adminErr").textContent = "That passphrase is not right."; $("adminErr").hidden = false; }
+    }
+  }
+  $("adminForm").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("adminErr").hidden = true; $("adminBtn").disabled = true; $("adminBtn").textContent = "Unlocking…";
+    await unlock($("adminPass").value);
+    $("adminBtn").disabled = false; $("adminBtn").textContent = "Unlock"; $("adminPass").value = "";
+  });
+  $("adminLock").addEventListener("click", () => { PRIVATE = null; sessionStorage.removeItem("konleraAdmin"); renderAll(); });
+  function renderAdmin() {
+    $("adminLocked").hidden = !!PRIVATE; $("adminOpen").hidden = !PRIVATE;
+    $("adminLink").textContent = PRIVATE ? "Admin (unlocked)" : "Admin";
+    if (!PRIVATE) { $("adminBody").innerHTML = ""; return; }
+    $("adminBody").innerHTML = MEMBERS.filter((m) => m.pid).map((m) => {
+      const r = PRIVATE[m.pid] || {}, st = statusOf(m, defaultYear);
+      return `<tr><td data-l="Listed as" class="nm-cell">${esc(m.name)}</td><td data-l="Phone"><a href="tel:${esc(String(r.phone || "").replace(/\s/g, ""))}">${esc(r.phone)}</a></td><td data-l="WhatsApp shows">${esc(r.whatsapp_name) || "Number only"}</td><td data-l="Dues">${pill(st, defaultYear)}</td></tr>`;
+    }).join("");
+  }
+
   // Static bits
   $("sample").hidden = !SAMPLE_DATA;
   if (typeof SAMPLE_NOTICE !== "undefined" && SAMPLE_NOTICE) $("sample").textContent = SAMPLE_NOTICE;
@@ -74,7 +112,7 @@
     $("memCount").textContent = `(${MEMBERS.length})`;
     $("memBody").innerHTML = list.length ? list.map(({ m, i }) => {
       const st = statusOf(m, defaultYear);
-      return `<tr><td data-l="#">${i + 1}</td><td data-l="Name" class="nm-cell">${esc(m.name)}</td><td data-l="House">${esc(m.house) || "–"}</td><td data-l="Dues">${pill(st, defaultYear)}</td></tr>`;
+      return `<tr><td data-l="#">${i + 1}</td><td data-l="Name" class="nm-cell">${esc(m.name)}${phoneOf(m) ? `<span class="ph">${esc(phoneOf(m))}</span>` : ""}</td><td data-l="House">${esc(m.house) || "–"}</td><td data-l="Dues">${pill(st, defaultYear)}</td></tr>`;
     }).join("") : `<tr><td class="empty" colspan="4">No member matches “${esc(q)}”.</td></tr>`;
   }
   $("memSearch").addEventListener("input", renderMembers);
@@ -141,7 +179,7 @@
   }
 
   // Tabs
-  const views = ["overview", "members", "executives", "projects", "finance"];
+  const views = ["overview", "members", "executives", "projects", "finance", "admin"];
   function show() {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
     views.forEach((id) => ($("v-" + id).hidden = id !== v));
@@ -150,5 +188,8 @@
   }
   window.addEventListener("hashchange", () => { show(); window.scrollTo({ top: 0 }); });
 
-  renderOverview(); renderMembers(); renderExecs(); renderProjects(); renderFinance(); show();
+  function renderAll() { renderOverview(); renderMembers(); renderExecs(); renderProjects(); renderFinance(); renderAdmin(); }
+  renderAll(); show();
+  const saved = sessionStorage.getItem("konleraAdmin");
+  if (saved && typeof PRIVATE_ENC !== "undefined") unlock(saved, true);
 })();
