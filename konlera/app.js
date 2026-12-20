@@ -100,12 +100,20 @@
     document.querySelectorAll("#adminFilter button").forEach((b) => b.classList.toggle("on", b.dataset.f === f));
     renderAdmin();
   });
-  $("copyGroup").addEventListener("click", async () => {
-    const t = groupText(defaultYear);
-    try { await navigator.clipboard.writeText(t); $("copyGroup").textContent = "Copied. Paste it in the WhatsApp group"; }
+  const namesText = (y) => {
+    const owing = MEMBERS.filter((m) => statusOf(m, y) !== "paid" && !m.pid);
+    const unnamed = MEMBERS.filter((m) => statusOf(m, y) !== "paid" && m.pid).length;
+    return groupText(y) + `\n\nStill to pay for ${y}:\n` + owing.map((m, i) => `${i + 1}. ${m.name}`).join("\n") + (unnamed ? `\n…and ${unnamed} member(s) listed by number only.` : "") +
+      `\n\nPay part or full to ${(PRIVATE && PRIVATE.config && PRIVATE.config.payTo) || "the Treasurer"}.`;
+  };
+  const copyBtn = (id, label, fn) => $(id).addEventListener("click", async () => {
+    const t = fn(defaultYear);
+    try { await navigator.clipboard.writeText(t); $(id).textContent = "Copied. Paste it in the WhatsApp group"; }
     catch { window.prompt("Copy this message:", t); }
-    setTimeout(() => ($("copyGroup").textContent = "Copy group reminder"), 3000);
+    setTimeout(() => ($(id).textContent = label), 3000);
   });
+  copyBtn("copyGroup", "Copy group reminder", groupText);
+  copyBtn("copyNames", "Copy group reminder with names", namesText);
 
   // Static bits
   $("sample").hidden = !SAMPLE_DATA;
