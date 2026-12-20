@@ -48,10 +48,11 @@
     const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
     const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(E.salt), iterations: E.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(E.iv) }, key, unb64(E.data));
-    const map = {}; JSON.parse(new TextDecoder().decode(plain)).forEach((r) => (map[r.pid] = r));
+    const map = {}; JSON.parse(new TextDecoder().decode(plain)).forEach((r) => (map[r.pid ? "pid:" + r.pid : "name:" + r.name] = r));
     return map;
   }
-  const phoneOf = (m) => (PRIVATE && m.pid && PRIVATE[m.pid] ? PRIVATE[m.pid].phone : "");
+  const privOf = (m) => (PRIVATE && PRIVATE[m.pid ? "pid:" + m.pid : "name:" + m.name]) || {};
+  const phoneOf = (m) => privOf(m).phone || "";
   async function unlock(pass, quiet) {
     try {
       PRIVATE = await decryptPrivate(pass);
@@ -68,15 +69,42 @@
     $("adminBtn").disabled = false; $("adminBtn").textContent = "Unlock"; $("adminPass").value = "";
   });
   $("adminLock").addEventListener("click", () => { PRIVATE = null; sessionStorage.removeItem("konleraAdmin"); renderAll(); });
+  let adminFilter = "owing";
+  const reminderText = (m, y) => {
+    const owe = Math.max(0, DUES - paidIn(m, y));
+    return `Hello ${m.name}, this is a friendly reminder from ${A.short} (${A.name}). ` +
+      (paidIn(m, y) > 0 ? `You have paid GH₵ ${money(paidIn(m, y))} of your ${y} dues, so GH₵ ${money(owe)} is left. ` : `Your ${y} annual dues of GH₵ ${money(DUES)} are due${A.duesDeadline ? " by " + A.duesDeadline : ""}. `) +
+      `Please pay the Treasurer. You can check the dues list at https://preps233.com/konlera/#finance. Thank you!`;
+  };
+  const groupText = (y) => {
+    const owing = MEMBERS.filter((m) => statusOf(m, y) !== "paid").length;
+    return `${A.short} dues reminder: the ${y} annual dues are GH₵ ${money(DUES)} per member${A.duesDeadline ? ", due by " + A.duesDeadline : ""}. ` +
+      `${MEMBERS.length - owing} of ${MEMBERS.length} members have paid so far. See who has paid and how the money is used: https://preps233.com/konlera/#finance. Thank you!`;
+  };
   function renderAdmin() {
     $("adminLocked").hidden = !!PRIVATE; $("adminOpen").hidden = !PRIVATE;
     $("adminLink").textContent = PRIVATE ? "Admin (unlocked)" : "Admin";
     if (!PRIVATE) { $("adminBody").innerHTML = ""; return; }
-    $("adminBody").innerHTML = MEMBERS.filter((m) => m.pid).map((m) => {
-      const r = PRIVATE[m.pid] || {}, st = statusOf(m, defaultYear);
-      return `<tr><td data-l="Listed as" class="nm-cell">${esc(m.name)}</td><td data-l="Phone"><a href="tel:${esc(String(r.phone || "").replace(/\s/g, ""))}">${esc(r.phone)}</a></td><td data-l="WhatsApp shows">${esc(r.whatsapp_name) || "Number only"}</td><td data-l="Dues">${pill(st, defaultYear)}</td></tr>`;
-    }).join("");
+    const y = defaultYear;
+    const list = MEMBERS.filter((m) => adminFilter === "all" || statusOf(m, y) !== "paid");
+    $("adminCount").textContent = `${MEMBERS.filter((m) => statusOf(m, y) !== "paid").length} still owing, ${MEMBERS.filter((m) => !phoneOf(m)).length} without a number`;
+    $("adminBody").innerHTML = list.map((m) => {
+      const r = privOf(m), st = statusOf(m, y), digits = String(r.phone || "").replace(/\D/g, "");
+      const remind = digits && st !== "paid" ? `<a class="pill p-paid" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(reminderText(m, y))}">Send reminder</a>` : "";
+      return `<tr><td data-l="Member" class="nm-cell">${esc(m.name)}${r.whatsapp_name ? `<span class="ph">WhatsApp: ${esc(r.whatsapp_name)}</span>` : ""}</td><td data-l="Phone">${digits ? `<a href="tel:+${digits}">${esc(r.phone)}</a>` : "–"}</td><td data-l="Dues">${pill(st, y)}</td><td data-l="Remind">${remind}</td></tr>`;
+    }).join("") || `<tr><td class="empty" colspan="4">Everyone has paid.</td></tr>`;
   }
+  $("adminFilter").addEventListener("click", (e) => {
+    const f = e.target.dataset.f; if (!f) return; adminFilter = f;
+    document.querySelectorAll("#adminFilter button").forEach((b) => b.classList.toggle("on", b.dataset.f === f));
+    renderAdmin();
+  });
+  $("copyGroup").addEventListener("click", async () => {
+    const t = groupText(defaultYear);
+    try { await navigator.clipboard.writeText(t); $("copyGroup").textContent = "Copied. Paste it in the WhatsApp group"; }
+    catch { window.prompt("Copy this message:", t); }
+    setTimeout(() => ($("copyGroup").textContent = "Copy group reminder"), 3000);
+  });
 
   // Static bits
   $("sample").hidden = !SAMPLE_DATA;
