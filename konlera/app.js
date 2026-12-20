@@ -14,6 +14,7 @@
   const statusOf = (m, y) => { const p = paidIn(m, y); return p >= DUES ? "paid" : p > 0 ? "part" : "unpaid"; };
   const statusLabel = { paid: "Paid", part: "Part paid", unpaid: "Not paid" };
   const duesStarted = (y) => thisYear >= y;
+  const pill = (st, y) => (st === "unpaid" && !duesStarted(y)) ? `<span class="pill p-na">Not yet due</span>` : `<span class="pill p-${st}">${statusLabel[st]}</span>`;
 
   function yearSummary(y) {
     const expected = MEMBERS.length * DUES;
@@ -41,6 +42,7 @@
 
   // Static bits
   $("sample").hidden = !SAMPLE_DATA;
+  if (typeof SAMPLE_NOTICE !== "undefined" && SAMPLE_NOTICE) $("sample").textContent = SAMPLE_NOTICE;
   $("duesAmt").textContent = money(DUES);
   $("duesNote").textContent = `Starting ${A.duesStartYear}. Every member pays GH₵ ${money(DUES)} each year` + (A.duesDeadline ? `, due by ${A.duesDeadline}.` : ".");
   document.querySelectorAll(".yr").forEach((e) => (e.textContent = defaultYear));
@@ -72,7 +74,7 @@
     $("memCount").textContent = `(${MEMBERS.length})`;
     $("memBody").innerHTML = list.length ? list.map(({ m, i }) => {
       const st = statusOf(m, defaultYear);
-      return `<tr><td data-l="#">${i + 1}</td><td data-l="Name" class="nm-cell">${esc(m.name)}</td><td data-l="House">${esc(m.house)}</td><td data-l="Dues"><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
+      return `<tr><td data-l="#">${i + 1}</td><td data-l="Name" class="nm-cell">${esc(m.name)}</td><td data-l="House">${esc(m.house) || "–"}</td><td data-l="Dues">${pill(st, defaultYear)}</td></tr>`;
     }).join("") : `<tr><td class="empty" colspan="4">No member matches “${esc(q)}”.</td></tr>`;
   }
   $("memSearch").addEventListener("input", renderMembers);
@@ -118,7 +120,7 @@
     const rows = MEMBERS.filter((m) => filter === "all" || statusOf(m, y) === filter);
     $("payBody").innerHTML = rows.length ? rows.map((m) => {
       const p = paidIn(m, y), st = statusOf(m, y);
-      return `<tr><td data-l="Name" class="nm-cell">${esc(m.name)}</td><td data-l="House">${esc(m.house)}</td><td data-l="Paid" class="r">${money(p)}</td><td data-l="Owing" class="r">${money(Math.max(0, DUES - p))}</td><td data-l="Status"><span class="pill p-${st}">${statusLabel[st]}</span></td></tr>`;
+      return `<tr><td data-l="Name" class="nm-cell">${esc(m.name)}</td><td data-l="House">${esc(m.house) || "–"}</td><td data-l="Paid" class="r">${money(p)}</td><td data-l="Owing" class="r">${money(Math.max(0, DUES - p))}</td><td data-l="Status">${pill(st, y)}</td></tr>`;
     }).join("") : `<tr><td class="empty" colspan="5">No members in this list.</td></tr>`;
 
     const names = [...new Set([...PROJECTS.map((p) => p.name), ...EXPENSES.map((e) => e.project)])];

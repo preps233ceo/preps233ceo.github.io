@@ -13,6 +13,7 @@
 */
 
 const SAMPLE_DATA = true;
+const SAMPLE_NOTICE = "The member list is from our WhatsApp group and is still being completed. The executives and projects shown are examples until the real ones are added.";
 
 // Phone layout: "a" bottom tabs (chosen), "b" menu button, "c" scrolling tabs.
 const PHONE_LAYOUT = "a";
@@ -39,16 +40,34 @@ const EXECUTIVES = [
 ];
 
 const MEMBERS = [
-  { name: "Sample Resident 1",  house: "House 1",  paid: { 2027: 500 } },
-  { name: "Sample Resident 2",  house: "House 2",  paid: { 2027: 500 } },
-  { name: "Sample Resident 3",  house: "House 3",  paid: { 2027: 200 } },
-  { name: "Sample Resident 4",  house: "House 4",  paid: {} },
-  { name: "Sample Resident 5",  house: "House 5",  paid: { 2027: 500 } },
-  { name: "Sample Resident 6",  house: "House 6",  paid: {} },
-  { name: "Sample Resident 7",  house: "House 7",  paid: { 2027: 500 } },
-  { name: "Sample Resident 8",  house: "House 8",  paid: {} },
-  { name: "Sample Resident 9",  house: "House 9",  paid: { 2027: 500 } },
-  { name: "Sample Resident 10", house: "House 10", paid: {} },
+  // From the WhatsApp group list, 20 Dec 2026. Names only: no phone numbers on the public site.
+  { name: "Adwoa Werekoah",          house: "", paid: {} },
+  { name: "Albert Amoah",            house: "", paid: {} },
+  { name: "Benji Quarcoo",           house: "", paid: {} },
+  { name: "Dacosta Mensah",          house: "", paid: {} },
+  { name: "Davvyd Moore",            house: "", paid: {} },
+  { name: "Diana Mensah",            house: "", paid: {} },
+  { name: "Dr. Lartey",              house: "", paid: {} },
+  { name: "Emmanuel Fredua Agyeman", house: "", paid: {} },
+  { name: "Eric Amoako",             house: "", paid: {} },
+  { name: "Esther Boateng",          house: "", paid: {} },
+  { name: "Gabriel Dzokotto",        house: "", paid: {} },
+  { name: "George Kwaku Edison",     house: "", paid: {} },
+  { name: "Gifty Asamoah",           house: "", paid: {} },
+  { name: "Ing. Sammy Egyir",        house: "", paid: {} },
+  { name: "Kojo Gyamfi",             house: "", paid: {} },
+  { name: "Maame Gyamfua",           house: "", paid: {} },
+  { name: "Margaret Oppong",         house: "", paid: {} },
+  { name: "Mark Acheampong",         house: "", paid: {} },
+  { name: "Merigah Adams",           house: "", paid: {} },
+  { name: "Michael Opoku Asante",    house: "", paid: {} },
+  { name: "Michael Tornyeva",        house: "", paid: {} },
+  { name: "Micheal Asiedu",          house: "", paid: {} },
+  { name: "Moses Asante",            house: "", paid: {} },
+  { name: "Mr Cole",                 house: "", paid: {} },
+  { name: "Nicholas Mensah",         house: "", paid: {} },
+  { name: "Samuel Kofi Buabeng",     house: "", paid: {} },
+  { name: "Solomon Atsu",            house: "", paid: {} },
 ];
 
 const PROJECTS = [
@@ -64,7 +83,6 @@ const PROJECTS = [
 
 const EXPENSES = [
   // { date: "2027-02-10", project: "Drain clearing", description: "Labour for clearing", amount: 400 },
-  { date: "2027-02-10", project: "Drain clearing", description: "Labour for clearing (sample)", amount: 400 },
 ];
 
 const OTHER_INCOME = [
