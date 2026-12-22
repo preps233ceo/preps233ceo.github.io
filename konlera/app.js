@@ -75,7 +75,7 @@
     const hello = m.pid ? "Hello neighbour" : `Hello ${m.name}`;
     return `${hello}, this is a friendly reminder from ${A.short} (${A.name}). ` +
       (paidIn(m, y) > 0 ? `You have paid GH₵ ${money(paidIn(m, y))} of your ${y} annual dues, so GH₵ ${money(owe)} is still unpaid. ` : `Your ${y} annual dues of GH₵ ${money(DUES)} are still unpaid. `) +
-      `You can pay part or full to ${(PRIVATE && PRIVATE.config && PRIVATE.config.payTo) || "the Treasurer"}. You can also check the dues list at https://preps233.com/konlera/#finance. Thank you!`;
+      `You can pay part or full to ${A.payTo || (PRIVATE && PRIVATE.config && PRIVATE.config.payTo) || "the Treasurer"}. You can also check the dues list at https://preps233.com/konlera/#finance. Thank you!`;
   };
   const groupText = (y) => {
     const owing = MEMBERS.filter((m) => statusOf(m, y) !== "paid").length;
@@ -104,7 +104,7 @@
     const owing = MEMBERS.filter((m) => statusOf(m, y) !== "paid" && !m.pid);
     const unnamed = MEMBERS.filter((m) => statusOf(m, y) !== "paid" && m.pid).length;
     return groupText(y) + `\n\nStill to pay for ${y}:\n` + owing.map((m, i) => `${i + 1}. ${m.name}`).join("\n") + (unnamed ? `\n…and ${unnamed} member(s) listed by number only.` : "") +
-      `\n\nPay part or full to ${(PRIVATE && PRIVATE.config && PRIVATE.config.payTo) || "the Treasurer"}.`;
+      `\n\nPay part or full to ${A.payTo || (PRIVATE && PRIVATE.config && PRIVATE.config.payTo) || "the Treasurer"}.`;
   };
   const copyBtn = (id, label, fn) => $(id).addEventListener("click", async () => {
     const t = fn(defaultYear);
@@ -119,7 +119,7 @@
   $("sample").hidden = !SAMPLE_DATA;
   if (typeof SAMPLE_NOTICE !== "undefined" && SAMPLE_NOTICE) $("sample").textContent = SAMPLE_NOTICE;
   $("duesAmt").textContent = money(DUES);
-  $("duesNote").textContent = `Starting ${A.duesStartYear}. Every member pays GH₵ ${money(DUES)} each year` + (A.duesDeadline ? `, due by ${A.duesDeadline}.` : ".");
+  $("duesNote").textContent = `Starting ${A.duesStartYear}. Every member pays GH₵ ${money(DUES)} each year` + (A.duesDeadline ? `, due by ${A.duesDeadline}.` : ".") + (A.payTo ? ` Pay part or full to ${A.payTo}.` : "");
   document.querySelectorAll(".yr").forEach((e) => (e.textContent = defaultYear));
   $("foot").innerHTML = `${esc(A.name)} (${esc(A.short)}) · ${esc(A.location)}` + (A.contact ? ` · ${esc(A.contact)}` : "") + ` · Last updated ${esc(A.lastUpdated)}`;
 
