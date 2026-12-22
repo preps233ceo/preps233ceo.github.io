@@ -59,7 +59,8 @@ if (process.env.SCHEDULED === "true") {
 const y = Math.max(year, A.duesStartYear), DUES = A.duesAmount;
 const paidIn = (m) => Number((m.paid || {})[y] || 0);
 const fmt = (n) => Number(n).toLocaleString("en-GH");
-const payTo = config.payTo || "the Treasurer";
+// KONLERA_PAY_TO (a repository secret) overrides the payee stored in private.js. One line only: WhatsApp template values cannot contain line breaks.
+const payTo = (process.env.KONLERA_PAY_TO || "").replace(/\s+/g, " ").trim() || config.payTo || "the Treasurer";
 
 // Template body ({{1}} name, {{2}} dues line, {{3}} who to pay) must match the one approved in Meta.
 const messages = [], skipped = { paid: 0, noNumber: 0 };

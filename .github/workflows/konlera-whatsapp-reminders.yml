@@ -34,6 +34,7 @@ jobs:
           KONLERA_PASSPHRASE: ${{ secrets.KONLERA_PASSPHRASE }}
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}
+          KONLERA_PAY_TO: ${{ secrets.KONLERA_PAY_TO }}
           # Timed runs only send for real once the repository variable KONLERA_WA_LIVE is "true".
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (vars.KONLERA_WA_LIVE == 'true' && 'send' || 'preview') }}
           TEST_TO: ${{ inputs.test_number }}
