@@ -4,7 +4,8 @@
 // counts and masked numbers.
 //
 // Env: KONLERA_PASSPHRASE (required), WHATSAPP_TOKEN + WHATSAPP_PHONE_NUMBER_ID (needed unless MODE=preview)
-//      MODE = preview | test | send   (preview: no API call; test: only to TEST_TO; send: everyone who owes)
+//      MODE = preview | test | send | check   (preview: no API call; test: only to TEST_TO; send: everyone who owes;
+//             check: print the sender number's status from Meta, sends nothing)
 //      TEMPLATE (default konlera_dues_reminder), TEMPLATE_LANG (default en), GRAPH_VERSION (default v23.0)
 //      SCHEDULED = "true" for the timed run (sends only on even ISO weeks = every 2 weeks)
 //      FORCE = "true" to send even before the dues start year.
@@ -26,6 +27,16 @@ const pass = process.env.KONLERA_PASSPHRASE;
 if (!pass) { console.log("KONLERA_PASSPHRASE is not set. Nothing to do."); process.exit(0); }
 const token = process.env.WHATSAPP_TOKEN, phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
 if (MODE !== "preview" && (!token || !phoneId)) { console.log("WHATSAPP_TOKEN or WHATSAPP_PHONE_NUMBER_ID is not set yet, so no messages were sent."); process.exit(0); }
+
+const GRAPH = `https://graph.facebook.com/${process.env.GRAPH_VERSION || "v23.0"}`;
+if (MODE === "check") {
+  // Diagnostics only: shows why Meta might accept messages but not deliver them. Prints no secrets or member numbers.
+  const get = async (p) => { const r = await fetch(`${GRAPH}/${p}`, { headers: { Authorization: `Bearer ${token}` } }); return r.json().catch(() => ({})); };
+  const num = await get(`${phoneId}?fields=display_phone_number,verified_name,status,name_status,new_name_status,platform_type,account_mode,code_verification_status,quality_rating,messaging_limit_tier,is_official_business_account`);
+  console.log("Sender number:", JSON.stringify(num, null, 2));
+  console.log("If platform_type is not CLOUD_API, or status is not CONNECTED, or name_status is not APPROVED, that is the reason messages are not delivered.");
+  process.exit(0);
+}
 
 const unb64 = (t) => Uint8Array.from(Buffer.from(t, "base64"));
 const E = ctx.P, enc = new TextEncoder();
@@ -78,7 +89,7 @@ if (MODE === "preview") {
   process.exit(0);
 }
 
-const url = `https://graph.facebook.com/${process.env.GRAPH_VERSION || "v23.0"}/${phoneId}/messages`;
+const url = `${GRAPH}/${phoneId}/messages`;
 let ok = 0, failed = 0;
 for (const msg of targets) {
   const res = await fetch(url, {
@@ -94,7 +105,7 @@ for (const msg of targets) {
     }),
   });
   const body = await res.json().catch(() => ({}));
-  if (res.ok && body.messages) ok++;
+  if (res.ok && body.messages) { ok++; console.log(`Accepted for ${mask(msg.to)}: id ${body.messages[0].id}${body.messages[0].message_status ? ", status " + body.messages[0].message_status : ""}${body.contacts && body.contacts[0] && body.contacts[0].wa_id !== msg.to ? " (WhatsApp ID differs from number given)" : ""}`); }
   else { failed++; console.log(`Failed for ${mask(msg.to)}: HTTP ${res.status} ${body.error ? body.error.message : ""}`); }
   await new Promise((r) => setTimeout(r, 300));
 }

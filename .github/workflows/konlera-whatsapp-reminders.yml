@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test = one message to your own number; send = everyone who still owes; preview = count only"
+        description: "test = one message to your own number; send = everyone who still owes; preview = count only; check = show the sender number's status at Meta"
         type: choice
-        options: [test, send, preview]
+        options: [test, send, preview, check]
         default: test
       test_number:
         description: "Your WhatsApp number for test mode, e.g. 233241234567"
