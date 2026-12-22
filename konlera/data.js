@@ -26,6 +26,8 @@ const ASSOCIATION = {
   duesStartYear: 2027,
   duesDeadline: "31 March", // shown on the site; change as agreed
   contact: "",              // e.g. "Secretary: 024 000 0000"
+  // Where members pay dues. Shown on the site and used in every reminder. Keep it on one line.
+  payTo: "the Association mobile money account, MoMo 0544465345 (KOTOKU NEW LEGON ESTATES RESIDENCE ASSOCIATION)",
   lastUpdated: "20 December 2026",
 };
 
